@@ -120,7 +120,7 @@
     links += '<a class="btn cta" href="#contact" data-cta="default">Request Access</a>';
     set('nav',
       '<a class="brand" href="#hero">' + esc(n.brand || 'GENERAL DANK') + '</a>' +
-      '<button class="nav-toggle" aria-label="menu">☰</button>' +
+      '<button class="nav-toggle" aria-label="menu" aria-expanded="false" aria-controls="nav">☰</button>' +
       '<nav class="links">' + links + '</nav>');
   }
 
@@ -195,7 +195,7 @@
     var b = C.build || {};
     var cards = (b.divisions || []).map(function (d) {
       var chips = (d.items || []).map(function (x) { return '<span class="chip">' + esc(x) + '</span>'; }).join('');
-      return '<article class="div-card" ' + bg(d.media) + ' data-cta="' + esc(d.key) + '">' +
+      return '<article class="div-card" role="button" tabindex="0" aria-label="' + esc(d.title) + '" ' + bg(d.media) + ' data-cta="' + esc(d.key) + '">' +
         ribbon(d.status) +
         '<span class="dc-tag">' + esc(d.tag || '') + '</span>' +
         '<h3 class="dc-title">' + esc(d.title) + '</h3>' +
@@ -213,7 +213,7 @@
   function posterCard(item, cat) {
     var pimg = item.poster ? 'style="background-image:url(' + "'" + esc(item.poster) + "'" + ')"' : 'style="' + art(item.title) + '"';
     var stack = (item.stack || []).join('|');
-    return '<article class="poster" data-open="1" data-title="' + esc(item.title) + '" data-blurb="' + esc(item.blurb || '') + '" data-cat="' + esc(cat || '') +
+    return '<article class="poster" role="button" tabindex="0" aria-label="' + esc(item.title) + '" data-open="1" data-title="' + esc(item.title) + '" data-blurb="' + esc(item.blurb || '') + '" data-cat="' + esc(cat || '') +
       '" data-status="' + esc(item.status || '') + '" data-role="' + esc(item.role || '') + '" data-outcome="' + esc(item.outcome || '') + '" data-stack="' + esc(stack) + '">' +
       ribbon(item.status) +
       '<div class="pimg" ' + pimg + '></div><div class="pfx"></div>' +
@@ -271,7 +271,7 @@
     var p = C.products || {};
     var cards = (p.items || []).map(function (it, i) {
       var pp = it.poster ? bg(it.poster) : 'style="' + art(it.name) + '"';
-      return '<article class="prod reveal" data-prod="' + i + '">' +
+      return '<article class="prod reveal" role="button" tabindex="0" aria-label="' + esc(it.name) + '" data-prod="' + i + '">' +
         ribbon(it.status) +
         '<div class="p-poster" ' + pp + '>' + (it.poster ? '' : '<div class="pm">' + esc(it.name) + '</div>') + '</div>' +
         '<div class="p-meta"><div class="p-sub">' + esc(it.subtitle || '') + '</div>' +
@@ -305,7 +305,7 @@
       var portrait = op.portrait ? '<div class="op-portrait" ' + bg(op.portrait) + '></div>' : '<div class="op-silh">' + esc((op.name || '?').slice(0, 2).toUpperCase()) + '</div>';
       var proj = (op.projects || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
       var skills = (op.skills || []).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
-      return '<div class="op reveal" data-op="' + i + '"><div class="op-inner">' +
+      return '<div class="op reveal" role="button" tabindex="0" aria-label="' + esc(op.name) + ' — flip card" data-op="' + i + '"><div class="op-inner">' +
         '<div class="op-face op-front' + (op.founder ? ' founder' : '') + '">' +
           '<span class="op-rank">' + esc(op.rank || '') + '</span>' + portrait +
           '<div class="op-name">' + esc(op.name) + '</div><div class="op-role">' + esc(op.role || '') + '</div></div>' +
@@ -401,16 +401,16 @@
       (ct.note ? '<p class="reveal" style="color:var(--gold);font-family:var(--hud);font-size:.82rem;letter-spacing:.02em;max-width:46ch">' + esc(ct.note) + '</p>' : '') +
       '<div class="contact-grid">' +
         '<div class="reveal"><div class="contact-links">' + links + '</div></div>' +
-        '<form class="form reveal" id="contactForm">' +
-          '<input name="name" placeholder="Name" autocomplete="name" />' +
-          '<input name="email" type="email" placeholder="Email" autocomplete="email" required />' +
-          '<select name="intent">' +
+        '<form class="form reveal" id="contactForm" aria-label="Contact General Dank">' +
+          '<input name="name" placeholder="Name" aria-label="Your name" autocomplete="name" />' +
+          '<input name="email" type="email" placeholder="Email" aria-label="Your email" autocomplete="email" required />' +
+          '<select name="intent" aria-label="What do you need?">' +
             '<option value="">What do you need?</option>' +
             '<option>Marketing / Growth</option><option>Software / Platform</option>' +
             '<option>AI Workforce</option><option>Game / World</option>' +
             '<option>Operator Network</option><option>Investment / Partnership</option>' +
           '</select>' +
-          '<textarea name="message" placeholder="Tell me about your company, project, or future."></textarea>' +
+          '<textarea name="message" aria-label="Your message" placeholder="Tell me about your company, project, or future."></textarea>' +
           '<button class="btn primary" type="submit">Send Transmission</button>' +
           '<div class="form-msg" id="formMsg"></div>' +
         '</form>' +
@@ -443,10 +443,16 @@
   /* ---------- interactions: overlay, flips, CTAs, counters, reveals ---------- */
   function openOverlay(html) {
     var ov = $('overlay'); if (!ov) return;
+    window.__ovReturn = document.activeElement;
     ov.querySelector('.overlay-inner').innerHTML = '<button class="ov-close" aria-label="close">×</button>' + html;
-    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false');
+    ov.classList.add('open'); ov.setAttribute('aria-hidden', 'false'); ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    var cb = ov.querySelector('.ov-close'); if (cb) setTimeout(function () { try { cb.focus(); } catch (e) {} }, 40);
   }
-  function closeOverlay() { var ov = $('overlay'); if (ov) { ov.classList.remove('open', 'cinema'); ov.setAttribute('aria-hidden', 'true'); } }
+  function closeOverlay() {
+    var ov = $('overlay'); if (!ov) return;
+    ov.classList.remove('open', 'cinema'); ov.setAttribute('aria-hidden', 'true');
+    if (window.__ovReturn && window.__ovReturn.focus) try { window.__ovReturn.focus(); } catch (e) {}
+  }
 
   /* cinematic full-screen case-study takeover */
   function openCinema(it) {
@@ -508,11 +514,14 @@
       if (op) { op.classList.toggle('flipped'); return; }
       if (e.target.closest('.ov-close') || e.target.id === 'overlay') { closeOverlay(); return; }
       var tog = e.target.closest('.nav-toggle');
-      if (tog) { $('nav').classList.toggle('open'); return; }
+      if (tog) { var nv = $('nav'); nv.classList.toggle('open'); tog.setAttribute('aria-expanded', nv.classList.contains('open') ? 'true' : 'false'); return; }
       var navlink = e.target.closest('.nav .links a');
       if (navlink) { $('nav').classList.remove('open'); }
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeOverlay(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeOverlay(); return; }
+      if ((e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') && e.target && e.target.matches && e.target.matches('.poster,.div-card,.op,.prod')) { e.preventDefault(); e.target.click(); }
+    });
   }
 
   /* reveal on scroll */

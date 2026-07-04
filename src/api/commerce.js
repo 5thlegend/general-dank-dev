@@ -9,7 +9,7 @@
      wrangler secret put PAYPAL_CLIENT_ID / PAYPAL_SECRET
      (+ optional var PAYPAL_ENV = "sandbox" | "live")
    ============================================================ */
-import { json, requireAdmin } from '../lib/auth.js';
+import { json, requireAdmin, rateLimited } from '../lib/auth.js';
 import { getContent } from '../lib/store.js';
 
 const cents = (d) => Math.round(Number(d || 0) * 100);
@@ -58,6 +58,8 @@ function paypalCfg(env) {
 
 // POST /api/checkout  -> creates a pending order, returns order_no + total
 export async function onCheckout({ request, env }) {
+  const ip = request.headers.get('cf-connecting-ip') || 'anon';
+  if (await rateLimited(env, 'checkout', ip, 12, 10 * 60000)) return json({ error: 'rate_limited', retryAfter: '10m' }, 429);
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') return json({ error: 'bad_body' }, 400);
   const cust = body.customer || {};

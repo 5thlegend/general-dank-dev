@@ -10,7 +10,7 @@
 import {
   getContent, getOverrides, setOverrides, recordLead, listLeads, metrics,
 } from '../lib/store.js';
-import { json, requireAdmin } from '../lib/auth.js';
+import { json, requireAdmin, rateLimited } from '../lib/auth.js';
 
 /* ---------- PUBLIC ---------- */
 export async function onConfig({ env }) {
@@ -18,6 +18,8 @@ export async function onConfig({ env }) {
 }
 
 export async function onContact({ env, request }) {
+  const ip = request.headers.get('cf-connecting-ip') || 'anon';
+  if (await rateLimited(env, 'contact', ip, 5, 10 * 60000)) return json({ error: 'rate_limited', retryAfter: '10m' }, 429);
   const body = await request.json().catch(() => null);
   if (!body || typeof body !== 'object') return json({ error: 'bad_body' }, 400);
   if (!body.email && !body.name && !body.message) return json({ error: 'empty' }, 400);

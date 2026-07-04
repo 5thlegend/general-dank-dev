@@ -58,7 +58,7 @@
     var pkgs = (M().packages || []).filter(function (p) { return activeCat === 'All' || p.category === activeCat; });
     el.innerHTML = pkgs.map(function (p) {
       var poster = p.poster ? 'style="background-image:url(\'' + esc(p.poster) + '\')"' : 'style="background:radial-gradient(80% 70% at 30% 15%,rgba(124,92,255,.5),transparent 60%),linear-gradient(160deg,#191426,#0a0b10)"';
-      return '<article class="pkg" data-detail="' + esc(p.id) + '">' +
+      return '<article class="pkg" role="button" tabindex="0" aria-label="' + esc(p.name) + '" data-detail="' + esc(p.id) + '">' +
         '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div>' +
         '<div class="pk-body"><div class="pk-name">' + esc(p.name) + '</div><div class="pk-tag">' + esc(p.tagline || '') + '</div>' +
         '<div class="pk-foot"><div class="pk-price">' + d(p.price) + ' <small>' + unit(p.unit) + '</small></div>' +
@@ -218,7 +218,10 @@
     document.addEventListener('change', function (e) {
       var ad = e.target.closest('[data-addon]'); if (ad) { toggleAddon(ad.getAttribute('data-addon'), ad.checked); if ($('coSummary')) renderSummary(); }
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeOverlay(); closeCart(); } });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { closeOverlay(); closeCart(); return; }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.pkg')) { e.preventDefault(); e.target.click(); }
+    });
   }
 
   function start() {

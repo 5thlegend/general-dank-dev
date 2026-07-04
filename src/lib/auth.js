@@ -158,3 +158,17 @@ export async function onLogin({ request, env }) {
 export async function onLogout() {
   return json({ ok: true }, 200, { 'set-cookie': cookieHeader('', 0) });
 }
+
+/* Generic per-IP rate limit for public write endpoints. Records a hit;
+   returns true if the caller is OVER the limit in the window. Defensive
+   (no DB -> never limits). */
+export async function rateLimited(env, bucket, ip, max, windowMs) {
+  if (!env.DB) return false;
+  try {
+    const since = Date.now() - windowMs;
+    const r = await env.DB.prepare('SELECT COUNT(*) c FROM rate_hits WHERE bucket=? AND ip=? AND ts>?').bind(bucket, ip, since).first();
+    if (r && r.c >= max) return true;
+    await env.DB.prepare('INSERT INTO rate_hits (bucket,ip,ts) VALUES (?,?,?)').bind(bucket, ip, Date.now()).run();
+    return false;
+  } catch (e) { return false; }
+}

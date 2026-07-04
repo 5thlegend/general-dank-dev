@@ -133,13 +133,17 @@
       ctx.stroke();
     }
 
-    if (!reduce) requestAnimationFrame(frame);
+    if (!reduce && !document.hidden) requestAnimationFrame(frame); else ticking = false;
   }
 
   addEventListener('resize', resize, { passive: true });
   addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth; tmy = e.clientY / innerHeight; }, { passive: true });
   addEventListener('scroll', function () { sy = window.scrollY || window.pageYOffset || 0; }, { passive: true });
 
+  var ticking = false;
+  function start() { if (ticking) return; ticking = true; requestAnimationFrame(frame); }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && !reduce) start(); }, { passive: true });
+
   resize();
-  if (reduce) { frame(); } else { requestAnimationFrame(frame); }
+  if (reduce) { frame(); } else { start(); }
 })();

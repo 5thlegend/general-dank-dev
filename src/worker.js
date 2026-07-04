@@ -63,9 +63,36 @@ export default {
     }
 
     // Everything else -> static assets in /public (SPA-style; 404s fall back to index)
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return withSecurity(res);
   },
 };
+
+// Content Security Policy — defense-in-depth. No inline scripts in our HTML;
+// inline STYLE attributes are used (style-src unsafe-inline). Google Fonts +
+// PayPal SDK allowlisted; framing denied.
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' https://www.paypal.com https://*.paypal.com",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com",
+  "img-src 'self' data: https:",
+  "connect-src 'self' https://*.paypal.com",
+  "frame-src https://*.paypal.com",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
+function withSecurity(res) {
+  const h = new Headers(res.headers);
+  h.set('X-Content-Type-Options', 'nosniff');
+  h.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  h.set('X-Frame-Options', 'DENY');
+  h.set('Permissions-Policy', 'geolocation=(), microphone=(), camera=()');
+  if ((h.get('content-type') || '').includes('text/html')) h.set('Content-Security-Policy', CSP);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers: h });
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
