@@ -561,6 +561,13 @@ body.booted .letterbox .lb-top, body.booted .letterbox .lb-bot { height: 2.4vh; 
 .co-done { text-align: center; padding: 2rem 0; }
 .co-done .big { font-family: var(--display); font-size: clamp(2rem, 6vw, 3.4rem); color: var(--gold); }
 
+/* ---------- Attention layer: cursor glow + magnetic feel ---------- */
+.cursor-glow { position: fixed; top: 0; left: 0; width: min(560px, 62vw); height: min(560px, 62vw); border-radius: 50%; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.5s var(--ease); will-change: transform;
+  background: radial-gradient(circle, rgba(124,92,255,0.16), rgba(110,231,255,0.05) 42%, transparent 70%); }
+.cursor-glow.on { opacity: 1; }
+.btn.cta, .btn.primary, .pk-add, .cart-pill { will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
+
 /* ============================================================
    DIRECTED — Chris Do rigor × Amano filigree × Virgil quotation
    ============================================================ */

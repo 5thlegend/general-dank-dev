@@ -146,4 +146,21 @@
 
   resize();
   if (reduce) { frame(); } else { start(); }
+
+  /* ---------- attention layer: cursor glow + magnetic buttons ---------- */
+  if (!reduce && window.matchMedia && matchMedia('(pointer:fine)').matches && !('ontouchstart' in window)) {
+    var glow = document.createElement('div'); glow.className = 'cursor-glow'; document.body.appendChild(glow);
+    var gx = innerWidth / 2, gy = innerHeight / 2, tgx = gx, tgy = gy;
+    addEventListener('pointermove', function (e) { tgx = e.clientX; tgy = e.clientY; glow.classList.add('on'); }, { passive: true });
+    document.addEventListener('mouseleave', function () { glow.classList.remove('on'); });
+    (function gloop() { if (!document.hidden) { gx += (tgx - gx) * 0.16; gy += (tgy - gy) * 0.16; glow.style.transform = 'translate(' + gx.toFixed(1) + 'px,' + gy.toFixed(1) + 'px) translate(-50%,-50%)'; } requestAnimationFrame(gloop); })();
+
+    var MAG = '.btn.cta,.btn.primary,.pk-add,.cart-pill', cur = null;
+    document.addEventListener('pointermove', function (e) {
+      var b = e.target.closest(MAG);
+      if (cur && b !== cur) cur.style.transform = '';
+      cur = b;
+      if (b) { var r = b.getBoundingClientRect(); var mx = e.clientX - (r.left + r.width / 2), my = e.clientY - (r.top + r.height / 2); b.style.transform = 'translate(' + (mx * 0.22).toFixed(1) + 'px,' + (my * 0.3).toFixed(1) + 'px)'; }
+    }, { passive: true });
+  }
 })();
