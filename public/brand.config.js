@@ -49,19 +49,19 @@ window.__NRC__ = {
   "hero": {
     "name": "GENERAL *DANK*",
     "rotating": [
-      "Founder",
-      "Builder",
-      "Operator",
-      "Architect"
+      "Worlds",
+      "Systems",
+      "Brands",
+      "Empires"
     ],
-    "tagline": "Building the operating systems behind tomorrow's companies.",
-    "logline": "One founder. One ecosystem. Building the operating systems behind tomorrow’s companies.",
+    "tagline": "I build the operating systems companies run on — and the ecosystem behind them.",
+    "logline": "I build the operating systems companies run on — and the ecosystem behind them.",
     "founderOf": "NEXT REALM",
     "portrait": "/assets/founder-portrait.webp",
     "buttons": [
       {
-        "label": "Request Access",
-        "href": "#contact",
+        "label": "Explore Packages",
+        "href": "/packages",
         "kind": "cta"
       },
       {
@@ -70,8 +70,8 @@ window.__NRC__ = {
         "kind": "ghost"
       },
       {
-        "label": "View Projects",
-        "href": "#projects",
+        "label": "Request Access",
+        "href": "#contact",
         "kind": "ghost"
       }
     ]

@@ -54,6 +54,7 @@
   var SLATE = [
     ['belong', 'Choose Your Campaign', 'Seven doors. Pick yours.'],
     ['build', 'The Slate', 'What we put into production.'],
+    ['featured', 'The Store', 'What you can buy — instantly.'],
     ['proof', 'Selected Filmography', "Things we've shipped."],
     ['who', 'Origin Story', 'How one build became a realm.'],
     ['next-realm', 'The Cinematic Universe', 'One universe. Many worlds.'],
@@ -207,6 +208,26 @@
       '<div class="rail-head reveal"><h2 class="h-1">' + esc(b.kicker || 'What do I build?') + '</h2></div>' +
       '<div class="rail">' + cards + '</div>' +
       ctaBand((C.ctas && C.ctas.default) || 'Start a Project', 'default')));
+  }
+
+  /* ---------- FEATURED PACKAGES (primary funnel to the marketplace) ---------- */
+  function renderFeatured() {
+    var m = C.marketplace || {}; var pkgs = (m.packages || []).slice(0, 3);
+    if (!pkgs.length) { set('featured', ''); return; }
+    var sym = m.symbol || '$';
+    function u(x) { return x === 'month' ? '/mo' : x === 'session' ? '/session' : 'one-time'; }
+    var cards = pkgs.map(function (p) {
+      var poster = p.poster ? 'style="background-image:url(' + "'" + esc(p.poster) + "'" + ')"' : '';
+      return '<a class="pkg reveal" href="/packages" aria-label="' + esc(p.name) + '">' +
+        '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div>' +
+        '<div class="pk-body"><div class="pk-name">' + esc(p.name) + '</div><div class="pk-tag">' + esc(p.tagline || '') + '</div>' +
+        '<div class="pk-foot"><div class="pk-price">' + sym + Number(p.price).toLocaleString() + ' <small>' + u(p.unit) + '</small></div><span class="pk-add">View →</span></div></div></a>';
+    }).join('');
+    set('featured', wrap(kicker('Marketplace') +
+      '<h2 class="h-1 reveal">What you can buy.</h2>' +
+      '<p class="lead reveal">Productized builds — browse, bundle, and start instantly.</p>' +
+      '<div class="shop-grid" style="margin-top:2rem">' + cards + '</div>' +
+      '<div class="btns reveal"><a class="btn cta" href="/packages">Explore all packages →</a></div>'));
   }
 
   /* ---------- PROOF (scroll 3) ---------- */
@@ -629,7 +650,7 @@
   /* ---------- render everything ---------- */
   function renderAll() {
     applyTheme(C.theme);
-    tryRender(renderNav); tryRender(renderHero); tryRender(renderAudiences); tryRender(renderBuild); tryRender(renderProof);
+    tryRender(renderNav); tryRender(renderHero); tryRender(renderAudiences); tryRender(renderBuild); tryRender(renderFeatured); tryRender(renderProof);
     tryRender(renderWho); tryRender(renderNextRealm); tryRender(renderEcosystem); tryRender(renderProducts);
     tryRender(renderServices); tryRender(renderOperators); tryRender(renderProjects); tryRender(renderResults);
     tryRender(renderVision); tryRender(renderCommand); tryRender(renderContact); tryRender(renderFooter);

@@ -45,15 +45,15 @@ export const DEFAULTS = {
   /* ---------- SCROLL 1 — Hero ---------- */
   hero: {
     name: 'GENERAL *DANK*',
-    rotating: ['Founder', 'Builder', 'Operator', 'Architect'],
-    tagline: "Building the operating systems behind tomorrow's companies.",
-    logline: 'One founder. One ecosystem. Building the operating systems behind tomorrow’s companies.',
+    rotating: ['Worlds', 'Systems', 'Brands', 'Empires'],
+    tagline: 'I build the operating systems companies run on — and the ecosystem behind them.',
+    logline: 'I build the operating systems companies run on — and the ecosystem behind them.',
     founderOf: 'NEXT REALM',
     portrait: '/assets/founder-portrait.webp', // real founder key art (salvaged + optimized)
     buttons: [
-      { label: 'Request Access', href: '#contact', kind: 'cta' },
+      { label: 'Explore Packages', href: '/packages', kind: 'cta' },
       { label: '▶ Watch the Slate', href: '#build', kind: 'ghost' },
-      { label: 'View Projects', href: '#projects', kind: 'ghost' },
+      { label: 'Request Access', href: '#contact', kind: 'ghost' },
     ],
   },
 
