@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Command · General Dank Admin</title>
+  <style>
+    :root{
+      --bg:#050608;--panel:#101318;--panel2:#161a22;--line:rgba(215,220,229,.12);--line2:rgba(215,220,229,.22);
+      --ink:#EAF0FA;--muted:#8B93A7;--violet:#7C5CFF;--cyan:#6EE7FF;--emerald:#3DF7B4;--gold:#F2D79A;--red:#ff6b6b;
+      --serif:'Inter Tight',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+    a{color:var(--cyan)}
+    .hidden{display:none!important}
+    /* login */
+    .login{min-height:100vh;display:grid;place-content:center;gap:1rem;padding:2rem;text-align:center}
+    .login h1{font-family:var(--serif);font-weight:800;letter-spacing:.1em;font-size:1.4rem}
+    .login p{color:var(--muted);font-size:.85rem}
+    .login input{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:.8rem 1rem;color:var(--ink);width:min(340px,80vw);font-size:.95rem}
+    .login button{background:linear-gradient(100deg,var(--violet),#6a4bff);border:0;color:#fff;padding:.8rem 1.4rem;border-radius:10px;font-weight:600;cursor:pointer}
+    .err{color:var(--red);font-size:.8rem;min-height:1.2em}
+    /* shell */
+    .top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.2rem;background:rgba(8,10,14,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .top .brand{font-family:var(--serif);font-weight:700;letter-spacing:.14em;font-size:.8rem;text-transform:uppercase}
+    .top .tabs{display:flex;gap:.3rem;flex-wrap:wrap}
+    .tab{background:none;border:1px solid transparent;color:var(--muted);padding:.45rem .8rem;border-radius:8px;cursor:pointer;font-size:.8rem}
+    .tab.active{color:var(--ink);border-color:var(--line2);background:var(--panel)}
+    .top .actions{display:flex;gap:.5rem;align-items:center}
+    .btn{background:var(--panel);border:1px solid var(--line2);color:var(--ink);padding:.5rem .9rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:600}
+    .btn.primary{background:linear-gradient(100deg,var(--violet),#6a4bff);border-color:transparent;color:#fff}
+    .btn.gold{background:linear-gradient(100deg,var(--gold),#e7c67f);border-color:transparent;color:#201a0c}
+    .btn.danger{border-color:rgba(255,107,107,.4);color:var(--red)}
+    .btn:disabled{opacity:.5;cursor:not-allowed}
+    .save-state{font-size:.75rem;color:var(--muted)}
+    main{max-width:1000px;margin:0 auto;padding:1.4rem}
+    .view{display:none}.view.active{display:block}
+    h2.vh{font-family:var(--serif);font-weight:800;font-size:1.3rem;margin-bottom:.3rem}
+    .sub{color:var(--muted);font-size:.82rem;margin-bottom:1.2rem}
+    /* metrics */
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-bottom:1.4rem}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:1rem}
+    .card .k{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+    .card .v{font-family:var(--serif);font-weight:800;font-size:1.8rem;margin-top:.3rem}
+    table{width:100%;border-collapse:collapse;font-size:.82rem}
+    th,td{text-align:left;padding:.6rem .5rem;border-bottom:1px solid var(--line)}
+    th{color:var(--muted);font-weight:600;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}
+    /* editor tree */
+    .grp{border:1px solid var(--line);border-radius:12px;margin:.6rem 0;background:var(--panel)}
+    .grp>.grp-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .9rem;cursor:pointer;user-select:none}
+    .grp>.grp-head .gk{font-family:var(--serif);font-weight:700;font-size:.92rem;text-transform:capitalize}
+    .grp>.grp-head .meta{color:var(--muted);font-size:.72rem}
+    .grp>.grp-body{padding:.2rem .9rem .8rem;border-top:1px solid var(--line);display:none}
+    .grp.open>.grp-body{display:block}
+    .grp.nested{background:var(--panel2)}
+    .field{display:flex;flex-direction:column;gap:.25rem;margin:.55rem 0}
+    .field>label{font-size:.72rem;color:var(--muted);text-transform:capitalize;letter-spacing:.04em}
+    .field input[type=text],.field input[type=number],.field textarea{background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:.55rem .7rem;color:var(--ink);font-family:var(--sans);font-size:.85rem;width:100%}
+    .field textarea{min-height:70px;resize:vertical}
+    .field .rowline{display:flex;gap:.4rem;align-items:center}
+    .field.color .rowline input[type=color]{width:42px;height:36px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);padding:2px}
+    .cbx{display:flex;align-items:center;gap:.5rem}
+    .item{border:1px dashed var(--line2);border-radius:10px;padding:.4rem .7rem;margin:.5rem 0;position:relative}
+    .item.dragging{opacity:.4}
+    .item.drop-target{border-style:solid;border-color:var(--violet);box-shadow:0 -2px 0 var(--violet)}
+    .item>.item-head{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+    .item>.item-head .lead{display:flex;align-items:center;gap:.4rem;min-width:0}
+    .item>.item-head .idx{font-size:.72rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .drag-handle{cursor:grab;color:var(--muted);font-size:.9rem;line-height:1;user-select:none;padding:0 .2rem}
+    .drag-handle:active{cursor:grabbing}
+    .prim-list .prim{display:flex;gap:.4rem;margin:.35rem 0}
+    .prim-list .prim input{flex:1}
+    .minibtn{background:var(--panel2);border:1px solid var(--line2);color:var(--muted);border-radius:7px;padding:.3rem .55rem;cursor:pointer;font-size:.72rem}
+    .minibtn:hover{color:var(--ink)}
+    .minibtn.rm{border-color:rgba(255,107,107,.35);color:var(--red)}
+    .addrow{margin:.5rem 0}
+    /* raw */
+    #raw{width:100%;min-height:60vh;background:var(--bg);border:1px solid var(--line2);border-radius:12px;color:var(--emerald);font-family:ui-monospace,Menlo,monospace;font-size:.78rem;padding:1rem;line-height:1.5}
+    .hint{color:var(--muted);font-size:.76rem;margin:.5rem 0}
+    .toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--line2);border-radius:10px;padding:.7rem 1.2rem;font-size:.82rem;opacity:0;transition:.3s;z-index:20}
+    .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .toast.ok{border-color:rgba(61,247,180,.5)}.toast.bad{border-color:rgba(255,107,107,.5);color:var(--red)}
+    /* media manager */
+    .dropzone{display:block;border:1.5px dashed var(--line2);border-radius:14px;padding:2rem;text-align:center;cursor:pointer;color:var(--muted);transition:.15s;background:var(--panel)}
+    .dropzone:hover,.dropzone.drag{border-color:var(--violet);color:var(--ink);background:var(--panel2)}
+    .dropzone .dz-inner b{color:var(--ink)}
+    .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem;margin-top:1rem}
+    .media-tile{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);position:relative}
+    .media-tile .thumb{width:100%;aspect-ratio:1;object-fit:cover;background:#0a0b10 url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\"><rect width=\"20\" height=\"20\" fill=\"%23101318\"/></svg>');display:block;cursor:pointer}
+    .media-tile .meta{padding:.45rem .55rem;font-size:.66rem;color:var(--muted);display:flex;justify-content:space-between;gap:.3rem;align-items:center}
+    .media-tile .meta .k{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .media-tile .acts{display:flex;gap:.3rem;padding:0 .55rem .55rem}
+    .media-tile .acts button{flex:1}
+    .media-empty{grid-column:1/-1;color:var(--muted);font-size:.85rem;padding:1rem;text-align:center}
+    /* image field in editor */
+    .field.img .img-row{display:flex;gap:.5rem;align-items:center}
+    .field.img .img-prev{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid var(--line2);background:#0a0b10;flex:0 0 44px}
+    .field.img input{flex:1}
+    /* picker modal */
+    .picker{position:fixed;inset:0;z-index:40;background:rgba(3,4,6,.8);display:flex;align-items:center;justify-content:center;padding:1.2rem}
+    .picker-box{width:min(880px,100%);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:1rem 1.2rem}
+    .picker-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;position:sticky;top:0;background:var(--panel);padding-bottom:.6rem;border-bottom:1px solid var(--line);margin:-.2rem 0 .4rem}
+    .picker-grid .media-tile .thumb{cursor:pointer}
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login" class="login">
+    <h1>◇ COMMAND</h1>
+    <p>General Dank · Admin. Enter your command token.</p>
+    <input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="current-password" />
+    <div><button id="loginBtn" class="btn primary">Enter Command Center</button></div>
+    <div id="loginErr" class="err"></div>
+  </div>
+
+  <!-- SHELL -->
+  <div id="shell" class="hidden">
+    <div class="top">
+      <span class="brand">◇ General Dank · Command</span>
+      <div class="tabs">
+        <button class="tab active" data-view="dash">Dashboard</button>
+        <button class="tab" data-view="content">Content</button>
+        <button class="tab" data-view="media">Media</button>
+        <button class="tab" data-view="leads">Leads</button>
+        <button class="tab" data-view="raw">Raw JSON</button>
+      </div>
+      <div class="actions">
+        <span id="saveState" class="save-state"></span>
+        <button id="saveBtn" class="btn gold">Save & Publish</button>
+        <a class="btn" href="/" target="_blank">View site ↗</a>
+        <button id="logoutBtn" class="btn">Logout</button>
+      </div>
+    </div>
+
+    <main>
+      <section id="view-dash" class="view active">
+        <h2 class="vh">Dashboard</h2>
+        <div class="sub">Live state of the command center.</div>
+        <div id="metricCards" class="cards"></div>
+        <h3 class="vh" style="font-size:1rem">Recent leads</h3>
+        <table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Intent</th></tr></thead><tbody id="recentLeads"></tbody></table>
+      </section>
+
+      <section id="view-content" class="view">
+        <h2 class="vh">Content</h2>
+        <div class="sub">Edit everything. New fields you add to the model appear here automatically. Click <b>Save &amp; Publish</b> to go live instantly — no redeploy.</div>
+        <div style="margin-bottom:.8rem;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button id="expandAll" class="minibtn">Expand all</button>
+          <button id="collapseAll" class="minibtn">Collapse all</button>
+          <button id="resetDefaults" class="btn danger" style="margin-left:auto">Reset to code defaults</button>
+        </div>
+        <div id="editor"></div>
+      </section>
+
+      <section id="view-media" class="view">
+        <h2 class="vh">Media</h2>
+        <div class="sub">Upload images once, use them anywhere. In <b>Content</b>, image fields get a <b>Pick</b> button that opens this library. Stored on Cloudflare R2, served at <code>/media/…</code>. PNG · JPG · WebP · GIF · AVIF, up to 8&nbsp;MB.</div>
+        <label class="dropzone" id="dropzone">
+          <input id="uploadInput" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple class="hidden">
+          <div class="dz-inner"><b>Drop images here</b> or click to upload</div>
+        </label>
+        <div id="uploadState" class="hint"></div>
+        <div id="mediaGrid" class="media-grid"></div>
+      </section>
+
+      <section id="view-leads" class="view">
+        <h2 class="vh">Leads</h2>
+        <div class="sub">Every contact + contextual CTA submission.</div>
+        <table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Intent</th><th>Message</th></tr></thead><tbody id="leadsBody"></tbody></table>
+      </section>
+
+      <section id="view-raw" class="view">
+        <h2 class="vh">Raw JSON</h2>
+        <div class="sub">Power mode. This is the full published content document.</div>
+        <div style="display:flex;gap:.5rem;margin-bottom:.5rem;flex-wrap:wrap">
+          <button id="rawFromEditor" class="minibtn">← Pull from editor</button>
+          <button id="rawToEditor" class="minibtn">Push to editor →</button>
+          <button id="exportBtn" class="minibtn">Export .json</button>
+          <label class="minibtn" style="cursor:pointer">Import .json<input id="importFile" type="file" accept="application/json" class="hidden"></label>
+        </div>
+        <textarea id="raw" spellcheck="false"></textarea>
+        <div class="hint">Must be valid JSON. Save &amp; Publish writes this to the live site.</div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Media picker modal (used by image fields in the editor) -->
+  <div id="picker" class="picker hidden">
+    <div class="picker-box">
+      <div class="picker-head">
+        <b>Pick an image</b>
+        <div style="display:flex;gap:.5rem">
+          <label class="minibtn" style="cursor:pointer">Upload new<input id="pickerUpload" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" multiple class="hidden"></label>
+          <button class="minibtn" id="pickerClear">Clear field</button>
+          <button class="minibtn" id="pickerClose">Close</button>
+        </div>
+      </div>
+      <div id="pickerGrid" class="media-grid picker-grid"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/admin.js?v=6"></script>
+</body>
+</html>

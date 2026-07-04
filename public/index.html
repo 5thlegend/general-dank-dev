@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>General Dank — Command Center</title>
+  <meta name="description" content="Building the operating systems behind tomorrow's companies. Founder of Next Realm." />
+  <meta name="theme-color" content="#050608" />
+  <meta property="og:title" content="General Dank — Command Center" />
+  <meta property="og:description" content="Building the operating systems behind tomorrow's companies." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/og.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=4" />
+</head>
+<body>
+  <!-- Boot splash -->
+  <div id="boot" class="boot" aria-hidden="true">
+    <div class="boot-mark">GENERAL&nbsp;DANK</div>
+    <div class="boot-sub">initializing command center</div>
+    <div class="boot-bar"><span></span></div>
+  </div>
+
+  <!-- Galaxy background (canvas) -->
+  <canvas id="galaxy" class="galaxy" aria-hidden="true"></canvas>
+  <div class="nebula" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Cinematic frame layers -->
+  <div class="letterbox" aria-hidden="true"><span class="lb-top"></span><span class="lb-bot"></span></div>
+  <div class="scroll-prog" aria-hidden="true"></div>
+
+  <!-- Sticky nav -->
+  <header id="nav" class="nav"></header>
+
+  <main id="app">
+    <!-- Scroll 1 -->
+    <section id="hero" class="hero section"></section>
+    <!-- Audience router — every visitor finds where they belong -->
+    <section id="belong" class="section belong-section"></section>
+    <!-- Scroll 2 -->
+    <section id="build" class="section rail-section"></section>
+    <!-- Scroll 3 -->
+    <section id="proof" class="section rail-section"></section>
+
+    <!-- The real website -->
+    <section id="who" class="section"></section>
+    <section id="next-realm" class="section"></section>
+    <section id="ecosystem" class="section"></section>
+    <section id="products" class="section"></section>
+    <section id="services" class="section"></section>
+    <section id="operators" class="section"></section>
+    <section id="projects" class="section rail-section"></section>
+    <section id="results" class="section"></section>
+    <section id="vision" class="section"></section>
+    <section id="command" class="section"></section>
+    <section id="contact" class="section"></section>
+  </main>
+
+  <footer id="footer" class="footer"></footer>
+
+  <!-- Cinematic project overlay (Apple-style transition target) -->
+  <div id="overlay" class="overlay" aria-hidden="true"><div class="overlay-inner"></div></div>
+
+  <!-- Persistent sticky CTA (fades in after hero) -->
+  <a class="sticky-cta" id="stickyCta" href="#contact" data-cta="default">Request Access <span>▸</span></a>
+
+  <noscript>
+    <div style="padding:4rem 1.5rem;text-align:center;color:#D7DCE5;font-family:sans-serif">
+      <h1>GENERAL DANK</h1>
+      <p>Building the operating systems behind tomorrow's companies. Founder of Next Realm.</p>
+      <p>Enable JavaScript to enter the command center.</p>
+    </div>
+  </noscript>
+
+  <script src="/brand.config.js?v=4"></script>
+  <script src="/galaxy.js?v=4"></script>
+  <script src="/app.js?v=5"></script>
+</body>
+</html>

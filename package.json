@@ -1,0 +1,17 @@
+{
+  "name": "general-dank-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "GENERAL DANK — Command Center. Content-driven founder operating system on one Cloudflare Worker.",
+  "scripts": {
+    "gen": "node scripts/gen-brand.mjs",
+    "dev": "npm run gen && wrangler dev",
+    "deploy": "npm run gen && wrangler deploy",
+    "migrate:local": "wrangler d1 execute general-dank-db --local --file migrations/0001_init.sql",
+    "migrate:remote": "wrangler d1 execute general-dank-db --remote --file migrations/0001_init.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.90.0"
+  }
+}

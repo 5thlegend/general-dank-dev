@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "general-dank",
+      "runtimeExecutable": "wrangler",
+      "runtimeArgs": ["dev", "--port", "8799", "--local"],
+      "port": 8799
+    }
+  ]
+}

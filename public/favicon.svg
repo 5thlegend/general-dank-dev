@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="bg" cx="60%" cy="30%" r="80%">
+      <stop offset="0%" stop-color="#1a1530"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="mk" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#6EE7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <circle cx="44" cy="18" r="18" fill="#7C5CFF" opacity="0.28"/>
+  <text x="32" y="44" font-family="Inter Tight, Arial, sans-serif" font-size="30" font-weight="800" text-anchor="middle" fill="url(#mk)" letter-spacing="-1">GD</text>
+</svg>

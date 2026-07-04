@@ -1,0 +1,39 @@
+name = "general-dank-site"
+main = "src/worker.js"
+compatibility_date = "2025-06-01"
+
+# Keep the workers.dev URL alive alongside the custom domain
+workers_dev = true
+
+# Custom domain (provisions DNS + cert; requires nextrealm.link on this account)
+routes = [
+  { pattern = "portfolio.nextrealm.link", custom_domain = true },
+]
+
+# Static cinematic front-end (the /public world)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+# SPA-ish: unknown routes fall back to index.html so deep links work
+not_found_handling = "single-page-application"
+
+# Content store + lead capture. database_id is filled after `wrangler d1 create`.
+[[d1_databases]]
+binding = "DB"
+database_name = "general-dank-db"
+database_id = "7e14c514-c865-44ae-b574-46d7fece2c38"
+
+# Media store — admin uploads land here, served publicly at /media/<key>
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "general-dank-media"
+
+[observability]
+enabled = true
+
+# Cloudflare Access SSO — validate the edge-injected JWT so passing Access
+# logs you into /admin without also typing the app token. AUD is the Access
+# application's audience tag; team domain is the Zero Trust org.
+[vars]
+ACCESS_TEAM_DOMAIN = "solitary-water-46e7.cloudflareaccess.com"
+ACCESS_AUD = "1ef79abadffb2758a24bf6f45da609283dc886f0454a1d24eef326658eb3e6fa"

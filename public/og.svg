@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="75%" cy="25%" r="70%">
+      <stop offset="0%" stop-color="#171227"/>
+      <stop offset="100%" stop-color="#050608"/>
+    </radialGradient>
+    <linearGradient id="mk" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D7DCE5"/>
+      <stop offset="55%" stop-color="#7C5CFF"/>
+      <stop offset="100%" stop-color="#6EE7FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="960" cy="150" r="240" fill="#7C5CFF" opacity="0.22"/>
+  <circle cx="240" cy="520" r="180" fill="#6EE7FF" opacity="0.10"/>
+  <text x="90" y="300" font-family="Inter Tight, Arial, sans-serif" font-size="120" font-weight="800" fill="url(#mk)" letter-spacing="-3">GENERAL DANK</text>
+  <text x="96" y="370" font-family="Inter, Arial, sans-serif" font-size="34" fill="#8B93A7">Building the operating systems behind tomorrow's companies.</text>
+  <text x="96" y="470" font-family="Inter Tight, Arial, sans-serif" font-size="26" font-weight="700" fill="#F2D79A" letter-spacing="4">FOUNDER OF NEXT REALM</text>
+</svg>
