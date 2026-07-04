@@ -218,7 +218,7 @@
     function u(x) { return x === 'month' ? '/mo' : x === 'session' ? '/session' : 'one-time'; }
     var cards = pkgs.map(function (p) {
       var poster = p.poster ? 'style="background-image:url(' + "'" + esc(p.poster) + "'" + ')"' : '';
-      return '<a class="pkg reveal" href="/packages" aria-label="' + esc(p.name) + '">' +
+      return '<a class="pkg reveal" href="/packages#' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
         '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div>' +
         '<div class="pk-body"><div class="pk-name">' + esc(p.name) + '</div><div class="pk-tag">' + esc(p.tagline || '') + '</div>' +
         '<div class="pk-foot"><div class="pk-price">' + sym + Number(p.price).toLocaleString() + ' <small>' + u(p.unit) + '</small></div><span class="pk-add">View →</span></div></div></a>';
@@ -517,7 +517,7 @@
   function bindInteractions() {
     document.addEventListener('click', function (e) {
       var door = e.target.closest('[data-goto]');
-      if (door) { setIntent(door.getAttribute('data-intent')); var t = $(door.getAttribute('data-goto').replace('#', '')); if (t) t.scrollIntoView({ behavior: 'smooth' }); return; }
+      if (door) { var g = door.getAttribute('data-goto') || ''; if (g.charAt(0) === '/') { location.href = g; return; } setIntent(door.getAttribute('data-intent')); var t = $(g.replace('#', '')); if (t) t.scrollIntoView({ behavior: 'smooth' }); return; }
       var cta = e.target.closest('[data-cta]');
       if (cta) { ctaToContact(cta.getAttribute('data-cta')); return; }
       var prod = e.target.closest('[data-prod]');

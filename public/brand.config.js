@@ -82,9 +82,15 @@ window.__NRC__ = {
     "items": [
       {
         "label": "Business Owner",
-        "line": "Growth engines, platforms, automation.",
-        "to": "#build",
+        "line": "Websites, platforms & growth — as products you can buy today.",
+        "to": "/packages",
         "intent": "marketing"
+      },
+      {
+        "label": "Enterprise",
+        "line": "Operator-grade systems & AI, packaged and priced.",
+        "to": "/packages",
+        "intent": "software"
       },
       {
         "label": "Investor",
@@ -97,12 +103,6 @@ window.__NRC__ = {
         "line": "Worlds, technology, lore, concepts.",
         "to": "#build",
         "intent": "games"
-      },
-      {
-        "label": "Enterprise",
-        "line": "Operator-grade systems & AI.",
-        "to": "#products",
-        "intent": "software"
       },
       {
         "label": "Creator",
@@ -1006,7 +1006,7 @@ window.__NRC__ = {
     "games": "Let's Build Worlds",
     "operators": "Join the Operator Network",
     "vision": "Build the Future With Us",
-    "default": "Start a Project"
+    "default": "Start a Build"
   },
   "marketplace": {
     "kicker": "The Marketplace",

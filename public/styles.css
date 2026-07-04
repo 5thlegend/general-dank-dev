@@ -561,6 +561,30 @@ body.booted .letterbox .lb-top, body.booted .letterbox .lb-bot { height: 2.4vh; 
 .co-done { text-align: center; padding: 2rem 0; }
 .co-done .big { font-family: var(--display); font-size: clamp(2rem, 6vw, 3.4rem); color: var(--gold); }
 
+/* ============================================================
+   2026 platform layer — seamless nav, balanced type, focus
+   ============================================================ */
+/* Cross-document View Transitions: home ↔ packages ↔ checkout
+   cross-fade like a native app. Graceful no-op where unsupported. */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 0.42s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Balanced/pretty text wrapping — no orphans, premium headlines */
+.h-mega, .h-1, .h-2, .pk-name, .div-card .dc-title, .prod .p-name, .cinema-banner h3, .co-done h3, .title-card .tc-label { text-wrap: balance; }
+.lead, .pk-tag, .prod .p-over, .hero .tagline, .door .door-line, .cd-empty { text-wrap: pretty; }
+
+/* Modern keyboard-only focus ring */
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { border-radius: 8px; }
+
+/* Retina depth polish on the storefront cards */
+.pkg:hover { border-color: rgba(242, 215, 154, 0.35); }
+.pkg .pk-poster::after { transition: opacity var(--med); }
+.pkg:hover .pk-poster::after { opacity: 0.75; }
+
 /* ---------- Attention layer: cursor glow + magnetic feel ---------- */
 .cursor-glow { position: fixed; top: 0; left: 0; width: min(560px, 62vw); height: min(560px, 62vw); border-radius: 50%; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.5s var(--ease); will-change: transform;
   background: radial-gradient(circle, rgba(124,92,255,0.16), rgba(110,231,255,0.05) 42%, transparent 70%); }

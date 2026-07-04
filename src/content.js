@@ -62,10 +62,10 @@ export const DEFAULTS = {
     kicker: 'Find where you belong.',
     sub: 'Seven doors. Pick yours — the command center reorganizes around you.',
     items: [
-      { label: 'Business Owner', line: 'Growth engines, platforms, automation.', to: '#build', intent: 'marketing' },
+      { label: 'Business Owner', line: 'Websites, platforms & growth — as products you can buy today.', to: '/packages', intent: 'marketing' },
+      { label: 'Enterprise', line: 'Operator-grade systems & AI, packaged and priced.', to: '/packages', intent: 'software' },
       { label: 'Investor', line: 'The 20-year thesis and the roadmap.', to: '#vision', intent: 'vision' },
       { label: 'AAA Studio', line: 'Worlds, technology, lore, concepts.', to: '#build', intent: 'games' },
-      { label: 'Enterprise', line: 'Operator-grade systems & AI.', to: '#products', intent: 'software' },
       { label: 'Creator', line: 'Become a self-running world.', to: '#operators', intent: 'operators' },
       { label: 'Future Operator', line: 'Join the operator network.', to: '#operators', intent: 'operators' },
       { label: 'Recruiter / Partner', line: "Let's build something together.", to: '#contact', intent: 'default' },
@@ -282,7 +282,7 @@ export const DEFAULTS = {
     games: "Let's Build Worlds",
     operators: 'Join the Operator Network',
     vision: 'Build the Future With Us',
-    default: 'Start a Project',
+    default: 'Start a Build',
   },
 
   /* ---------- Marketplace (the money engine — Steam × Apple Store) ---------- */

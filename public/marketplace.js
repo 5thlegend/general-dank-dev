@@ -224,13 +224,19 @@
     });
   }
 
+  function openFromHash() {
+    if (!$('shopGrid')) return;
+    var id = (location.hash || '').replace('#', '');
+    if (id && pkgById(id)) openDetail(id);
+  }
   function start() {
     updateCount(); bind();
-    if ($('shopGrid')) renderShop();
+    addEventListener('hashchange', openFromHash);
+    if ($('shopGrid')) { renderShop(); openFromHash(); }
     if ($('coPanel')) renderCheckout();
     // upgrade from live content
     fetch('/api/config').then(function (r) { return r.ok ? r.json() : null; }).then(function (live) {
-      if (live) { C = live; window.__NRC__ = live; if ($('shopGrid')) renderShop(); if ($('coPanel')) renderCheckout(); }
+      if (live) { C = live; window.__NRC__ = live; if ($('shopGrid')) { renderShop(); openFromHash(); } if ($('coPanel')) renderCheckout(); }
     }).catch(function () {});
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
