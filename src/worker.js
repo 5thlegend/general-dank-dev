@@ -13,12 +13,20 @@ import {
 } from './api/admin.js';
 import { onUpload, onMediaList, onMediaDelete, serveMedia } from './api/media.js';
 import { onLogin, onLogout } from './lib/auth.js';
+import { onCheckout, onCheckoutComplete, onPayConfig, onPayCreate, onPayCapture, onAdminOrders } from './api/commerce.js';
 
 // "METHOD /path" -> handler
 const ROUTES = {
   // public
   'GET /api/config': onConfig,
   'POST /api/contact': onContact,
+  // marketplace / checkout (public; prices computed server-side)
+  'POST /api/checkout': onCheckout,
+  'POST /api/checkout/complete': onCheckoutComplete,
+  'GET /api/pay/config': onPayConfig,
+  'POST /api/pay/create': onPayCreate,
+  'POST /api/pay/capture': onPayCapture,
+  'GET /api/admin/orders': onAdminOrders,
   // auth (login exchanges ADMIN_TOKEN for an HttpOnly session cookie)
   'POST /api/admin/login': onLogin,
   'POST /api/admin/logout': onLogout,

@@ -477,6 +477,91 @@ body.booted .letterbox .lb-top, body.booted .letterbox .lb-bot { height: 2.4vh; 
 .ov-outcome { font-family: var(--display); font-size: clamp(1.6rem, 4vw, 2.6rem); color: var(--gold); line-height: 1; }
 
 /* ============================================================
+   MARKETPLACE — Steam × Apple Store storefront
+   ============================================================ */
+.shop-nav { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem var(--pad); background: rgba(8,10,14,0.72); backdrop-filter: blur(14px) saturate(1.2); border-bottom: 1px solid var(--line); }
+.shop-nav .brand { font-family: var(--serif); font-weight: 700; letter-spacing: 0.14em; font-size: 0.82rem; text-transform: uppercase; }
+.shop-nav .brand .q { color: var(--gold); }
+.shop-nav .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+.cart-pill { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.03); color: var(--ink); font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+.cart-pill:hover { border-color: var(--gold); }
+.cart-pill .count { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--gold); color: #201a0c; font-size: 0.66rem; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+.shop-main { max-width: var(--maxw); margin: 0 auto; padding: clamp(6rem, 14vh, 9rem) var(--pad) 5rem; position: relative; z-index: 2; }
+.shop-head { margin-bottom: 2rem; }
+.shop-cats { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.6rem 0 2rem; }
+.shop-cat { font-family: var(--hud); font-size: 0.74rem; letter-spacing: 0.06em; padding: 0.45rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); background: rgba(255,255,255,0.02); cursor: pointer; transition: all var(--fast); }
+.shop-cat:hover { color: var(--ink); }
+.shop-cat.active { color: #201a0c; background: linear-gradient(100deg, var(--gold), #e7c67f); border-color: transparent; font-weight: 700; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; }
+.pkg { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: linear-gradient(180deg, var(--charcoal), #0a0c11); cursor: pointer; transition: transform var(--med), border-color var(--med), box-shadow var(--med); display: flex; flex-direction: column; position: relative; }
+.pkg:hover { transform: translateY(-6px); border-color: var(--line-2); box-shadow: 0 30px 80px -34px rgba(124,92,255,0.5); }
+.pkg .pk-poster { aspect-ratio: 16/10; background-size: cover; background-position: center; position: relative; }
+.pkg .pk-poster::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,6,8,0) 40%, rgba(5,6,8,0.8)); }
+.pkg .pk-cat { position: absolute; top: 0.8rem; left: 0.8rem; z-index: 1; font-family: var(--hud); font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); background: rgba(0,0,0,0.5); border: 1px solid var(--line-2); padding: 0.25rem 0.55rem; border-radius: 6px; }
+.pkg .pk-body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
+.pkg .pk-name { font-family: var(--serif); font-weight: 700; font-size: 1.2rem; line-height: 1.1; }
+.pkg .pk-tag { color: var(--muted); font-size: 0.82rem; flex: 1; }
+.pkg .pk-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 0.6rem; }
+.pkg .pk-price { font-family: var(--serif); font-weight: 800; font-size: 1.3rem; color: var(--gold); }
+.pkg .pk-price small { font-size: 0.7rem; color: var(--muted); font-weight: 500; }
+.pkg .pk-add { font-size: 0.76rem; font-weight: 700; padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.03); color: var(--ink); cursor: pointer; transition: all var(--fast); }
+.pkg .pk-add:hover { background: linear-gradient(100deg, var(--gold), #e7c67f); color: #201a0c; border-color: transparent; }
+
+/* product detail overlay reuses .overlay; extra bits */
+.pk-detail-poster { aspect-ratio: 16/9; background-size: cover; background-position: center; border-radius: 14px; margin-bottom: 1.2rem; position: relative; }
+.pk-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.pk-list li { font-size: 0.86rem; color: var(--platinum); padding-left: 1.2rem; position: relative; }
+.pk-list li::before { content: '✦'; position: absolute; left: 0; color: var(--gold); font-size: 0.7rem; }
+.pk-faq { border-top: 1px solid var(--line); padding-top: 0.7rem; margin-top: 0.5rem; }
+.pk-faq b { display: block; color: var(--ink); font-size: 0.86rem; }
+.pk-faq span { color: var(--muted); font-size: 0.82rem; }
+
+/* cart drawer */
+.cart-scrim { position: fixed; inset: 0; z-index: 60; background: rgba(3,4,6,0.6); backdrop-filter: blur(2px); opacity: 0; visibility: hidden; transition: opacity 0.3s var(--ease), visibility 0.3s; }
+.cart-scrim.open { opacity: 1; visibility: visible; }
+.cart-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 61; width: min(420px, 100%); background: linear-gradient(180deg, var(--glass-2), #0a0b10); border-left: 1px solid var(--line-2); transform: translateX(100%); transition: transform 0.4s var(--ease); display: flex; flex-direction: column; }
+.cart-drawer.open { transform: none; }
+.cart-drawer .cd-head { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--line); }
+.cart-drawer .cd-head h3 { font-family: var(--serif); font-weight: 800; font-size: 1.2rem; }
+.cart-drawer .cd-body { flex: 1; overflow-y: auto; padding: 1rem 1.3rem; }
+.cart-drawer .cd-foot { border-top: 1px solid var(--line); padding: 1.2rem 1.3rem; }
+.cd-line { display: flex; gap: 0.8rem; padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+.cd-line .cl-name { font-weight: 600; font-size: 0.9rem; }
+.cd-line .cl-meta { color: var(--muted); font-size: 0.74rem; }
+.cd-line .cl-price { margin-left: auto; font-weight: 700; color: var(--gold); white-space: nowrap; }
+.cd-qty { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.4rem; }
+.cd-qty button { width: 22px; height: 22px; border-radius: 6px; border: 1px solid var(--line-2); background: rgba(255,255,255,0.03); color: var(--ink); cursor: pointer; font-size: 0.8rem; }
+.cd-qty .rm { margin-left: 0.5rem; color: var(--red, #ff6b6b); border: none; background: none; font-size: 0.72rem; cursor: pointer; }
+.cd-addon { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; font-size: 0.82rem; color: var(--platinum); }
+.cd-addon input { accent-color: var(--gold); }
+.cd-total { display: flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-weight: 800; font-size: 1.3rem; margin-bottom: 0.9rem; }
+.cd-total .t { color: var(--gold); }
+.cd-empty { color: var(--muted); text-align: center; padding: 2rem 0; }
+
+/* checkout */
+.co-grid { display: grid; grid-template-columns: 1fr 360px; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+@media (max-width: 860px) { .co-grid { grid-template-columns: 1fr; } }
+.co-steps { display: flex; gap: 0.5rem; margin-bottom: 1.6rem; flex-wrap: wrap; }
+.co-step { font-family: var(--hud); font-size: 0.7rem; letter-spacing: 0.08em; padding: 0.4rem 0.7rem; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.co-step.active { color: #201a0c; background: var(--gold); border-color: transparent; font-weight: 700; }
+.co-step.done { color: var(--emerald); border-color: rgba(61,247,180,0.4); }
+.co-panel { border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.2rem, 3vw, 1.8rem); background: var(--glass); }
+.co-summary { border: 1px solid var(--line); border-radius: 18px; padding: 1.4rem; background: var(--glass-2); position: sticky; top: 6rem; }
+.co-summary h4 { font-family: var(--serif); font-weight: 700; margin-bottom: 0.8rem; }
+.co-field { display: flex; flex-direction: column; gap: 0.3rem; margin-bottom: 0.9rem; }
+.co-field label { font-size: 0.76rem; color: var(--muted); }
+.co-field input, .co-field textarea, .co-field select { background: rgba(255,255,255,0.03); border: 1px solid var(--line-2); border-radius: 12px; padding: 0.8rem 1rem; color: var(--ink); font-family: var(--sans); font-size: 0.9rem; }
+.co-field textarea { min-height: 90px; resize: vertical; }
+.co-field input:focus, .co-field textarea:focus, .co-field select:focus { outline: none; border-color: var(--gold); }
+.co-terms { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.82rem; color: var(--muted); margin: 1rem 0; }
+.co-terms input { accent-color: var(--gold); margin-top: 0.2rem; }
+.co-actions { display: flex; justify-content: space-between; gap: 0.8rem; margin-top: 1.4rem; }
+#paypal-buttons { margin-top: 1rem; min-height: 46px; }
+.co-msg { font-size: 0.84rem; margin-top: 0.8rem; min-height: 1.2em; }
+.co-done { text-align: center; padding: 2rem 0; }
+.co-done .big { font-family: var(--display); font-size: clamp(2rem, 6vw, 3.4rem); color: var(--gold); }
+
+/* ============================================================
    DIRECTED — Chris Do rigor × Amano filigree × Virgil quotation
    ============================================================ */
 /* Virgil quotation labels (kickers become "LABELS") */

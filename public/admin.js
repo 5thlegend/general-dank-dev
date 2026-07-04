@@ -79,6 +79,23 @@
     }).catch(function () {});
   }
 
+  function loadOrders() {
+    api('/api/admin/orders').then(function (res) {
+      var orders = res.orders || [];
+      var paid = orders.filter(function (o) { return o.status === 'paid' || o.status === 'demo'; });
+      var rev = paid.reduce(function (a, o) { return a + (o.total || 0); }, 0);
+      var sym = (state.data.marketplace && state.data.marketplace.symbol) || '$';
+      $('ordersCards').innerHTML = card('Orders', orders.length) + card('Completed', paid.length) + card('Revenue (logged)', sym + Math.round(rev / 100).toLocaleString());
+      $('ordersBody').innerHTML = orders.map(function (o) {
+        var items = (o.items || []).map(function (i) { return esc(i.name) + ' ×' + i.qty; }).join(', ');
+        var extra = (o.addons && o.addons.length) ? ' <span style="color:var(--muted)">+' + o.addons.length + ' add-on' + (o.addons.length > 1 ? 's' : '') + '</span>' : '';
+        return '<tr><td>' + esc(new Date(o.ts).toLocaleString()) + '</td><td>' + esc(o.order_no) + '</td><td>' + esc(o.status) +
+          '</td><td>' + esc(o.name || '—') + '<br><span style="color:var(--muted);font-size:.7rem">' + esc(o.email || '') + '</span></td>' +
+          '<td style="max-width:240px">' + items + extra + '</td><td>' + sym + Math.round((o.total || 0) / 100).toLocaleString() + '</td></tr>';
+      }).join('') || '<tr><td colspan="6" style="color:var(--muted)">No orders yet.</td></tr>';
+    }).catch(function () {});
+  }
+
   /* ---------- media manager (R2) ---------- */
   function loadMedia() {
     return api('/api/admin/media').then(function (res) { state.media = res.media || []; renderMediaGrid(); return state.media; }).catch(function () { return []; });
@@ -371,6 +388,7 @@
     if (v === 'leads') loadLeads();
     if (v === 'dash') loadDash();
     if (v === 'media') loadMedia();
+    if (v === 'orders') loadOrders();
   }
 
   /* ---------- wire ---------- */

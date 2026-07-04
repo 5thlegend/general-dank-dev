@@ -123,6 +123,7 @@
         <button class="tab active" data-view="dash">Dashboard</button>
         <button class="tab" data-view="content">Content</button>
         <button class="tab" data-view="media">Media</button>
+        <button class="tab" data-view="orders">Orders</button>
         <button class="tab" data-view="leads">Leads</button>
         <button class="tab" data-view="raw">Raw JSON</button>
       </div>
@@ -165,6 +166,13 @@
         <div id="mediaGrid" class="media-grid"></div>
       </section>
 
+      <section id="view-orders" class="view">
+        <h2 class="vh">Orders</h2>
+        <div class="sub">Marketplace orders. <b>paid</b> = PayPal captured · <b>demo</b> = placed without live PayPal · <b>pending</b> = created, not completed.</div>
+        <div id="ordersCards" class="cards"></div>
+        <table><thead><tr><th>When</th><th>Order</th><th>Status</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead><tbody id="ordersBody"></tbody></table>
+      </section>
+
       <section id="view-leads" class="view">
         <h2 class="vh">Leads</h2>
         <div class="sub">Every contact + contextual CTA submission.</div>
@@ -202,6 +210,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="/admin.js?v=6"></script>
+  <script src="/admin.js?v=7"></script>
 </body>
 </html>
