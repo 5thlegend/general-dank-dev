@@ -37,3 +37,6 @@ enabled = true
 [vars]
 ACCESS_TEAM_DOMAIN = "solitary-water-46e7.cloudflareaccess.com"
 ACCESS_AUD = "1ef79abadffb2758a24bf6f45da609283dc886f0454a1d24eef326658eb3e6fa"
+# PayPal live mode — points create/capture at api-m.paypal.com. Secrets
+# (PAYPAL_CLIENT_ID / PAYPAL_SECRET) are set via `wrangler secret put`.
+PAYPAL_ENV = "live"
