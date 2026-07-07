@@ -44,6 +44,7 @@ export const DEFAULTS = {
 
   /* ---------- SCROLL 1 — Hero ---------- */
   hero: {
+    badge: 'Now booking · limited build slots this quarter',
     name: 'GENERAL *DANK*',
     rotating: ['Worlds', 'Systems', 'Brands', 'Empires'],
     tagline: 'I build the operating systems companies run on — and the ecosystem behind them.',

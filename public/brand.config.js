@@ -47,6 +47,7 @@ window.__NRC__ = {
     ]
   },
   "hero": {
+    "badge": "Now booking · limited build slots this quarter",
     "name": "GENERAL *DANK*",
     "rotating": [
       "Worlds",

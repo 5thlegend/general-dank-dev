@@ -53,20 +53,10 @@
   /* ---------- SECTOR / ACT title cards (the film cut) ---------- */
   var SLATE = [
     ['featured', 'The Store', 'Packages · products · courses · content.'],
-    ['proof', 'Selected Filmography', "Things we've shipped."],
-    ['belong', 'Choose Your Campaign', 'Seven doors. Pick yours.'],
-    ['build', 'The Slate', 'What we put into production.'],
-    ['who', 'Origin Story', 'How one build became a realm.'],
-    ['next-realm', 'The Cinematic Universe', 'One universe. Many worlds.'],
-    ['ecosystem', 'The Architecture', 'How it all fits together.'],
-    ['products', 'In Theaters / Coming Soon', 'The product slate.'],
-    ['services', 'Work With The Studio', 'Four ways in.'],
+    ['proof', 'Selected Work', "Things we've shipped."],
     ['operators', 'The Cast', 'The operators behind the work.'],
-    ['projects', 'The Reel', 'Deployments across every domain.'],
-    ['results', 'Box Office', 'The numbers that matter.'],
-    ['vision', 'Coming Soon', 'The next decade, already in production.'],
-    ['command', 'The Bridge', 'Mission control — live.'],
-    ['contact', 'Enlist', 'Start the transmission.'],
+    ['vision', 'The Vision', "What we're really building."],
+    ['contact', 'Start Here', "Let's build something worth remembering."],
   ];
   function decorateTitleCards() {
     SLATE.forEach(function (row, i) {
@@ -138,6 +128,7 @@
     set('hero', wrap(
       '<div class="hero-grid">' +
         '<div class="reveal">' +
+          (h.badge ? '<span class="hero-badge">' + esc(h.badge) + '</span>' : '') +
           '<h1 class="name kin">' + kineticHTML(h.name || 'GENERAL DANK') + '</h1>' +
           '<div class="rotator"><span class="word" id="rotword"></span></div>' +
           '<p class="tagline">' + esc(h.logline || h.tagline || '') + '</p>' +
