@@ -52,10 +52,10 @@
 
   /* ---------- SECTOR / ACT title cards (the film cut) ---------- */
   var SLATE = [
+    ['featured', 'The Store', 'Packages · products · courses · content.'],
+    ['proof', 'Selected Filmography', "Things we've shipped."],
     ['belong', 'Choose Your Campaign', 'Seven doors. Pick yours.'],
     ['build', 'The Slate', 'What we put into production.'],
-    ['featured', 'The Store', 'What you can buy — instantly.'],
-    ['proof', 'Selected Filmography', "Things we've shipped."],
     ['who', 'Origin Story', 'How one build became a realm.'],
     ['next-realm', 'The Cinematic Universe', 'One universe. Many worlds.'],
     ['ecosystem', 'The Architecture', 'How it all fits together.'],
@@ -144,6 +144,7 @@
           '<p class="founder">Founder of <b>' + esc(h.founderOf || 'NEXT REALM') + '</b></p>' +
           '<div class="hero-orn reveal">' + FILIGREE + '</div>' +
           '<div class="btns">' + btns + '</div>' +
+          heroStats() +
         '</div>' +
         '<div class="portrait hud reveal">' + portrait +
           '<div class="viewport-bar">TRANSMISSION // GENERAL DANK</div>' +
@@ -215,7 +216,7 @@
     var m = C.marketplace || {}; var pkgs = (m.packages || []).slice(0, 3);
     if (!pkgs.length) { set('featured', ''); return; }
     var sym = m.symbol || '$';
-    function u(x) { return x === 'month' ? '/mo' : x === 'session' ? '/session' : 'one-time'; }
+    function u(x) { return x === 'month' ? '/mo' : x === 'session' ? '/session' : x === 'course' ? 'lifetime' : 'one-time'; }
     var cards = pkgs.map(function (p) {
       var poster = p.poster ? 'style="background-image:url(' + "'" + esc(p.poster) + "'" + ')"' : '';
       return '<a class="pkg reveal" href="/packages#' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
@@ -225,9 +226,38 @@
     }).join('');
     set('featured', wrap(kicker('Marketplace') +
       '<h2 class="h-1 reveal">What you can buy.</h2>' +
-      '<p class="lead reveal">Productized builds — browse, bundle, and start instantly.</p>' +
+      '<p class="lead reveal editorial">Packages, products, courses &amp; content — browse, bundle, and start instantly.</p>' +
       '<div class="shop-grid" style="margin-top:2rem">' + cards + '</div>' +
-      '<div class="btns reveal"><a class="btn cta" href="/packages">Explore all packages →</a></div>'));
+      '<div class="btns reveal"><a class="btn cta" href="/packages">Explore the full store →</a></div>'));
+  }
+
+  /* inline *word* -> gold (no animation, for non-kinetic headings) */
+  function markGold(raw) {
+    return String(raw || '').split(/(\*[^*]+\*|_[^_]+_)/).map(function (t) {
+      if (/^[*_][^*_]+[*_]$/.test(t)) return '<span class="em" style="color:var(--gold);font-style:italic">' + esc(t.slice(1, -1)) + '</span>';
+      return esc(t);
+    }).join('');
+  }
+  function heroStats() {
+    var st = (C.results && C.results.stats) || [];
+    if (!st.length) return '';
+    return '<div class="hero-stats reveal">' + st.slice(0, 4).map(function (s) {
+      var v = s.text || (s.value + (s.suffix || ''));
+      return '<div class="hs"><span class="hs-v">' + esc(v) + '</span><span class="hs-l">' + esc(s.label) + '</span></div>';
+    }).join('') + '</div>';
+  }
+  function renderMarquee() {
+    var items = (C.marquee && C.marquee.items) || [];
+    if (!items.length) { set('marquee', ''); return; }
+    var row = items.map(function (x) { return '<span class="m-item">' + esc(x) + '</span>'; }).join('');
+    set('marquee', '<div class="marquee-track">' + row + row + '</div>');
+  }
+  function renderConcierge() {
+    var c = C.concierge || {};
+    set('concierge', wrap('<div class="concierge-wrap reveal">' + kicker(c.kicker || 'Not sure where to start?') +
+      '<h2 class="c-head">' + markGold(c.headline || 'Tell me what you need.') + '</h2>' +
+      '<p class="lead">' + esc(c.sub || '') + '</p>' +
+      '<a class="btn cta" href="' + esc(c.href || '#contact') + '">' + esc(c.cta || 'Find my build') + '</a></div>'));
   }
 
   /* ---------- PROOF (scroll 3) ---------- */
@@ -650,10 +680,11 @@
   /* ---------- render everything ---------- */
   function renderAll() {
     applyTheme(C.theme);
-    tryRender(renderNav); tryRender(renderHero); tryRender(renderAudiences); tryRender(renderBuild); tryRender(renderFeatured); tryRender(renderProof);
+    tryRender(renderNav); tryRender(renderHero); tryRender(renderMarquee); tryRender(renderFeatured); tryRender(renderProof);
+    tryRender(renderAudiences); tryRender(renderBuild);
     tryRender(renderWho); tryRender(renderNextRealm); tryRender(renderEcosystem); tryRender(renderProducts);
     tryRender(renderServices); tryRender(renderOperators); tryRender(renderProjects); tryRender(renderResults);
-    tryRender(renderVision); tryRender(renderCommand); tryRender(renderContact); tryRender(renderFooter);
+    tryRender(renderVision); tryRender(renderConcierge); tryRender(renderCommand); tryRender(renderContact); tryRender(renderFooter);
     tryRender(decorateTitleCards);
     initReveals(); initCounters();
     tryRender(initTitleCards); tryRender(initKineticHeadlines); tryRender(initParallax); tryRender(initTilt);

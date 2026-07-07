@@ -17,7 +17,7 @@
   function d(n) { return sym() + Number(n || 0).toLocaleString('en-US'); }
   function pkgById(id) { return (M().packages || []).find(function (p) { return p.id === id; }); }
   function addonById(id) { return (M().addons || []).find(function (a) { return a.id === id; }); }
-  function unit(u) { return u === 'month' ? '/mo' : u === 'session' ? '/session' : 'one-time'; }
+  function unit(u) { return u === 'month' ? '/mo' : u === 'session' ? '/session' : u === 'course' ? 'lifetime' : 'one-time'; }
   function strip(s) { return String(s || '').replace(/[*_]/g, ''); }
 
   /* ---------- cart (localStorage) ---------- */

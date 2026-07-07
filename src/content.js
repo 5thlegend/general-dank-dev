@@ -292,7 +292,7 @@ export const DEFAULTS = {
     sub: 'Browse. Bundle. Buy. No PDF quotes, no waiting — engagements start instantly.',
     currency: 'USD',
     symbol: '$',
-    categories: ['All', 'Software', 'Branding', 'Marketing', 'AI', 'Automation', 'Content', 'Games', 'Consulting'],
+    categories: ['All', 'Courses', 'Content', 'Software', 'Branding', 'Marketing', 'AI', 'Automation', 'Consulting'],
     addons: [
       { id: 'rush', name: 'Rush delivery', price: 500, note: 'Priority queue — ~40% faster' },
       { id: 'extra-rev', name: 'Extra revision round', price: 250, note: 'One more full pass' },
@@ -329,6 +329,26 @@ export const DEFAULTS = {
         deliverables: ['60-min working session', 'Recorded + notes', 'Action plan'],
         timeline: 'Booked within a week', included: ['Pre-call intake', 'Follow-up summary'],
         faq: [{ q: 'Can we go deeper?', a: 'Yes — bundle sessions or roll into a build.' }] },
+      { id: 'operator-os-course', name: 'Operator OS Masterclass', tagline: 'Build like an operator — the whole system.', category: 'Courses', price: 497, unit: 'course', status: 'LIVE', poster: '/assets/hero-sage.webp',
+        overview: 'The complete masterclass on building operating systems, brands, and ecosystems the way General Dank does — systems, workflow, and execution, end to end.',
+        deliverables: ['8 modules · 6+ hours', 'Templates + playbooks', 'Lifetime access + updates'],
+        timeline: 'Self-paced', included: ['Community access', 'Live Q&A'],
+        faq: [{ q: 'Who is it for?', a: 'Founders, operators, and builders who want the system, not just theory.' }] },
+      { id: 'brand-story-course', name: 'Cinematic Brand & Story', tagline: 'Make a brand people repeat.', category: 'Courses', price: 297, unit: 'course', status: 'LIVE', poster: '/assets/hero-celestial.webp',
+        overview: 'The cinematic brand + storytelling system — positioning, identity, and the narrative that actually converts strangers into believers.',
+        deliverables: ['6 modules', 'Brand + story frameworks', 'Swipe files + templates'],
+        timeline: 'Self-paced', included: ['Templates'],
+        faq: [{ q: 'Do I need design skills?', a: 'No — it teaches the system; you can hand it to any builder.' }] },
+      { id: 'reel-pack', name: 'Cinematic Reel Pack', tagline: 'Scroll-stopping reels, done for you.', category: 'Content', price: 500, unit: 'project', status: 'LIVE', poster: '/assets/archangels.webp',
+        overview: 'A pack of cinematic short-form reels produced in the Next Realm house style — hooks, motion, and sound engineered to stop the scroll and convert.',
+        deliverables: ['5 cinematic reels', 'Hooks + captions', 'Vertical + square exports'],
+        timeline: '~1 week', included: ['2 revision rounds'],
+        faq: [{ q: 'What do you need from me?', a: 'Your footage or a brief — we handle the rest.' }] },
+      { id: 'content-engine', name: 'Content Engine', tagline: 'Attention that compounds — monthly.', category: 'Content', price: 1500, unit: 'month', status: 'LIVE', poster: '/assets/paradise.webp',
+        overview: 'A monthly content operating system — reels, posts, and cinematic assets on a cadence that builds a real audience and a real pipeline.',
+        deliverables: ['12+ pieces / month', 'Strategy + calendar', 'Cinematic production'],
+        timeline: 'Monthly', included: ['Monthly strategy call'],
+        faq: [{ q: 'Is there a minimum?', a: '3 months recommended — content compounds.' }] },
     ],
     checkout: {
       questions: [
@@ -340,6 +360,20 @@ export const DEFAULTS = {
       timelines: ['Standard', 'Priority (add Rush)', 'Flexible'],
       terms: 'By placing this order you agree to the Next Realm engagement terms: 50% to start, milestone delivery, revisions per package, and the refund policy in the contract emailed after checkout.',
     },
+  },
+
+  /* ---------- Brand marquee (invocation ticker) ---------- */
+  marquee: {
+    items: ['NEXT REALM', 'ARCSEED', 'GENUBRA', 'MMLFX', 'OBELISK', 'PRISM', 'THE FORGE', 'OPERATOR NETWORK', 'CINEMATIC BRANDS', 'AI WORKFORCE', 'LIVING WORLDS'],
+  },
+
+  /* ---------- Concierge (collect the unsure visitor) ---------- */
+  concierge: {
+    kicker: 'Not sure where to start?',
+    headline: 'Tell me what you need. I’ll find your *build.*',
+    sub: 'Two minutes, no pressure — you leave with a clear next step: a package, a plan, or a call.',
+    cta: 'Find my build',
+    href: '#contact',
   },
 
   /* ---------- Contact ---------- */
