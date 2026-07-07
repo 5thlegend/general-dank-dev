@@ -21,16 +21,16 @@ window.__NRC__ = {
     "brand": "GENERAL DANK",
     "links": [
       {
-        "label": "General Dank",
-        "href": "#who"
+        "label": "Store",
+        "href": "#featured"
       },
       {
         "label": "Packages",
         "href": "/packages"
       },
       {
-        "label": "Projects",
-        "href": "#projects"
+        "label": "Work",
+        "href": "#proof"
       },
       {
         "label": "Operators",
@@ -289,7 +289,7 @@ window.__NRC__ = {
         "title": "Cinematic & Brand",
         "items": [
           {
-            "title": "OBELISK / Seedance",
+            "title": "GENUBRA / Seedance",
             "poster": "/assets/paradise.webp",
             "status": "LIVE",
             "role": "Creative",
@@ -497,11 +497,11 @@ window.__NRC__ = {
         "demo": ""
       },
       {
-        "name": "OBELISK",
-        "subtitle": "Cinematic prompt engine",
+        "name": "GENUBRA Studio",
+        "subtitle": "Cinematic production engine",
         "poster": "/assets/archangels.webp",
         "status": "LIVE",
-        "overview": "The sheets-first Seedance 2.0 / Higgsfield production system that keeps characters, products, and logos identical across every shot.",
+        "overview": "The GENUBRA-powered, sheets-first Seedance 2.0 / Higgsfield production system that keeps characters, products, and logos identical across every shot.",
         "features": [
           "Labeled production sheets",
           "Character consistency",
@@ -569,7 +569,7 @@ window.__NRC__ = {
         "subtitle": "Next Realm Operating System",
         "poster": "/assets/bg-temple.webp",
         "status": "IN DEV",
-        "overview": "The operator coordination substrate — missions, ledger, and AI workflow engine, powered by GENUBRA intelligence and OBELISK manifestation.",
+        "overview": "The operator coordination substrate — missions, ledger, and AI workflow engine, powered by GENUBRA intelligence and manifestation.",
         "features": [
           "Mission system",
           "Operator ledger",
@@ -582,7 +582,7 @@ window.__NRC__ = {
         ],
         "technology": [
           "GENUBRA",
-          "OBELISK",
+          "Seedance",
           "Edge"
         ],
         "revenue": "Platform",
@@ -868,7 +868,7 @@ window.__NRC__ = {
         "category": "Creative",
         "items": [
           {
-            "title": "OBELISK / Seedance",
+            "title": "GENUBRA / Seedance",
             "poster": "/assets/paradise.webp",
             "blurb": "Sheets-first cinematic engine."
           },
@@ -1367,7 +1367,7 @@ window.__NRC__ = {
       "ARCSEED",
       "GENUBRA",
       "MMLFX",
-      "OBELISK",
+      "SEEDANCE",
       "PRISM",
       "THE FORGE",
       "OPERATOR NETWORK",

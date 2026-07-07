@@ -33,9 +33,9 @@ export const DEFAULTS = {
   nav: {
     brand: 'GENERAL DANK',
     links: [
-      { label: 'General Dank', href: '#who' },
+      { label: 'Store', href: '#featured' },
       { label: 'Packages', href: '/packages' },
-      { label: 'Projects', href: '#projects' },
+      { label: 'Work', href: '#proof' },
       { label: 'Operators', href: '#operators' },
       { label: 'Vision', href: '#vision' },
       { label: 'Contact', href: '#contact' },
@@ -99,7 +99,7 @@ export const DEFAULTS = {
         { title: 'GENUBRA Command Nexus', poster: '/assets/bg-hall.webp', status: 'IN DEV', role: 'Enterprise', stack: ['Next.js 15', 'Supabase'], outcome: 'An 8-division war room', blurb: 'The sovereign operating brain for the ecosystem.' },
       ]},
       { title: 'Cinematic & Brand', items: [
-        { title: 'OBELISK / Seedance', poster: '/assets/paradise.webp', status: 'LIVE', role: 'Creative', stack: ['Seedance 2.0', 'Nano Banana 2'], outcome: 'Sheets-first consistency', blurb: 'Labeled sheets to video — every deliverable matches the bible exactly.' },
+        { title: 'GENUBRA / Seedance', poster: '/assets/paradise.webp', status: 'LIVE', role: 'Creative', stack: ['Seedance 2.0', 'Nano Banana 2'], outcome: 'Sheets-first consistency', blurb: 'Labeled sheets to video — every deliverable matches the bible exactly.' },
         { title: 'Next Realm — The Forge', poster: '/assets/forge-sword.webp', status: 'LIVE', role: 'Web', stack: ['Workers', 'D1'], outcome: 'DM-driven scarcity engine', blurb: 'A sprite hubworld gating 7-day cinematic build slots.' },
       ]},
     ],
@@ -156,10 +156,10 @@ export const DEFAULTS = {
     items: [
       { name: 'GENUBRA', subtitle: 'Sovereign intelligence layer', poster: '/assets/bg-hall.webp', status: 'IN DEV', overview: 'The command-and-control brain across the Next Realm ecosystem — from the Command Nexus war room to the Atlas cognition layer reading live Cloudflare infrastructure.', features: ['8-division command', 'NL Command Bridge', '8-agent ops network'], roadmap: ['Command Nexus', 'Atlas cognition', 'Predictive ops'], technology: ['Next.js 15', 'Supabase', 'Cloudflare'], revenue: 'Platform', demo: '' },
       { name: 'ARCSEED', subtitle: 'Living-world game studio', poster: '/assets/hero-sorcerer.webp', status: 'IN DEV', overview: 'AAA stylized visuals fused with deep systemic simulation — a world that remembers you: NPCs hold decaying memory, factions drift like weather, consequences persist.', features: ['Memory & persistence', 'Living factions', 'Systemic events'], roadmap: ['Core', 'Engine (UE 5.5)', 'First world'], technology: ['UE 5.5', 'C# Core', 'Simulation'], revenue: 'Studio', demo: '' },
-      { name: 'OBELISK', subtitle: 'Cinematic prompt engine', poster: '/assets/archangels.webp', status: 'LIVE', overview: 'The sheets-first Seedance 2.0 / Higgsfield production system that keeps characters, products, and logos identical across every shot.', features: ['Labeled production sheets', 'Character consistency', 'Shot library'], roadmap: ['Locked bible', 'Protocols', 'House brands'], technology: ['Seedance 2.0', 'Nano Banana 2'], revenue: 'Production', demo: '' },
+      { name: 'GENUBRA Studio', subtitle: 'Cinematic production engine', poster: '/assets/archangels.webp', status: 'LIVE', overview: 'The GENUBRA-powered, sheets-first Seedance 2.0 / Higgsfield production system that keeps characters, products, and logos identical across every shot.', features: ['Labeled production sheets', 'Character consistency', 'Shot library'], roadmap: ['Locked bible', 'Protocols', 'House brands'], technology: ['Seedance 2.0', 'Nano Banana 2'], revenue: 'Production', demo: '' },
       { name: 'MMLFX Trading OS', subtitle: 'Autonomous quant command center', poster: '/assets/op-mmlfx.webp', status: 'IN DEV', overview: 'An AI trading organism that senses market structure, decides, evolves its own strategies, and executes through MT5 — rendered like a hedge-fund war room on your phone.', features: ['Sensory ingest', 'Self-evolving strategy', 'MT5 execution'], roadmap: ['5-layer core', 'War room', 'Live'], technology: ['AI decision core', 'MT5', 'Edge'], revenue: 'Engine', demo: '' },
       { name: 'Next Realm — The Forge', subtitle: 'Scarcity build engine', poster: '/assets/forge-sword.webp', status: 'LIVE', overview: 'A 2.5D sprite hubworld and DM-driven scarcity engine — the front door gating 7-day cinematic build slots behind a single editable config file.', features: ['Sprite hubworld', 'DM scarcity', 'One-file config'], roadmap: ['Live'], technology: ['Cloudflare Workers', 'D1'], revenue: 'Build slots', demo: '' },
-      { name: 'NROS Kernel', subtitle: 'Next Realm Operating System', poster: '/assets/bg-temple.webp', status: 'IN DEV', overview: 'The operator coordination substrate — missions, ledger, and AI workflow engine, powered by GENUBRA intelligence and OBELISK manifestation.', features: ['Mission system', 'Operator ledger', 'AI workflow'], roadmap: ['Kernel', 'Missions', 'Economy'], technology: ['GENUBRA', 'OBELISK', 'Edge'], revenue: 'Platform', demo: '' },
+      { name: 'NROS Kernel', subtitle: 'Next Realm Operating System', poster: '/assets/bg-temple.webp', status: 'IN DEV', overview: 'The operator coordination substrate — missions, ledger, and AI workflow engine, powered by GENUBRA intelligence and manifestation.', features: ['Mission system', 'Operator ledger', 'AI workflow'], roadmap: ['Kernel', 'Missions', 'Economy'], technology: ['GENUBRA', 'Seedance', 'Edge'], revenue: 'Platform', demo: '' },
     ],
   },
 
@@ -215,7 +215,7 @@ export const DEFAULTS = {
         { title: 'GENUBRA Atlas', blurb: '8-agent ops network.' },
       ]},
       { category: 'Creative', items: [
-        { title: 'OBELISK / Seedance', poster: '/assets/paradise.webp', blurb: 'Sheets-first cinematic engine.' },
+        { title: 'GENUBRA / Seedance', poster: '/assets/paradise.webp', blurb: 'Sheets-first cinematic engine.' },
         { title: 'American Uprisings', blurb: 'Documentary war-film engine.' },
       ]},
       { category: 'Marketing', items: [
@@ -364,7 +364,7 @@ export const DEFAULTS = {
 
   /* ---------- Brand marquee (invocation ticker) ---------- */
   marquee: {
-    items: ['NEXT REALM', 'ARCSEED', 'GENUBRA', 'MMLFX', 'OBELISK', 'PRISM', 'THE FORGE', 'OPERATOR NETWORK', 'CINEMATIC BRANDS', 'AI WORKFORCE', 'LIVING WORLDS'],
+    items: ['NEXT REALM', 'ARCSEED', 'GENUBRA', 'MMLFX', 'SEEDANCE', 'PRISM', 'THE FORGE', 'OPERATOR NETWORK', 'CINEMATIC BRANDS', 'AI WORKFORCE', 'LIVING WORLDS'],
   },
 
   /* ---------- Concierge (collect the unsure visitor) ---------- */
