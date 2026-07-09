@@ -4,12 +4,17 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Command · General Dank Admin</title>
+  <title>COMMAND · BLACKSITE Ω</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" />
   <style>
     :root{
-      --bg:#050608;--panel:#101318;--panel2:#161a22;--line:rgba(215,220,229,.12);--line2:rgba(215,220,229,.22);
-      --ink:#EAF0FA;--muted:#8B93A7;--violet:#7C5CFF;--cyan:#6EE7FF;--emerald:#3DF7B4;--gold:#F2D79A;--red:#ff6b6b;
+      --bg:#050506;--panel:#0B0D10;--panel2:#12151b;--line:rgba(95,208,255,.12);--line2:rgba(95,208,255,.22);
+      --ink:#E4E9F1;--muted:#A7B0C0;--violet:#8A6BFF;--cyan:#5FD0FF;--emerald:#37F5A5;--gold:#FFC24B;--red:#FF3B47;
       --serif:'Inter Tight',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;
+      --display:'Orbitron','Inter Tight',sans-serif;--hud:'IBM Plex Mono',ui-monospace,monospace;
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
@@ -103,6 +108,39 @@
     .picker-box{width:min(880px,100%);max-height:86vh;overflow:auto;background:var(--panel);border:1px solid var(--line2);border-radius:16px;padding:1rem 1.2rem}
     .picker-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem;position:sticky;top:0;background:var(--panel);padding-bottom:.6rem;border-bottom:1px solid var(--line);margin:-.2rem 0 .4rem}
     .picker-grid .media-tile .thumb{cursor:pointer}
+
+    /* ---- BLACKSITE Ω tactical skin ---- */
+    body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(60% 50% at 82% 8%,rgba(138,107,255,.10),transparent 60%),radial-gradient(50% 40% at 8% 92%,rgba(95,208,255,.06),transparent 60%);}
+    .top .brand,h2.vh,.card .v{font-family:var(--display);text-transform:uppercase;letter-spacing:.04em}
+    .top .brand{letter-spacing:.2em}
+    .tab{font-family:var(--hud);text-transform:uppercase;letter-spacing:.06em;border-radius:4px}
+    .tab.active{border-color:var(--cyan);color:var(--cyan)}
+    .btn{border-radius:4px;font-family:var(--hud);text-transform:uppercase;letter-spacing:.04em;font-size:.72rem}
+    .login h1{font-family:var(--display)}
+    .login input,.login button{border-radius:4px}
+    th{font-family:var(--hud)}
+    .card .k{font-family:var(--hud)}
+    .card{border-radius:6px}
+    .grp,.item,#raw,.dropzone,.media-tile,.picker-box,.field input[type=text],.field input[type=number],.field textarea{border-radius:6px}
+    /* status chips */
+    .st{font-family:var(--hud);font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;padding:.15rem .45rem;border-radius:4px;border:1px solid var(--line2)}
+    .st.paid,.st.fulfilled{color:var(--emerald);border-color:rgba(55,245,165,.4)}
+    .st.pending{color:var(--gold);border-color:rgba(255,194,75,.4)}
+    .st.demo{color:var(--cyan);border-color:rgba(95,208,255,.4)}
+    .st.refunded,.st.cancelled{color:var(--red);border-color:rgba(255,59,71,.4)}
+    .ost{background:var(--bg);border:1px solid var(--line2);color:var(--ink);border-radius:4px;padding:.28rem .4rem;font-family:var(--hud);font-size:.7rem}
+    /* storefront manager */
+    .sf-tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:.6rem}
+    .sf-tbl th{font-family:var(--hud);font-size:.64rem}
+    .sf-tbl td{padding:.4rem .35rem;border-bottom:1px solid var(--line);vertical-align:middle}
+    .sf-tbl input,.sf-tbl select{background:var(--bg);border:1px solid var(--line2);color:var(--ink);border-radius:4px;padding:.4rem .5rem;font-family:var(--sans);font-size:.8rem;width:100%}
+    .sf-tbl input.price{font-family:var(--hud);color:var(--cyan);text-align:right;max-width:110px}
+    .sf-tbl .sf-id{font-family:var(--hud);font-size:.66rem;color:var(--muted)}
+    .sf-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:.4rem .8rem .8rem}
+    .sf-h{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin:1.4rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+    .sf-h .cyan{color:var(--cyan)}
+    .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 .4rem}
   </style>
 </head>
 <body>
@@ -121,6 +159,7 @@
       <span class="brand">◇ General Dank · Command</span>
       <div class="tabs">
         <button class="tab active" data-view="dash">Dashboard</button>
+        <button class="tab" data-view="storefront">Storefront</button>
         <button class="tab" data-view="content">Content</button>
         <button class="tab" data-view="media">Media</button>
         <button class="tab" data-view="orders">Orders</button>
@@ -142,6 +181,22 @@
         <div id="metricCards" class="cards"></div>
         <h3 class="vh" style="font-size:1rem">Recent leads</h3>
         <table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Intent</th></tr></thead><tbody id="recentLeads"></tbody></table>
+      </section>
+
+      <section id="view-storefront" class="view">
+        <h2 class="vh">Storefront</h2>
+        <div class="sub">Manage products &amp; services and pricing directly. Prices are used server-side for real checkout &amp; PayPal — edit here, then <b>Save &amp; Publish</b> to go live. Add-ons apply to every order.</div>
+        <div class="sf-h"><span class="cyan">◈</span> Packages <span class="meta" id="sfPkgCount" style="color:var(--muted);font-size:.72rem"></span></div>
+        <div class="sf-wrap">
+          <table class="sf-tbl" id="sfPkgTbl"></table>
+          <div class="toolbar"><button id="sfAddPkg" class="minibtn">+ Add package</button></div>
+        </div>
+        <div class="sf-h"><span class="cyan">◈</span> Add-ons</div>
+        <div class="sf-wrap">
+          <table class="sf-tbl" id="sfAddonTbl"></table>
+          <div class="toolbar"><button id="sfAddAddon" class="minibtn">+ Add add-on</button></div>
+        </div>
+        <div class="hint">Tip: for full details (deliverables, FAQ, poster, timeline) open <b>Content → marketplace → packages</b>. This table covers the fields you change most.</div>
       </section>
 
       <section id="view-content" class="view">
@@ -168,14 +223,16 @@
 
       <section id="view-orders" class="view">
         <h2 class="vh">Orders</h2>
-        <div class="sub">Marketplace orders. <b>paid</b> = PayPal captured · <b>demo</b> = placed without live PayPal · <b>pending</b> = created, not completed.</div>
+        <div class="sub">Marketplace orders. <b>paid</b> = PayPal captured · <b>demo</b> = placed without live PayPal · <b>pending</b> = created, not completed. Change status to track fulfilment.</div>
+        <div class="toolbar"><button id="ordersRefresh" class="minibtn">↻ Refresh</button><button id="ordersCsv" class="minibtn">Export CSV</button></div>
         <div id="ordersCards" class="cards"></div>
         <table><thead><tr><th>When</th><th>Order</th><th>Status</th><th>Customer</th><th>Items</th><th>Total</th></tr></thead><tbody id="ordersBody"></tbody></table>
       </section>
 
       <section id="view-leads" class="view">
         <h2 class="vh">Leads</h2>
-        <div class="sub">Every contact + contextual CTA submission.</div>
+        <div class="sub">Every mission transmission + contextual CTA submission.</div>
+        <div class="toolbar"><button id="leadsRefresh" class="minibtn">↻ Refresh</button><button id="leadsCsv" class="minibtn">Export CSV</button></div>
         <table><thead><tr><th>When</th><th>Name</th><th>Email</th><th>Intent</th><th>Message</th></tr></thead><tbody id="leadsBody"></tbody></table>
       </section>
 
@@ -210,6 +267,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="/admin.js?v=7"></script>
+  <script src="/admin.js?v=8"></script>
 </body>
 </html>

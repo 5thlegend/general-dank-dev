@@ -164,6 +164,23 @@ export async function onPayCapture({ request, env }) {
 }
 
 /* ---------- ADMIN ---------- */
+// Admin-settable fulfillment states. 'paid'/'demo' are set by the pay flow;
+// admin can advance an order to fulfilled/refunded/cancelled (or correct it).
+const ORDER_STATUSES = ['pending', 'paid', 'demo', 'fulfilled', 'refunded', 'cancelled'];
+
+// POST /api/admin/order/update { order_no, status } -> set fulfillment status
+export async function onOrderUpdate({ request, env }) {
+  const denied = await requireAdmin(env, request); if (denied) return denied;
+  if (!env.DB) return json({ error: 'no_db' }, 503);
+  const { order_no, status } = await request.json().catch(() => ({}));
+  if (!order_no || !ORDER_STATUSES.includes(status)) return json({ error: 'bad_status', allowed: ORDER_STATUSES }, 400);
+  const o = await loadOrder(env, order_no);
+  if (!o) return json({ error: 'order_not_found' }, 404);
+  try { await env.DB.prepare('UPDATE orders SET status=?, updated_at=? WHERE order_no=?').bind(status, Date.now(), order_no).run(); }
+  catch (e) { return json({ error: 'db', message: e.message }, 500); }
+  return json({ ok: true, order_no, status });
+}
+
 export async function onAdminOrders({ request, env }) {
   const denied = await requireAdmin(env, request); if (denied) return denied;
   if (!env.DB) return json({ ok: true, orders: [] });

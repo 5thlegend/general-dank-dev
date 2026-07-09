@@ -6,7 +6,7 @@
    ============================================================ */
 (function () {
   'use strict';
-  var state = { data: {}, dirty: false, media: [] };
+  var state = { data: {}, dirty: false, media: [], orders: [], leads: [] };
   var openPaths = new Set(['hero', 'contact', 'theme']);
   var dragCtx = null; // { arr, i } while dragging an array item to reorder
   var TRANSPARENT = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"/>';
@@ -72,6 +72,7 @@
 
   function loadLeads() {
     api('/api/admin/leads').then(function (res) {
+      state.leads = res.leads || [];
       $('leadsBody').innerHTML = (res.leads || []).map(function (l) {
         return '<tr><td>' + esc(new Date(l.ts).toLocaleString()) + '</td><td>' + esc(l.name || '—') + '</td><td>' + esc(l.email || '—') +
           '</td><td>' + esc(l.intent || '—') + '</td><td>' + esc((l.message || '').slice(0, 160)) + '</td></tr>';
@@ -79,21 +80,92 @@
     }).catch(function () {});
   }
 
+  var ORDER_STATUSES = ['pending', 'paid', 'demo', 'fulfilled', 'refunded', 'cancelled'];
+  function statusSelect(no, status) {
+    return '<span class="st ' + esc(status) + '">' + esc(status) + '</span>' +
+      '<br><select class="ost" data-ostat="' + esc(no) + '" aria-label="order status">' +
+      ORDER_STATUSES.map(function (o) { return '<option' + (o === status ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select>';
+  }
   function loadOrders() {
     api('/api/admin/orders').then(function (res) {
-      var orders = res.orders || [];
-      var paid = orders.filter(function (o) { return o.status === 'paid' || o.status === 'demo'; });
-      var rev = paid.reduce(function (a, o) { return a + (o.total || 0); }, 0);
+      var orders = res.orders || []; state.orders = orders;
+      var done = orders.filter(function (o) { return o.status === 'paid' || o.status === 'demo' || o.status === 'fulfilled'; });
+      var rev = orders.filter(function (o) { return o.status === 'paid' || o.status === 'fulfilled'; }).reduce(function (a, o) { return a + (o.total || 0); }, 0);
       var sym = (state.data.marketplace && state.data.marketplace.symbol) || '$';
-      $('ordersCards').innerHTML = card('Orders', orders.length) + card('Completed', paid.length) + card('Revenue (logged)', sym + Math.round(rev / 100).toLocaleString());
+      $('ordersCards').innerHTML = card('Orders', orders.length) + card('Completed', done.length) + card('Revenue (paid)', sym + Math.round(rev / 100).toLocaleString());
       $('ordersBody').innerHTML = orders.map(function (o) {
         var items = (o.items || []).map(function (i) { return esc(i.name) + ' ×' + i.qty; }).join(', ');
         var extra = (o.addons && o.addons.length) ? ' <span style="color:var(--muted)">+' + o.addons.length + ' add-on' + (o.addons.length > 1 ? 's' : '') + '</span>' : '';
-        return '<tr><td>' + esc(new Date(o.ts).toLocaleString()) + '</td><td>' + esc(o.order_no) + '</td><td>' + esc(o.status) +
+        return '<tr><td>' + esc(new Date(o.ts).toLocaleString()) + '</td><td>' + esc(o.order_no) + '</td><td>' + statusSelect(o.order_no, o.status) +
           '</td><td>' + esc(o.name || '—') + '<br><span style="color:var(--muted);font-size:.7rem">' + esc(o.email || '') + '</span></td>' +
           '<td style="max-width:240px">' + items + extra + '</td><td>' + sym + Math.round((o.total || 0) / 100).toLocaleString() + '</td></tr>';
       }).join('') || '<tr><td colspan="6" style="color:var(--muted)">No orders yet.</td></tr>';
     }).catch(function () {});
+  }
+  function updateOrderStatus(no, status) {
+    api('/api/admin/order/update', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ order_no: no, status: status }) })
+      .then(function (res) { if (res && res.ok) { toast('Order ' + no + ' → ' + status, 'ok'); loadOrders(); } else toast('Update failed: ' + ((res && res.error) || '?'), 'bad'); })
+      .catch(function () { toast('Update error', 'bad'); });
+  }
+
+  /* ---------- CSV export ---------- */
+  function csvCell(c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }
+  function toCsv(rows) { return rows.map(function (r) { return r.map(csvCell).join(','); }).join('\n'); }
+  function downloadCsv(name, text) { var b = new Blob([text], { type: 'text/csv' }); var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; a.click(); }
+  function exportOrdersCsv() {
+    var rows = [['order_no', 'ts', 'status', 'name', 'email', 'items', 'total', 'currency', 'timeline']].concat((state.orders || []).map(function (o) {
+      return [o.order_no, new Date(o.ts).toISOString(), o.status, o.name, o.email, (o.items || []).map(function (i) { return i.name + ' x' + i.qty; }).join('; '), (o.total || 0) / 100, o.currency, o.timeline];
+    }));
+    downloadCsv('blacksite-orders.csv', toCsv(rows));
+  }
+  function exportLeadsCsv() {
+    var rows = [['ts', 'name', 'email', 'intent', 'message', 'source']].concat((state.leads || []).map(function (l) {
+      return [new Date(l.ts).toISOString(), l.name, l.email, l.intent, l.message, l.source];
+    }));
+    downloadCsv('blacksite-leads.csv', toCsv(rows));
+  }
+
+  /* ---------- storefront / pricing manager ---------- */
+  function slugId(s) { return String(s || 'item').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 28) || 'item'; }
+  function mkt() { state.data.marketplace = state.data.marketplace || {}; var m = state.data.marketplace; m.packages = m.packages || []; m.addons = m.addons || []; m.categories = m.categories || ['All']; return m; }
+  function opt(val, sel) { return '<option' + (String(val) === String(sel) ? ' selected' : '') + '>' + esc(val) + '</option>'; }
+  function selCtrl(f, val, opts) { return '<select data-f="' + f + '">' + opts.map(function (o) { return opt(o, val); }).join('') + '</select>'; }
+  function renderStorefront() {
+    var m = mkt();
+    var cats = (m.categories || ['All']).filter(function (c) { return c !== 'All'; }); if (!cats.length) cats = ['Software'];
+    var units = ['project', 'month', 'session', 'course'];
+    var statuses = ['', 'LIVE', 'POPULAR', 'CLASSIFIED', 'TOP SECRET', 'RESTRICTED', 'OMEGA', 'SOON'];
+    $('sfPkgCount').textContent = '· ' + m.packages.length + ' items';
+    $('sfPkgTbl').innerHTML = '<thead><tr><th>Name / ID</th><th>Category</th><th>Price</th><th>Unit</th><th>Status</th><th>Tagline</th><th></th></tr></thead><tbody>' +
+      (m.packages.map(function (p, i) {
+        return '<tr data-pi="' + i + '">' +
+          '<td><input data-f="name" value="' + esc(p.name || '') + '"><div class="sf-id">' + esc(p.id || '') + '</div></td>' +
+          '<td>' + selCtrl('category', p.category, cats) + '</td>' +
+          '<td><input class="price" type="number" min="0" step="1" data-f="price" value="' + esc(p.price != null ? p.price : 0) + '"></td>' +
+          '<td>' + selCtrl('unit', p.unit || 'project', units) + '</td>' +
+          '<td>' + selCtrl('status', p.status || '', statuses) + '</td>' +
+          '<td><input data-f="tagline" value="' + esc(p.tagline || '') + '"></td>' +
+          '<td><button class="minibtn rm" data-delpkg="' + i + '">✕</button></td></tr>';
+      }).join('') || '<tr><td colspan="7" style="color:var(--muted)">No packages — add one below.</td></tr>') + '</tbody>';
+    $('sfAddonTbl').innerHTML = '<thead><tr><th>Name / ID</th><th>Price</th><th>Note</th><th></th></tr></thead><tbody>' +
+      (m.addons.map(function (a, i) {
+        return '<tr data-ai="' + i + '">' +
+          '<td><input data-af="name" value="' + esc(a.name || '') + '"><div class="sf-id">' + esc(a.id || '') + '</div></td>' +
+          '<td><input class="price" type="number" min="0" step="1" data-af="price" value="' + esc(a.price != null ? a.price : 0) + '"></td>' +
+          '<td><input data-af="note" value="' + esc(a.note || '') + '"></td>' +
+          '<td><button class="minibtn rm" data-delad="' + i + '">✕</button></td></tr>';
+      }).join('') || '<tr><td colspan="4" style="color:var(--muted)">No add-ons.</td></tr>') + '</tbody>';
+  }
+  function bindStorefront() {
+    var pt = $('sfPkgTbl'), at = $('sfAddonTbl');
+    function editPkg(e) { var tr = e.target.closest('[data-pi]'); if (!tr) return; var f = e.target.getAttribute('data-f'); if (!f) return; var p = mkt().packages[+tr.getAttribute('data-pi')]; if (!p) return; p[f] = f === 'price' ? (Number(e.target.value) || 0) : e.target.value; markDirty(); }
+    pt.addEventListener('input', editPkg); pt.addEventListener('change', editPkg);
+    pt.addEventListener('click', function (e) { var d = e.target.closest('[data-delpkg]'); if (d && confirm('Delete this package?')) { mkt().packages.splice(+d.getAttribute('data-delpkg'), 1); markDirty(); renderStorefront(); } });
+    function editAd(e) { var tr = e.target.closest('[data-ai]'); if (!tr) return; var f = e.target.getAttribute('data-af'); if (!f) return; var a = mkt().addons[+tr.getAttribute('data-ai')]; if (!a) return; a[f] = f === 'price' ? (Number(e.target.value) || 0) : e.target.value; markDirty(); }
+    at.addEventListener('input', editAd); at.addEventListener('change', editAd);
+    at.addEventListener('click', function (e) { var d = e.target.closest('[data-delad]'); if (d && confirm('Delete this add-on?')) { mkt().addons.splice(+d.getAttribute('data-delad'), 1); markDirty(); renderStorefront(); } });
+    $('sfAddPkg').addEventListener('click', function () { var m = mkt(); m.packages.push({ id: slugId('package') + '-' + Date.now().toString(36).slice(-4), name: 'New Package', category: (m.categories || []).filter(function (c) { return c !== 'All'; })[0] || 'Software', price: 1000, unit: 'project', status: 'LIVE', tagline: '' }); markDirty(); renderStorefront(); toast('Package added — edit + Save & Publish', 'ok'); });
+    $('sfAddAddon').addEventListener('click', function () { mkt().addons.push({ id: 'addon-' + Date.now().toString(36).slice(-4), name: 'New add-on', price: 100, note: '' }); markDirty(); renderStorefront(); });
   }
 
   /* ---------- media manager (R2) ---------- */
@@ -389,6 +461,7 @@
     if (v === 'dash') loadDash();
     if (v === 'media') loadMedia();
     if (v === 'orders') loadOrders();
+    if (v === 'storefront') renderStorefront();
   }
 
   /* ---------- wire ---------- */
@@ -405,6 +478,15 @@
     $('rawToEditor').addEventListener('click', rawToEditor);
     $('exportBtn').addEventListener('click', exportJson);
     $('importFile').addEventListener('change', function (e) { if (e.target.files[0]) importJson(e.target.files[0]); });
+
+    // storefront / pricing manager
+    bindStorefront();
+    // orders: status change + refresh + CSV
+    $('ordersBody').addEventListener('change', function (e) { var s = e.target.closest('[data-ostat]'); if (s) updateOrderStatus(s.getAttribute('data-ostat'), s.value); });
+    $('ordersRefresh').addEventListener('click', loadOrders);
+    $('ordersCsv').addEventListener('click', exportOrdersCsv);
+    $('leadsRefresh').addEventListener('click', loadLeads);
+    $('leadsCsv').addEventListener('click', exportLeadsCsv);
 
     // media: upload input + drag/drop
     $('uploadInput').addEventListener('change', function (e) { if (e.target.files.length) uploadFiles(e.target.files); e.target.value = ''; });
