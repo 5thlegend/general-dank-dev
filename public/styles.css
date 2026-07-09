@@ -673,3 +673,347 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, input:focu
   .sticky-cta { transition: none; }
   .res .r-val.slam { animation: none; }
 }
+
+/* ============================================================
+   ▓▓▓ BLACKSITE Ω — TACTICAL OVERRIDE LAYER (later wins) ▓▓▓
+   Aerospace control room · CIA command center · SCP terminal.
+   Matte black, electric purple, danger red, terminal green,
+   amber warning, ice-blue HUD. Angular, precise, filmed.
+   ============================================================ */
+:root {
+  --red: #FF3B47;
+  --amber: var(--gold);
+  --display: 'Orbitron', 'Archivo Expanded', system-ui, sans-serif;
+  --wide: 'Archivo Expanded', 'Orbitron', sans-serif;
+  --hud: 'IBM Plex Mono', 'Space Grotesk', ui-monospace, Menlo, monospace;
+  --line: rgba(95, 208, 255, 0.10);
+  --line-2: rgba(95, 208, 255, 0.22);
+  --glass: rgba(9, 12, 16, 0.62);
+  --glass-2: rgba(11, 14, 19, 0.82);
+  --notch: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+body { background: var(--space-black); }
+::selection { background: var(--violet); color: #fff; }
+.grad { background: linear-gradient(100deg, var(--platinum), var(--violet) 55%, var(--cyan)); }
+
+/* global scanline haze + tighter vignette for the "monitored facility" feel */
+.scanlines-global { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.4;
+  background: repeating-linear-gradient(0deg, rgba(95,208,255,0.028) 0 1px, transparent 1px 3px); }
+.vignette { background: radial-gradient(120% 120% at 50% 38%, transparent 55%, rgba(2,2,3,0.72) 100%); }
+.nebula { background:
+  radial-gradient(46% 40% at 80% 16%, rgba(138,107,255,0.20), transparent 70%),
+  radial-gradient(40% 40% at 14% 76%, rgba(95,208,255,0.10), transparent 72%),
+  radial-gradient(60% 50% at 50% 118%, rgba(55,245,165,0.06), transparent 70%); }
+
+/* ---------- Tactical buttons (angular, powered) ---------- */
+.btn { border-radius: 4px; font-family: var(--hud); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.76rem; padding: 0.9rem 1.5rem; clip-path: var(--notch); position: relative; }
+.btn.cta { background: linear-gradient(100deg, var(--violet), #6a4bff); color: #fff; box-shadow: 0 0 0 1px rgba(138,107,255,0.4), 0 14px 44px -16px rgba(138,107,255,0.8); }
+.btn.cta:hover { box-shadow: 0 0 0 1px rgba(138,107,255,0.6), 0 18px 54px -14px rgba(138,107,255,1); }
+.btn.primary { background: linear-gradient(100deg, var(--violet), #6a4bff); color: #fff; }
+.btn.ghost { background: rgba(95,208,255,0.03); border: 1px solid var(--line-2); color: var(--ink); }
+.btn.ghost:hover { border-color: var(--cyan); color: #fff; box-shadow: 0 0 24px -8px rgba(95,208,255,0.6); }
+.sticky-cta { border-radius: 4px; clip-path: var(--notch); background: linear-gradient(100deg, var(--violet), #6a4bff); color: #fff; font-family: var(--hud); text-transform: uppercase; letter-spacing: 0.08em; box-shadow: 0 0 0 1px rgba(138,107,255,0.4), 0 14px 40px -14px rgba(138,107,255,0.9); }
+
+/* ---------- Display type: Orbitron, wide-tracked, uppercase ---------- */
+.hero .name, .h-mega, .h-1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+.hero .name { font-size: clamp(3rem, 11vw, 8.5rem); line-height: 0.9; font-weight: 900; }
+.h-mega { font-size: clamp(2.3rem, 8vw, 5.6rem); line-height: 0.94; }
+.h-1 { font-size: clamp(1.8rem, 5vw, 3.4rem); line-height: 0.98; }
+.kicker { font-family: var(--hud); color: var(--cyan); font-weight: 500; letter-spacing: 0.28em; }
+.kicker .q { display: none; }
+.hero .rotator .word { font-family: var(--display); font-weight: 700; -webkit-text-fill-color: var(--cyan); color: var(--cyan); letter-spacing: 0.14em; text-shadow: 0 0 24px rgba(95,208,255,0.5); }
+.hero .rotator { height: clamp(2rem, 6vw, 4rem); }
+.kw-i.outline { -webkit-text-stroke: 1.5px var(--platinum); color: transparent; }
+.kw-i.em, .em { color: var(--violet); font-style: normal; }
+.lead { font-family: var(--hud); color: var(--muted); letter-spacing: 0.01em; }
+
+/* ---------- Nav (command bar) ---------- */
+.nav { background: linear-gradient(180deg, rgba(5,5,6,0.85), transparent); }
+.nav.scrolled { background: rgba(6,8,11,0.8); border-bottom-color: var(--line-2); }
+.nav .brand { font-family: var(--display); font-weight: 800; letter-spacing: 0.22em; display: inline-flex; align-items: center; gap: 0.5rem; }
+.brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 10px var(--emerald); animation: pulse 1.8s infinite; }
+.nav .links a { font-family: var(--hud); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.68rem; }
+.nav .links a::after { background: var(--cyan); }
+.nav .links .btn.cta { padding: 0.5rem 0.9rem; font-size: 0.64rem; }
+
+/* ============================================================
+   BOOT SEQUENCE — NO SIGNAL → power surge → BLACKSITE Ω
+   ============================================================ */
+.boot { background: #000; gap: 0; place-content: center; }
+.boot.gone { opacity: 0; visibility: hidden; }
+.boot-crt { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 3px);
+  transition: opacity 0.4s; }
+.boot.live .boot-crt { opacity: 1; animation: crtflick 0.14s steps(2) infinite; }
+.boot.powered .boot-crt { animation: none; opacity: 0.35; }
+@keyframes crtflick { 0% { opacity: 0.9; } 50% { opacity: 0.3; } 100% { opacity: 0.7; } }
+.boot-inner { position: relative; z-index: 2; display: grid; place-items: center; gap: 1rem; width: min(560px, 84vw); }
+.boot-signal { font-family: var(--display); font-weight: 900; letter-spacing: 0.3em; font-size: clamp(1.4rem, 5vw, 2.6rem); color: #2a2a2e; text-align: center; }
+.boot-signal.surge { color: var(--red); text-shadow: 0 0 30px rgba(255,59,71,0.8); animation: bootshake 0.3s steps(3) 2; }
+@keyframes bootshake { 0%,100% { transform: translateX(0); } 33% { transform: translateX(-4px); } 66% { transform: translateX(5px); } }
+.boot-mark { font-family: var(--display); font-weight: 900; letter-spacing: 0.28em; font-size: clamp(1.6rem, 5vw, 2.8rem); color: transparent; text-align: center; opacity: 0; transform: scale(1.1); transition: opacity 0.5s, transform 0.6s var(--ease-cine); }
+.boot-mark.on { opacity: 1; transform: none; color: var(--platinum); text-shadow: 0 0 40px rgba(138,107,255,0.6); }
+.boot-log { font-family: var(--hud); font-size: 0.72rem; color: var(--emerald); width: 100%; max-height: 30vh; overflow: hidden; line-height: 1.7; letter-spacing: 0.04em; }
+.boot-log .bl-line { opacity: 0; animation: blfade 0.3s var(--ease) forwards; }
+.boot-log .bl-line:last-child { color: var(--cyan); }
+@keyframes blfade { to { opacity: 1; } }
+.boot .boot-bar { background: rgba(95,208,255,0.15); width: min(320px, 70vw); }
+.boot .boot-bar span { background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+.boot-skip { position: absolute; bottom: 1.4rem; right: 1.6rem; z-index: 3; background: none; border: 1px solid var(--line-2); color: var(--muted); font-family: var(--hud); font-size: 0.64rem; letter-spacing: 0.16em; padding: 0.4rem 0.8rem; border-radius: 3px; cursor: pointer; }
+.boot-skip:hover { color: var(--cyan); border-color: var(--cyan); }
+
+/* ============================================================
+   CLEARANCE LADDER — fixed HUD rail
+   ============================================================ */
+.clearance-rail { position: fixed; left: clamp(0.5rem, 1.4vw, 1.1rem); top: 50%; transform: translateY(-50%); z-index: 38;
+  display: flex; flex-direction: column; gap: 0.15rem; opacity: 0; transition: opacity 0.6s; }
+body.booted .clearance-rail { opacity: 1; }
+.cl-node { display: flex; align-items: center; gap: 0.55rem; background: none; border: none; cursor: pointer; padding: 0.2rem 0.2rem; color: var(--muted); text-align: left; }
+.cl-node .cl-n { width: 22px; height: 22px; flex: 0 0 22px; display: grid; place-items: center; font-family: var(--hud); font-size: 0.66rem; font-weight: 600;
+  border: 1px solid var(--line-2); border-radius: 3px; color: var(--muted); transition: all var(--fast); }
+.cl-node .cl-code { font-family: var(--hud); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: transparent; max-width: 0; overflow: hidden; white-space: nowrap; transition: all var(--med); }
+.cl-node:hover .cl-code, .cl-node.now .cl-code { color: var(--cyan); max-width: 140px; }
+.cl-node.active .cl-n { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 12px -2px rgba(95,208,255,0.6); }
+.cl-node.now .cl-n { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 0 18px -2px rgba(138,107,255,0.9); }
+@media (max-width: 900px) { .clearance-rail { display: none; } }
+
+/* ============================================================
+   VECTOR — facility AI (holographic sphere)
+   ============================================================ */
+.vector { position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(4.6rem, 10vw, 5.6rem); z-index: 46;
+  transform: translate(var(--vx,0), var(--vy,0)); transition: opacity 0.6s; }
+.vector[aria-hidden="true"] { opacity: 0; pointer-events: none; }
+.vector-orb { position: relative; width: 54px; height: 54px; border: none; background: none; cursor: pointer; display: grid; place-items: center; }
+.vo-core { position: absolute; inset: 15px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #cfe6ff, var(--cyan) 45%, var(--violet) 100%); box-shadow: 0 0 22px rgba(95,208,255,0.8), inset 0 0 10px rgba(255,255,255,0.5); animation: vpulse 3s var(--ease) infinite; }
+.vo-ring { position: absolute; inset: 4px; border-radius: 50%; border: 1px solid rgba(95,208,255,0.5); animation: vspin 5s linear infinite; }
+.vo-ring2 { inset: 9px; border-color: rgba(138,107,255,0.5); border-style: dashed; animation: vspin 7s linear infinite reverse; }
+@keyframes vpulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes vspin { to { transform: rotate(360deg); } }
+.vector-bubble { position: absolute; right: 66px; bottom: 4px; width: max-content; max-width: min(320px, 70vw);
+  font-family: var(--hud); font-size: 0.72rem; line-height: 1.45; color: var(--platinum);
+  background: var(--glass-2); border: 1px solid var(--line-2); border-radius: 4px; clip-path: var(--notch); padding: 0.7rem 0.9rem;
+  opacity: 0; transform: translateX(10px) scale(0.96); transform-origin: right bottom; transition: opacity var(--med), transform var(--med); pointer-events: none; }
+.vector-bubble::before { content: 'VECTOR'; display: block; font-size: 0.56rem; letter-spacing: 0.2em; color: var(--cyan); margin-bottom: 0.3rem; }
+.vector-bubble.show { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .vo-core, .vo-ring { animation: none; } }
+
+/* ============================================================
+   COMMAND CONSOLE — terminal emulator
+   ============================================================ */
+.terminal { position: fixed; left: 50%; bottom: 0; transform: translate(-50%, 100%); z-index: 92;
+  width: min(720px, 96vw); max-height: 60vh; display: flex; flex-direction: column;
+  background: rgba(3,4,6,0.96); border: 1px solid var(--line-2); border-bottom: none; border-radius: 8px 8px 0 0;
+  box-shadow: 0 -20px 80px -20px rgba(0,0,0,0.9), 0 0 0 1px rgba(95,208,255,0.08);
+  transition: transform 0.36s var(--ease-cine); backdrop-filter: blur(10px); }
+.terminal.open { transform: translate(-50%, 0); }
+.term-head { display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid var(--line);
+  font-family: var(--hud); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.term-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+.term-close { margin-left: auto; background: none; border: none; color: var(--muted); font-size: 1.1rem; cursor: pointer; line-height: 1; }
+.term-close:hover { color: var(--red); }
+.term-body { flex: 1; overflow-y: auto; padding: 0.9rem; font-family: var(--hud); font-size: 0.78rem; line-height: 1.7; color: var(--platinum); }
+.term-body .tl { white-space: pre-wrap; word-break: break-word; }
+.term-body .tl.sys { color: var(--cyan); }
+.term-body .tl.warn { color: var(--gold); }
+.term-body .tl.echo { color: var(--emerald); }
+.term-body .tl .tp { color: var(--violet); }
+.term-body b { color: var(--cyan); font-weight: 600; }
+.term-line { display: flex; align-items: center; gap: 0.5rem; padding: 0.7rem 0.9rem; border-top: 1px solid var(--line); }
+.term-prompt { font-family: var(--hud); color: var(--violet); font-size: 0.82rem; }
+.term-input { flex: 1; background: none; border: none; outline: none; color: var(--emerald); font-family: var(--hud); font-size: 0.82rem; caret-color: var(--emerald); }
+.foot-hint { font-family: var(--hud); font-size: 0.66rem; color: var(--muted); border: 1px solid var(--line); padding: 0.1rem 0.4rem; border-radius: 3px; }
+
+/* ============================================================
+   LEVEL 0 — SECURITY CHECKPOINT (hero)
+   ============================================================ */
+.checkpoint { width: 100%; }
+.cp-topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; padding: 0.7rem 1rem; margin-bottom: clamp(1.4rem, 4vw, 2.6rem);
+  border: 1px solid var(--line); border-left: 2px solid var(--cyan); background: var(--glass); font-family: var(--hud); }
+.cp-tag { font-weight: 600; letter-spacing: 0.2em; color: var(--platinum); font-size: 0.72rem; }
+.cp-status { font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--emerald); display: inline-flex; align-items: center; gap: 0.4rem; }
+.cp-status .live { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); animation: pulse 1.6s infinite; }
+.cp-level { margin-left: auto; font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.cp-level b { color: var(--cyan); font-size: 0.9rem; }
+.hero-badge { color: var(--gold); border-color: rgba(255,194,75,0.35); background: rgba(255,194,75,0.06); font-family: var(--hud); border-radius: 3px; }
+.hero-badge::before { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.cp-warn { display: flex; align-items: flex-start; gap: 0.7rem; margin: 1.4rem 0 0; padding: 0.7rem 0.9rem; max-width: 46ch;
+  border: 1px solid rgba(255,59,71,0.35); background: rgba(255,59,71,0.05); border-radius: 3px;
+  font-family: var(--hud); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); line-height: 1.6; }
+.cp-warn-i { font-size: 0.9rem; animation: pulse 1.4s infinite; }
+.hero .tagline { font-family: var(--hud); font-style: normal; color: var(--platinum); font-size: clamp(0.98rem, 1.7vw, 1.2rem); letter-spacing: 0.01em; }
+.hero .founder { font-family: var(--hud); }
+.hero .founder b { color: var(--violet); }
+.hero-stats .hs-v { font-family: var(--display); font-weight: 800; color: var(--cyan); }
+.hero-stats .hs-l { font-family: var(--hud); }
+
+/* portrait as surveillance viewport */
+.portrait { border-radius: 6px; border: 1px solid var(--line-2); clip-path: var(--notch);
+  background: radial-gradient(60% 50% at 50% 26%, rgba(138,107,255,0.4), transparent 62%), linear-gradient(180deg, #0c0e14, #050506);
+  box-shadow: 0 40px 120px -40px rgba(138,107,255,0.45); animation: none; }
+.portrait img { filter: saturate(0.85) contrast(1.08) brightness(0.95); }
+.portrait .viewport-bar { color: var(--cyan); font-family: var(--hud); }
+.portrait .glasspanel { border-radius: 3px; font-family: var(--hud); color: var(--cyan); border-color: var(--line-2); background: rgba(3,5,8,0.7); }
+.scan-sweep { position: absolute; left: 0; right: 0; top: 0; height: 30%; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(95,208,255,0.18), transparent); mix-blend-mode: screen; animation: scandown 4.5s var(--ease) infinite; }
+@keyframes scandown { 0% { transform: translateY(-100%); } 60%,100% { transform: translateY(340%); } }
+.scroll-hint { font-family: var(--hud); color: var(--cyan); }
+.scroll-hint::after { background: linear-gradient(var(--cyan), transparent); }
+@media (prefers-reduced-motion: reduce) { .scan-sweep { display: none; } }
+
+/* ---------- SECTOR SLATE headers ---------- */
+.sector-slate { width: 100%; max-width: var(--maxw); margin: 0 auto clamp(1.4rem, 3.5vw, 2.4rem); display: flex; align-items: center; gap: clamp(0.8rem, 2vw, 1.4rem);
+  padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.ss-cross { position: relative; width: 16px; height: 16px; flex: 0 0 16px; opacity: 0.7; }
+.ss-cross::before, .ss-cross::after { content: ''; position: absolute; background: var(--cyan); }
+.ss-cross::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.ss-cross::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.ss-num { font-family: var(--wide); font-weight: 900; font-size: clamp(2.2rem, 6vw, 4rem); line-height: 0.8; color: transparent; -webkit-text-stroke: 1px var(--line-2); }
+.ss-meta { display: flex; flex-direction: column; gap: 0.2rem; }
+.ss-label { font-family: var(--hud); font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--cyan); }
+.ss-log { font-family: var(--hud); color: var(--muted); font-size: 0.78rem; }
+.ss-lock { margin-left: auto; font-family: var(--hud); font-size: 0.62rem; letter-spacing: 0.16em; color: var(--emerald); border: 1px solid rgba(55,245,165,0.3); padding: 0.25rem 0.55rem; border-radius: 3px; }
+@media (max-width: 640px) { .ss-lock { display: none; } }
+
+/* ============================================================
+   LEVEL 1 — CAPABILITIES (classified project cards)
+   ============================================================ */
+.cap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 2.2rem; }
+.cap-card { position: relative; min-height: 340px; padding: 1.2rem; overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
+  border: 1px solid var(--line); border-radius: 6px; clip-path: var(--notch); background: var(--charcoal);
+  background-size: cover; background-position: center; transition: transform var(--med), border-color var(--med), box-shadow var(--med); }
+.cap-card:hover { transform: translateY(-6px); border-color: var(--line-2); box-shadow: 0 30px 80px -30px rgba(138,107,255,0.5); }
+.cap-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,5,6,0.55) 0%, rgba(5,5,6,0.82) 55%, rgba(5,5,6,0.96) 100%); }
+.cap-top { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; }
+.cap-class { font-family: var(--hud); font-size: 0.58rem; letter-spacing: 0.16em; text-transform: uppercase; padding: 0.28rem 0.55rem; border-radius: 3px; border: 1px solid; }
+.cap-class.amber { color: var(--gold); border-color: rgba(255,194,75,0.5); background: rgba(255,194,75,0.08); }
+.cap-class.red { color: var(--red); border-color: rgba(255,59,71,0.5); background: rgba(255,59,71,0.08); }
+.cap-class.cyan { color: var(--cyan); border-color: rgba(95,208,255,0.5); background: rgba(95,208,255,0.08); }
+.cap-class.violet { color: var(--violet); border-color: rgba(138,107,255,0.5); background: rgba(138,107,255,0.08); }
+.cap-readi { font-family: var(--hud); font-size: 0.56rem; letter-spacing: 0.14em; color: var(--emerald); }
+.cap-body { position: relative; z-index: 1; margin-top: auto; }
+.cap-code { font-family: var(--hud); font-size: 0.66rem; letter-spacing: 0.2em; color: var(--cyan); }
+.cap-name { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1; margin: 0.35rem 0 0.5rem; }
+.cap-blurb { font-family: var(--hud); font-size: 0.76rem; color: var(--muted); line-height: 1.5; max-height: 0; opacity: 0; overflow: hidden; transition: max-height var(--med), opacity var(--med), margin var(--med); }
+.cap-card:hover .cap-blurb { max-height: 120px; opacity: 1; margin-bottom: 0.7rem; }
+.cap-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.8rem; }
+.chip { font-family: var(--hud); font-size: 0.6rem; padding: 0.24rem 0.55rem; border-radius: 3px; border: 1px solid var(--line-2); color: var(--platinum); background: rgba(95,208,255,0.03); letter-spacing: 0.04em; }
+.cap-metrics { display: flex; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding-top: 0.7rem; }
+.cap-metrics span { display: flex; flex-direction: column; gap: 0.1rem; }
+.cap-metrics i { font-family: var(--hud); font-size: 0.54rem; letter-spacing: 0.14em; color: var(--muted); font-style: normal; }
+.cap-metrics b { font-family: var(--hud); font-size: 0.8rem; color: var(--platinum); }
+.cap-metrics b.red { color: var(--red); } .cap-metrics b.amber { color: var(--gold); } .cap-metrics b.cyan { color: var(--cyan); } .cap-metrics b.violet { color: var(--violet); }
+.cap-req { margin-left: auto; font-family: var(--hud); font-size: 0.64rem; letter-spacing: 0.1em; color: var(--cyan); align-self: center; }
+
+/* ---------- LEVEL 2 — Operations (classified file posters) ---------- */
+.poster { border-radius: 4px; clip-path: var(--notch); border-color: var(--line); }
+.poster:hover { border-color: var(--cyan); box-shadow: 0 26px 70px -28px rgba(0,0,0,0.9), 0 0 0 1px rgba(95,208,255,0.3); }
+.poster .p-file { position: absolute; top: 0.7rem; left: 0.7rem; z-index: 2; font-family: var(--hud); font-size: 0.54rem; letter-spacing: 0.2em; color: var(--red); border: 1px solid rgba(255,59,71,0.4); padding: 0.16rem 0.4rem; border-radius: 2px; background: rgba(3,4,6,0.6); }
+.poster .ptitle { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em; font-size: 0.98rem; }
+.poster .pblurb { font-family: var(--hud); }
+.row-title { font-family: var(--hud); text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.78rem; color: var(--cyan); }
+.ribbon { font-family: var(--hud); border-radius: 3px; }
+
+/* ---------- LEVEL 3 — Armory (reskin of storefront cards) ---------- */
+.pkg { border-radius: 6px; clip-path: var(--notch); }
+.pkg:hover { border-color: rgba(138,107,255,0.4); box-shadow: 0 30px 80px -34px rgba(138,107,255,0.5); }
+.pkg .pk-name { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.01em; font-size: 1.05rem; }
+.pkg .pk-tag { font-family: var(--hud); font-size: 0.74rem; }
+.pkg .pk-price { color: var(--cyan); font-family: var(--display); }
+.pkg .pk-cat { color: var(--cyan); font-family: var(--hud); }
+.pkg .pk-add { font-family: var(--hud); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.66rem; border-radius: 3px; }
+.pkg .pk-add:hover { background: linear-gradient(100deg, var(--violet), #6a4bff); color: #fff; }
+
+/* ============================================================
+   LEVEL 4 — PERSONNEL FILE + roster
+   ============================================================ */
+.pfile { margin: 2rem 0; padding: 1.4rem; border: 1px solid var(--line-2); border-radius: 6px; clip-path: var(--notch); background: var(--glass); }
+.pfile-head { display: flex; justify-content: space-between; align-items: center; font-family: var(--hud); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 1rem; }
+.pfile-red { color: var(--red); font-size: 0.62rem; }
+.pfile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.8rem; }
+.pf-row { display: flex; flex-direction: column; gap: 0.2rem; border-left: 2px solid var(--line-2); padding-left: 0.7rem; }
+.pf-row i { font-family: var(--hud); font-size: 0.58rem; letter-spacing: 0.14em; color: var(--muted); font-style: normal; }
+.pf-row b { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: 0.95rem; color: var(--platinum); }
+.pf-row b.red { color: var(--red); }
+.pf-caps, .pf-hist { margin-top: 1.2rem; }
+.pf-caps i, .pf-hist i { display: block; font-family: var(--hud); font-size: 0.58rem; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 0.6rem; }
+.pf-hist .timeline { margin-top: 0.6rem; }
+.op-front { border-radius: 6px; clip-path: var(--notch); background: radial-gradient(70% 60% at 50% 20%, rgba(138,107,255,0.35), transparent 62%), linear-gradient(180deg, #0c0e14, #050506); }
+.op-back { border-radius: 6px; clip-path: var(--notch); }
+.op-front .op-rank, .op-front .op-role { font-family: var(--hud); color: var(--cyan); }
+.op-front .op-name { font-family: var(--display); font-weight: 800; text-transform: uppercase; letter-spacing: 0.02em; }
+.op-back h4 { font-family: var(--display); font-weight: 700; text-transform: uppercase; }
+.op-front.founder { border-color: var(--violet); box-shadow: 0 0 0 1px rgba(138,107,255,0.5), 0 0 60px -10px rgba(138,107,255,0.45); }
+.tl-year { font-family: var(--display); font-weight: 800; color: var(--cyan); }
+.timeline::before { background: linear-gradient(var(--violet), var(--cyan), transparent); }
+.tl-item::before { border-color: var(--cyan); }
+
+/* ---------- LEVEL 5 — Mission control chrome ---------- */
+.cc-panel { border-radius: 6px; clip-path: var(--notch); }
+.cc-panel h4 { font-family: var(--hud); color: var(--cyan); }
+.cc-panel li { font-family: var(--hud); }
+.cc-bar { border-radius: 4px; }
+.cc-bar .cc-clock { color: var(--cyan); }
+.radar { background: conic-gradient(from 0deg, transparent 0 300deg, rgba(55,245,165,0.4) 342deg, transparent 360deg); }
+
+/* ---------- LEVEL 6 — roadmap ---------- */
+.rn-year { font-family: var(--display); font-weight: 800; color: var(--cyan); }
+.road-node::before { background: var(--violet); box-shadow: 0 0 12px var(--violet); }
+
+/* ============================================================
+   LEVEL 7 — MISSION AUTHORIZATION (blast door + form)
+   ============================================================ */
+#contact { position: relative; overflow: hidden; }
+.blastdoor { position: absolute; inset: 0; z-index: 0; pointer-events: none; display: flex; }
+.blastdoor .bd-l, .blastdoor .bd-r { flex: 1; height: 100%; background:
+  repeating-linear-gradient(135deg, rgba(95,208,255,0.02) 0 14px, transparent 14px 28px), linear-gradient(180deg, #090b0f, #050506);
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); opacity: 0.5; transition: transform 1.2s var(--ease-cine); }
+.blastdoor .bd-l { border-right: 1px solid var(--line-2); transform: translateX(-8%); }
+.blastdoor .bd-r { border-left: 1px solid var(--line-2); transform: translateX(8%); }
+#contact.in-view .blastdoor .bd-l { transform: translateX(-100%); }
+#contact.in-view .blastdoor .bd-r { transform: translateX(100%); }
+#contact .wrap { position: relative; z-index: 1; }
+.auth-head { color: transparent; -webkit-text-stroke: 1.5px var(--platinum); text-shadow: 0 0 60px rgba(138,107,255,0.4); }
+.cp-note { font-family: var(--hud); color: var(--gold); font-size: 0.72rem; letter-spacing: 0.04em; max-width: 52ch; }
+.mission-form { border: 1px solid var(--line-2); border-radius: 6px; clip-path: var(--notch); padding: 1.3rem; background: var(--glass); }
+.mf-head { font-family: var(--hud); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--cyan); border-bottom: 1px solid var(--line); padding-bottom: 0.7rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem; }
+.mf-head::before { content: '▣'; color: var(--emerald); }
+.form input, .form textarea, .form select { background: rgba(3,5,8,0.6); border: 1px solid var(--line-2); border-radius: 3px; font-family: var(--hud); font-size: 0.82rem; }
+.form input:focus, .form textarea:focus, .form select:focus { border-color: var(--cyan); box-shadow: 0 0 0 1px rgba(95,208,255,0.3); }
+.form input::placeholder, .form textarea::placeholder { color: rgba(217,222,230,0.35); }
+.mf-cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.4rem; }
+.form .form-msg { font-family: var(--hud); font-size: 0.72rem; letter-spacing: 0.04em; }
+.contact-links a { border-radius: 3px; font-family: var(--hud); }
+.contact-links a:hover { border-color: var(--cyan); }
+
+/* ---------- concierge ---------- */
+.concierge-wrap { border-radius: 8px; clip-path: none; background: radial-gradient(80% 120% at 50% -10%, rgba(138,107,255,0.14), transparent 60%), var(--glass); }
+.concierge-wrap .c-head { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-style: normal; color: var(--platinum); letter-spacing: 0.01em; }
+.concierge-wrap .c-head .em { color: var(--violet); }
+
+/* ---------- overlay (classified file) ---------- */
+.overlay-inner { border-radius: 8px; }
+.overlay h3 { font-family: var(--display); font-weight: 800; text-transform: uppercase; }
+.overlay .ov-sub, .overlay .ov-section h5, .cinema-banner .cinema-cat { font-family: var(--hud); color: var(--cyan); }
+.ov-outcome { font-family: var(--display); color: var(--cyan); }
+.cinema-banner h3 { font-family: var(--display); }
+
+/* ---------- footer ---------- */
+.footer .f-brand { font-family: var(--display); font-weight: 800; letter-spacing: 0.2em; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+/* ---------- marquee (classified ticker) ---------- */
+.marquee-track .m-item { font-family: var(--display); font-weight: 800; }
+.marquee-track .m-item::after { content: '//'; color: var(--cyan); -webkit-text-stroke: 0; }
+
+/* ---------- cursor glow tuned to tactical palette ---------- */
+.cursor-glow { background: radial-gradient(circle, rgba(138,107,255,0.14), rgba(95,208,255,0.05) 42%, transparent 70%); }
+
+/* ---------- reduced motion safety for new systems ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .boot-crt, .boot-signal.surge, .vo-core, .vo-ring, .scan-sweep, .brand-dot { animation: none; }
+  .blastdoor .bd-l, .blastdoor .bd-r { transition: none; }
+  .cl-node .cl-code { transition: none; }
+}
+
+/* rotator designation never clips/wraps */
+.hero .rotator { overflow: visible; }
+.hero .rotator .word { white-space: nowrap; display: inline-block; }

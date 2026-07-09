@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>General Dank — Command Center</title>
-  <meta name="description" content="Building the operating systems behind tomorrow's companies. Founder of Next Realm." />
-  <meta name="theme-color" content="#050608" />
-  <meta property="og:title" content="General Dank — Command Center" />
-  <meta property="og:description" content="Building the operating systems behind tomorrow's companies." />
+  <title>BLACKSITE Ω — General Dank</title>
+  <meta name="description" content="ACCESS DENIED. A classified digital facility. Every scroll increases your clearance. General Dank — Digital Architect. World Engineer. System Designer." />
+  <meta name="theme-color" content="#050506" />
+  <meta property="og:title" content="BLACKSITE Ω — General Dank" />
+  <meta property="og:description" content="You didn't browse a portfolio. You infiltrated a digital blacksite." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="/og.svg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -15,70 +15,96 @@
   <link rel="apple-touch-icon" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
 </head>
 <body>
-  <!-- Boot splash -->
+  <!-- Boot sequence: NO SIGNAL → power surge → BLACKSITE Ω → ACCESSING ARCHIVE -->
   <div id="boot" class="boot" aria-hidden="true">
-    <div class="boot-mark">GENERAL&nbsp;DANK</div>
-    <div class="boot-sub">initializing command center</div>
-    <div class="boot-bar"><span></span></div>
+    <div class="boot-crt"></div>
+    <div class="boot-inner">
+      <div class="boot-signal" id="bootSignal">NO&nbsp;SIGNAL</div>
+      <div class="boot-mark" id="bootMark">BLACKSITE&nbsp;Ω</div>
+      <div class="boot-log" id="bootLog" role="log" aria-live="polite"></div>
+      <div class="boot-bar"><span></span></div>
+    </div>
+    <button class="boot-skip" id="bootSkip" type="button">SKIP ▸</button>
   </div>
 
-  <!-- Galaxy background (canvas) -->
+  <!-- Tactical facility background (canvas) -->
   <canvas id="galaxy" class="galaxy" aria-hidden="true"></canvas>
   <div class="nebula" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+  <div class="scanlines-global" aria-hidden="true"></div>
   <div class="vignette" aria-hidden="true"></div>
 
   <!-- Cinematic frame layers -->
   <div class="letterbox" aria-hidden="true"><span class="lb-top"></span><span class="lb-bot"></span></div>
   <div class="scroll-prog" aria-hidden="true"></div>
 
+  <!-- Clearance ladder HUD (fixed left rail) -->
+  <aside id="clearance" class="clearance-rail" aria-hidden="true"></aside>
+
   <!-- Sticky nav -->
   <header id="nav" class="nav"></header>
 
   <main id="app">
-    <!-- Scroll 1 — HERO (invoke the brand + story) -->
-    <section id="hero" class="hero section"></section>
-    <!-- brand marquee (invocation) -->
+    <!-- LEVEL 0 — SECURITY CHECKPOINT -->
+    <section id="hero" class="hero section" data-level="0"></section>
+    <!-- classified ticker -->
     <section id="marquee" class="marquee-section" aria-hidden="true"></section>
-    <!-- Scroll 2 — THE STORE (convert): packages · products · courses · content -->
-    <section id="featured" class="section"></section>
-    <!-- Scroll 3 — PROOF (trust) -->
-    <section id="proof" class="section rail-section"></section>
-    <!-- 4 · THE CAST (social proof) -->
-    <section id="operators" class="section"></section>
-    <!-- 5 · VISION (the bold statement) -->
-    <section id="vision" class="section"></section>
-    <!-- 6 · CONCIERGE (collect the visitor) -->
-    <section id="concierge" class="section"></section>
-    <!-- 7 · CONTACT -->
-    <section id="contact" class="section"></section>
+    <!-- LEVEL 1 — CAPABILITIES (classified projects) -->
+    <section id="capabilities" class="section" data-level="1"></section>
+    <!-- LEVEL 2 — CLASSIFIED OPERATIONS ARCHIVE -->
+    <section id="operations" class="section rail-section" data-level="2"></section>
+    <!-- LEVEL 3 — THE ARMORY (deployment / store) -->
+    <section id="armory" class="section" data-level="3"></section>
+    <!-- LEVEL 4 — PERSONNEL -->
+    <section id="personnel" class="section" data-level="4"></section>
+    <!-- LEVEL 5 — MISSION CONTROL -->
+    <section id="control" class="section" data-level="5"></section>
+    <!-- LEVEL 6 — OMEGA DIRECTIVE -->
+    <section id="vision" class="section" data-level="6"></section>
+    <!-- collect the unsure visitor -->
+    <section id="concierge" class="section" data-level="6"></section>
+    <!-- LEVEL 7 — MISSION AUTHORIZATION -->
+    <section id="contact" class="section" data-level="7"></section>
   </main>
 
   <footer id="footer" class="footer"></footer>
 
-  <!-- Cinematic project overlay (Apple-style transition target) -->
+  <!-- Cinematic classified-file overlay -->
   <div id="overlay" class="overlay" aria-hidden="true"><div class="overlay-inner"></div></div>
 
-  <!-- Persistent sticky CTA (fades in after hero) -->
-  <a class="sticky-cta" id="stickyCta" href="/packages">Explore Packages <span>▸</span></a>
+  <!-- VECTOR — facility AI (holographic sphere) -->
+  <div id="vector" class="vector" aria-hidden="true">
+    <button class="vector-orb" id="vectorOrb" aria-label="VECTOR facility AI"><span class="vo-core"></span><span class="vo-ring"></span><span class="vo-ring vo-ring2"></span></button>
+    <div class="vector-bubble" id="vectorBubble" role="status" aria-live="polite"></div>
+  </div>
+
+  <!-- Command console (opens with ~) -->
+  <div id="terminal" class="terminal" aria-hidden="true">
+    <div class="term-head"><span class="term-dot"></span> BLACKSITE Ω // SECURE SHELL <button class="term-close" id="termClose" aria-label="close console">×</button></div>
+    <div class="term-body" id="termBody"></div>
+    <div class="term-line"><span class="term-prompt">Ω&nbsp;&gt;</span><input id="termInput" class="term-input" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="console input" /></div>
+  </div>
+
+  <!-- Persistent requisition CTA (fades in after checkpoint) -->
+  <a class="sticky-cta" id="stickyCta" href="/packages">Enter the Armory <span>▸</span></a>
 
   <noscript>
-    <div style="padding:4rem 1.5rem;text-align:center;color:#D7DCE5;font-family:sans-serif">
-      <h1>GENERAL DANK</h1>
-      <p>Building the operating systems behind tomorrow's companies. Founder of Next Realm.</p>
-      <p>Enable JavaScript to enter the command center.</p>
+    <div style="padding:4rem 1.5rem;text-align:center;color:#D9DEE6;font-family:sans-serif">
+      <h1>BLACKSITE Ω — GENERAL DANK</h1>
+      <p>Digital Architect. World Engineer. System Designer. Founder of Next Realm.</p>
+      <p>Enable JavaScript to gain clearance and enter the facility.</p>
     </div>
   </noscript>
 
   <script type="speculationrules">
 {"prerender":[{"where":{"or":[{"href_matches":"/packages"},{"href_matches":"/checkout"}]},"eagerness":"moderate"}]}
 </script>
-  <script src="/brand.config.js?v=10"></script>
-  <script src="/galaxy.js?v=6"></script>
-  <script src="/app.js?v=11"></script>
+  <script src="/brand.config.js?v=11"></script>
+  <script src="/galaxy.js?v=7"></script>
+  <script src="/app.js?v=12"></script>
 </body>
 </html>

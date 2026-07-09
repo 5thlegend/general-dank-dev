@@ -3,220 +3,266 @@
    always upgrades from GET /api/config (defaults merged with D1 overrides). */
 window.__NRC__ = {
   "meta": {
-    "version": 1,
-    "site": "GENERAL DANK — Command Center",
+    "version": 2,
+    "site": "GENERAL DANK // BLACKSITE Ω",
     "updated": null
   },
   "theme": {
-    "spaceBlack": "#050608",
-    "charcoal": "#101318",
-    "platinum": "#D7DCE5",
-    "violet": "#7C5CFF",
-    "cyan": "#6EE7FF",
-    "emerald": "#3DF7B4",
-    "gold": "#F2D79A",
-    "void": "#020304"
+    "spaceBlack": "#050506",
+    "charcoal": "#0B0D10",
+    "platinum": "#D9DEE6",
+    "violet": "#8A6BFF",
+    "cyan": "#5FD0FF",
+    "emerald": "#37F5A5",
+    "gold": "#FFC24B",
+    "red": "#FF3B47",
+    "void": "#020203"
+  },
+  "boot": {
+    "title": "BLACKSITE Ω",
+    "lines": [
+      "NO SIGNAL",
+      "POWER SURGE DETECTED",
+      "EMERGENCY LIGHTING // ONLINE",
+      "BLACKSITE Ω // COLD BOOT",
+      "SERVERS ................ INITIALIZED",
+      "SATELLITE UPLINK ....... CONNECTED",
+      "GPS LOCK ............... ACQUIRED",
+      "BIOMETRIC SCANNER ...... ONLINE",
+      "NEURAL SYSTEMS ......... ONLINE",
+      "ORBITAL UPLINK ......... CONNECTED",
+      "ACCESSING ARCHIVE ..."
+    ]
   },
   "nav": {
-    "brand": "GENERAL DANK",
+    "brand": "BLACKSITE Ω",
     "links": [
       {
-        "label": "Store",
-        "href": "#featured"
+        "label": "Capabilities",
+        "href": "#capabilities"
       },
       {
-        "label": "Packages",
+        "label": "Operations",
+        "href": "#operations"
+      },
+      {
+        "label": "Armory",
         "href": "/packages"
       },
       {
-        "label": "Work",
-        "href": "#proof"
+        "label": "Personnel",
+        "href": "#personnel"
       },
       {
-        "label": "Operators",
-        "href": "#operators"
-      },
-      {
-        "label": "Vision",
-        "href": "#vision"
-      },
-      {
-        "label": "Contact",
-        "href": "#contact"
+        "label": "Command",
+        "href": "#control"
       }
     ]
   },
   "hero": {
-    "badge": "Now booking · limited build slots this quarter",
+    "badge": "SECURITY LEVEL 0 · PUBLIC ACCESS · CLEARANCE PENDING",
+    "facility": "BLACKSITE Ω",
     "name": "GENERAL *DANK*",
     "rotating": [
-      "Worlds",
-      "Systems",
-      "Brands",
-      "Empires"
+      "DIGITAL ARCHITECT",
+      "WORLD ENGINEER",
+      "SYSTEM DESIGNER",
+      "MISSION COMMANDER"
     ],
-    "tagline": "I build the operating systems companies run on — and the ecosystem behind them.",
-    "logline": "I build the operating systems companies run on — and the ecosystem behind them.",
+    "tagline": "You have accessed a classified digital facility. Every scroll increases your clearance. Every interaction earns trust.",
+    "logline": "You have accessed a classified digital facility. Every scroll increases your clearance.",
+    "warning": "UNAUTHORIZED ACCESS TO THIS FACILITY IS PROHIBITED. YOUR SESSION IS BEING LOGGED.",
     "founderOf": "NEXT REALM",
     "portrait": "/assets/founder-portrait.webp",
     "buttons": [
       {
-        "label": "Explore Packages",
+        "label": "Request Clearance",
         "href": "/packages",
         "kind": "cta"
       },
       {
-        "label": "▶ Watch the Slate",
-        "href": "#build",
-        "kind": "ghost"
-      },
-      {
-        "label": "Request Access",
-        "href": "#contact",
+        "label": "Continue Infiltration ▾",
+        "href": "#capabilities",
         "kind": "ghost"
       }
     ]
   },
-  "audiences": {
-    "kicker": "Find where you belong.",
-    "sub": "Seven doors. Pick yours — the command center reorganizes around you.",
+  "clearance": {
+    "levels": [
+      {
+        "n": 0,
+        "code": "CHECKPOINT",
+        "label": "Public",
+        "section": "hero"
+      },
+      {
+        "n": 1,
+        "code": "CAPABILITIES",
+        "label": "Capabilities",
+        "section": "capabilities"
+      },
+      {
+        "n": 2,
+        "code": "OPERATIONS",
+        "label": "Operations",
+        "section": "operations"
+      },
+      {
+        "n": 3,
+        "code": "ARMORY",
+        "label": "Deployment",
+        "section": "armory"
+      },
+      {
+        "n": 4,
+        "code": "PERSONNEL",
+        "label": "Personnel",
+        "section": "personnel"
+      },
+      {
+        "n": 5,
+        "code": "COMMAND",
+        "label": "Mission Control",
+        "section": "control"
+      },
+      {
+        "n": 6,
+        "code": "DIRECTIVE",
+        "label": "Directive",
+        "section": "vision"
+      },
+      {
+        "n": 7,
+        "code": "OMEGA",
+        "label": "Authorization",
+        "section": "contact"
+      }
+    ]
+  },
+  "vector": {
+    "codename": "VECTOR",
+    "boot": "VECTOR online. I am the facility intelligence. I will guide your infiltration.",
+    "lines": {
+      "hero": "Clearance Level 0. You are unverified. Scroll to begin the briefing.",
+      "capabilities": "Level 1 unlocked. Four classified capabilities are deployable on request.",
+      "operations": "Level 2. You are reviewing the operations archive. These missions are declassified.",
+      "armory": "Level 3. The Armory is live. Assets can be requisitioned and deployed instantly.",
+      "personnel": "Level 4. Personnel files unsealed. This is the operator network.",
+      "control": "Level 5. Mission Control. All facility systems are nominal.",
+      "vision": "Level 6. The Omega directive. This is the twenty-year trajectory.",
+      "contact": "Level 7. Transmission authorized. Submit your mission dossier for review."
+    },
+    "tips": [
+      "Press ~ to open the command console.",
+      "Every checkpoint you clear is logged to your session.",
+      "Requisition assets from the Armory — deployment begins on capture.",
+      "Try the console command: mission"
+    ]
+  },
+  "terminal": {
+    "banner": "BLACKSITE Ω // SECURE SHELL v2.6  ·  type `help`",
+    "commands": {
+      "help": "Available: help · status · capabilities · operations · armory · personnel · mission · hire · clear · omega",
+      "status": "FACILITY: BLACKSITE Ω · SYSTEMS NOMINAL · OPERATOR: GENERAL DANK · THREAT: UNKNOWN",
+      "hire": "Routing to MISSION AUTHORIZATION. Prepare your dossier.",
+      "mission": "Opening MISSION AUTHORIZATION uplink…",
+      "omega": "OMEGA CLEARANCE requires authorization. Transmit a mission to request it."
+    }
+  },
+  "marquee": {
     "items": [
-      {
-        "label": "Business Owner",
-        "line": "Websites, platforms & growth — as products you can buy today.",
-        "to": "/packages",
-        "intent": "marketing"
-      },
-      {
-        "label": "Enterprise",
-        "line": "Operator-grade systems & AI, packaged and priced.",
-        "to": "/packages",
-        "intent": "software"
-      },
-      {
-        "label": "Investor",
-        "line": "The 20-year thesis and the roadmap.",
-        "to": "#vision",
-        "intent": "vision"
-      },
-      {
-        "label": "AAA Studio",
-        "line": "Worlds, technology, lore, concepts.",
-        "to": "#build",
-        "intent": "games"
-      },
-      {
-        "label": "Creator",
-        "line": "Become a self-running world.",
-        "to": "#operators",
-        "intent": "operators"
-      },
-      {
-        "label": "Future Operator",
-        "line": "Join the operator network.",
-        "to": "#operators",
-        "intent": "operators"
-      },
-      {
-        "label": "Recruiter / Partner",
-        "line": "Let's build something together.",
-        "to": "#contact",
-        "intent": "default"
-      }
+      "BLACKSITE Ω",
+      "PROJECT AEGIS",
+      "PROJECT ORACLE",
+      "PROJECT PHANTOM",
+      "PROJECT ASCENSION",
+      "NEXT REALM",
+      "MISSION CONTROL",
+      "OPERATOR NETWORK",
+      "CLASSIFIED",
+      "TOP SECRET",
+      "ORBITAL UPLINK"
     ]
   },
-  "build": {
-    "kicker": "What do I actually build?",
-    "divisions": [
+  "capabilities": {
+    "kicker": "Clearance Level 1 // Capabilities",
+    "intro": "Four classified technologies. Cleared for deployment.",
+    "projects": [
       {
-        "key": "next-realm",
-        "title": "NEXT REALM",
-        "tag": "Everything.",
-        "items": [
-          "Ecosystem",
-          "Infrastructure",
-          "Operators",
-          "Ventures"
-        ],
-        "stat": "The parent civilization",
-        "status": "CORE",
-        "media": "/assets/bg-hall.webp"
+        "code": "PROJECT AEGIS",
+        "name": "Digital Architecture",
+        "classification": "CLASSIFIED",
+        "threat": "HIGH",
+        "readiness": "DEPLOYABLE",
+        "success": "99.2%",
+        "intent": "software",
+        "media": "/assets/bg-hall.webp",
+        "blurb": "Command-center websites and platforms engineered on the edge — cinematic, content-driven, operator-grade.",
+        "capabilities": [
+          "Command-center sites",
+          "Edge platforms",
+          "Admin + CMS",
+          "Custom domains"
+        ]
       },
       {
-        "key": "marketing",
-        "title": "MARKETING",
-        "tag": "Agency",
-        "items": [
-          "Funnels",
-          "AI",
-          "SEO",
-          "Automation"
-        ],
-        "stat": "Growth engines",
-        "status": "LIVE",
-        "media": "/assets/forge-sword.webp"
+        "code": "PROJECT ORACLE",
+        "name": "AI Systems",
+        "classification": "TOP SECRET",
+        "threat": "CRITICAL",
+        "readiness": "ACTIVE",
+        "success": "98.7%",
+        "intent": "ai",
+        "media": "/assets/op-mmlfx.webp",
+        "blurb": "Autonomous agent workforces wired into your tools — memory, guardrails, and self-evolving strategy.",
+        "capabilities": [
+          "Multi-agent systems",
+          "Tool integration",
+          "Guardrails + evals",
+          "Autonomous ops"
+        ]
       },
       {
-        "key": "software",
-        "title": "SOFTWARE",
-        "tag": "Platforms",
-        "items": [
-          "GENUBRA",
-          "NROS",
-          "AI",
-          "Enterprise"
-        ],
-        "stat": "Operator-grade systems",
-        "status": "BUILDING",
-        "media": "/assets/hero-sage.webp"
+        "code": "PROJECT PHANTOM",
+        "name": "Commercial Animation",
+        "classification": "RESTRICTED",
+        "threat": "MODERATE",
+        "readiness": "DEPLOYABLE",
+        "success": "99.6%",
+        "intent": "marketing",
+        "media": "/assets/archangels.webp",
+        "blurb": "Sheets-first cinematic production — scroll-stopping reels and campaigns with locked brand consistency.",
+        "capabilities": [
+          "Cinematic reels",
+          "Campaign content",
+          "Motion + sound",
+          "Brand consistency"
+        ]
       },
       {
-        "key": "games",
-        "title": "AAA GAME STUDIO",
-        "tag": "Worlds",
-        "items": [
-          "ARCSEED",
-          "Lore",
-          "Concepts",
-          "Technology"
-        ],
-        "stat": "Playable universes",
-        "status": "IN DEV",
-        "media": "/assets/bg-temple.webp"
-      },
-      {
-        "key": "education",
-        "title": "EDUCATION",
-        "tag": "Academy",
-        "items": [
-          "Courses",
-          "Academy",
-          "Training"
-        ],
-        "stat": "Operator development",
-        "status": "SOON",
-        "media": "/assets/hero-sorcerer.webp"
-      },
-      {
-        "key": "ventures",
-        "title": "VENTURES",
-        "tag": "Labs",
-        "items": [
-          "Future companies",
-          "Investments",
-          "Labs"
-        ],
-        "stat": "Compounding bets",
-        "status": "ACTIVE",
-        "media": "/assets/hero-celestial.webp"
+        "code": "PROJECT ASCENSION",
+        "name": "Brand Identity",
+        "classification": "OMEGA",
+        "threat": "UNKNOWN",
+        "readiness": "DEPLOYABLE",
+        "success": "100%",
+        "intent": "default",
+        "media": "/assets/hero-celestial.webp",
+        "blurb": "Complete identity engineering — a mark, system, and narrative that make an organization look inevitable.",
+        "capabilities": [
+          "Logo + mark kit",
+          "Color + type system",
+          "Brand guide",
+          "Full asset pack"
+        ]
       }
     ]
   },
   "proof": {
-    "kicker": "Things we've built.",
+    "kicker": "Clearance Level 2 // Operations Archive",
     "rows": [
       {
-        "title": "Flagship Worlds",
+        "title": "Flagship Operations",
         "items": [
           {
             "title": "ARCSEED",
@@ -318,7 +364,17 @@ window.__NRC__ = {
     ]
   },
   "who": {
-    "kicker": "Who is General Dank?",
+    "kicker": "Personnel File // GENERAL DANK",
+    "designation": "Digital Architect",
+    "assignment": "Founder · Next Realm",
+    "threat": "UNKNOWN",
+    "capabilities": [
+      "Website Engineering",
+      "AI Systems",
+      "3D Experiences",
+      "Automation",
+      "Brand Development"
+    ],
     "timeline": [
       {
         "year": "2008",
@@ -354,299 +410,9 @@ window.__NRC__ = {
       }
     ]
   },
-  "nextRealm": {
-    "kicker": "NEXT REALM",
-    "statement": "Next Realm is an *ecosystem*, not a single company.",
-    "companies": [
-      {
-        "name": "Marketing",
-        "blurb": "Growth, funnels, automation.",
-        "href": "#build"
-      },
-      {
-        "name": "Interactive",
-        "blurb": "Client worlds & experiences.",
-        "href": "#projects"
-      },
-      {
-        "name": "Forge",
-        "blurb": "The product & platform factory.",
-        "href": "#products"
-      },
-      {
-        "name": "Studios",
-        "blurb": "AAA game & world development.",
-        "href": "#build"
-      },
-      {
-        "name": "Labs",
-        "blurb": "R&D and future companies.",
-        "href": "#build"
-      },
-      {
-        "name": "Publishing",
-        "blurb": "Distribution & IP.",
-        "href": "#projects"
-      },
-      {
-        "name": "Academy",
-        "blurb": "Operator training & courses.",
-        "href": "#build"
-      },
-      {
-        "name": "Creator Network",
-        "blurb": "Absorbed founders & creators.",
-        "href": "#operators"
-      },
-      {
-        "name": "AI",
-        "blurb": "The intelligence layer.",
-        "href": "#products"
-      },
-      {
-        "name": "Infrastructure",
-        "blurb": "The edge-native spine.",
-        "href": "#products"
-      }
-    ]
-  },
-  "ecosystem": {
-    "kicker": "Everything We Build",
-    "root": "NEXT REALM",
-    "pillars": [
-      {
-        "name": "Marketing",
-        "children": [
-          "Funnels",
-          "SEO",
-          "Automation",
-          "AI Ads"
-        ]
-      },
-      {
-        "name": "Interactive",
-        "children": [
-          "Websites",
-          "Operator Worlds",
-          "Experiences"
-        ]
-      },
-      {
-        "name": "Labs",
-        "children": [
-          "R&D",
-          "Ventures",
-          "Investments"
-        ]
-      }
-    ],
-    "products": [
-      "Products",
-      "Platforms",
-      "Operators"
-    ]
-  },
-  "products": {
-    "kicker": "Products",
-    "items": [
-      {
-        "name": "GENUBRA",
-        "subtitle": "Sovereign intelligence layer",
-        "poster": "/assets/bg-hall.webp",
-        "status": "IN DEV",
-        "overview": "The command-and-control brain across the Next Realm ecosystem — from the Command Nexus war room to the Atlas cognition layer reading live Cloudflare infrastructure.",
-        "features": [
-          "8-division command",
-          "NL Command Bridge",
-          "8-agent ops network"
-        ],
-        "roadmap": [
-          "Command Nexus",
-          "Atlas cognition",
-          "Predictive ops"
-        ],
-        "technology": [
-          "Next.js 15",
-          "Supabase",
-          "Cloudflare"
-        ],
-        "revenue": "Platform",
-        "demo": ""
-      },
-      {
-        "name": "ARCSEED",
-        "subtitle": "Living-world game studio",
-        "poster": "/assets/hero-sorcerer.webp",
-        "status": "IN DEV",
-        "overview": "AAA stylized visuals fused with deep systemic simulation — a world that remembers you: NPCs hold decaying memory, factions drift like weather, consequences persist.",
-        "features": [
-          "Memory & persistence",
-          "Living factions",
-          "Systemic events"
-        ],
-        "roadmap": [
-          "Core",
-          "Engine (UE 5.5)",
-          "First world"
-        ],
-        "technology": [
-          "UE 5.5",
-          "C# Core",
-          "Simulation"
-        ],
-        "revenue": "Studio",
-        "demo": ""
-      },
-      {
-        "name": "GENUBRA Studio",
-        "subtitle": "Cinematic production engine",
-        "poster": "/assets/archangels.webp",
-        "status": "LIVE",
-        "overview": "The GENUBRA-powered, sheets-first Seedance 2.0 / Higgsfield production system that keeps characters, products, and logos identical across every shot.",
-        "features": [
-          "Labeled production sheets",
-          "Character consistency",
-          "Shot library"
-        ],
-        "roadmap": [
-          "Locked bible",
-          "Protocols",
-          "House brands"
-        ],
-        "technology": [
-          "Seedance 2.0",
-          "Nano Banana 2"
-        ],
-        "revenue": "Production",
-        "demo": ""
-      },
-      {
-        "name": "MMLFX Trading OS",
-        "subtitle": "Autonomous quant command center",
-        "poster": "/assets/op-mmlfx.webp",
-        "status": "IN DEV",
-        "overview": "An AI trading organism that senses market structure, decides, evolves its own strategies, and executes through MT5 — rendered like a hedge-fund war room on your phone.",
-        "features": [
-          "Sensory ingest",
-          "Self-evolving strategy",
-          "MT5 execution"
-        ],
-        "roadmap": [
-          "5-layer core",
-          "War room",
-          "Live"
-        ],
-        "technology": [
-          "AI decision core",
-          "MT5",
-          "Edge"
-        ],
-        "revenue": "Engine",
-        "demo": ""
-      },
-      {
-        "name": "Next Realm — The Forge",
-        "subtitle": "Scarcity build engine",
-        "poster": "/assets/forge-sword.webp",
-        "status": "LIVE",
-        "overview": "A 2.5D sprite hubworld and DM-driven scarcity engine — the front door gating 7-day cinematic build slots behind a single editable config file.",
-        "features": [
-          "Sprite hubworld",
-          "DM scarcity",
-          "One-file config"
-        ],
-        "roadmap": [
-          "Live"
-        ],
-        "technology": [
-          "Cloudflare Workers",
-          "D1"
-        ],
-        "revenue": "Build slots",
-        "demo": ""
-      },
-      {
-        "name": "NROS Kernel",
-        "subtitle": "Next Realm Operating System",
-        "poster": "/assets/bg-temple.webp",
-        "status": "IN DEV",
-        "overview": "The operator coordination substrate — missions, ledger, and AI workflow engine, powered by GENUBRA intelligence and manifestation.",
-        "features": [
-          "Mission system",
-          "Operator ledger",
-          "AI workflow"
-        ],
-        "roadmap": [
-          "Kernel",
-          "Missions",
-          "Economy"
-        ],
-        "technology": [
-          "GENUBRA",
-          "Seedance",
-          "Edge"
-        ],
-        "revenue": "Platform",
-        "demo": ""
-      }
-    ]
-  },
-  "services": {
-    "kicker": "Services",
-    "universes": [
-      {
-        "key": "build",
-        "title": "BUILD",
-        "blurb": "Design & engineer the system.",
-        "price": "Project-based",
-        "items": [
-          "Websites",
-          "Apps",
-          "Platforms",
-          "Brands"
-        ]
-      },
-      {
-        "key": "launch",
-        "title": "LAUNCH",
-        "blurb": "Ship it to the world.",
-        "price": "Launch sprint",
-        "items": [
-          "Funnels",
-          "Campaigns",
-          "Content",
-          "Launch ops"
-        ]
-      },
-      {
-        "key": "scale",
-        "title": "SCALE",
-        "blurb": "Compound the growth.",
-        "price": "Monthly retainer",
-        "items": [
-          "Automation",
-          "AI",
-          "SEO",
-          "Systems"
-        ]
-      },
-      {
-        "key": "operate",
-        "title": "OPERATE",
-        "blurb": "Run it like a command center.",
-        "price": "Embedded partner",
-        "items": [
-          "Ops",
-          "Support",
-          "Analytics",
-          "Iteration"
-        ]
-      }
-    ]
-  },
   "operators": {
-    "kicker": "Operators",
-    "intro": "The Next Realm Collective — operators mentored by General Dank.",
+    "kicker": "Clearance Level 4 // Personnel",
+    "intro": "The operator network — cleared personnel mentored by General Dank.",
     "roster": [
       {
         "name": "General Dank",
@@ -773,7 +539,7 @@ window.__NRC__ = {
         "name": "Future Operator",
         "rank": "08 · OPEN",
         "role": "You",
-        "power": "The next one we train.",
+        "power": "The next one we clear.",
         "projects": [
           "Academy",
           "Your first build"
@@ -788,156 +554,46 @@ window.__NRC__ = {
       }
     ]
   },
-  "projects": {
-    "kicker": "Projects",
-    "rows": [
-      {
-        "category": "AI",
-        "items": [
-          {
-            "title": "MMLFX Trading OS",
-            "poster": "/assets/op-mmlfx.webp",
-            "blurb": "Autonomous quant war room."
-          },
-          {
-            "title": "GENUBRA Atlas",
-            "blurb": "Read-only cognition over Cloudflare."
-          }
-        ]
-      },
-      {
-        "category": "Games",
-        "items": [
-          {
-            "title": "ARCSEED",
-            "poster": "/assets/hero-sorcerer.webp",
-            "blurb": "The world remembers you."
-          },
-          {
-            "title": "Project Summon Core",
-            "poster": "/assets/bg-temple.webp",
-            "blurb": "Live anime summon RPG."
-          },
-          {
-            "title": "Heavenly Souls V",
-            "poster": "/assets/archangels.webp",
-            "blurb": "Dark-celestial redemption RPG."
-          },
-          {
-            "title": "The Laugh District",
-            "blurb": "A living comedy metaverse."
-          },
-          {
-            "title": "NR-GameForge",
-            "blurb": "Federated mobile game factory."
-          }
-        ]
-      },
-      {
-        "category": "Enterprise",
-        "items": [
-          {
-            "title": "GENUBRA Command Nexus",
-            "poster": "/assets/bg-hall.webp",
-            "blurb": "8-division command center."
-          },
-          {
-            "title": "NROS Kernel",
-            "poster": "/assets/bg-temple.webp",
-            "blurb": "The Next Realm Operating System."
-          }
-        ]
-      },
-      {
-        "category": "Infrastructure",
-        "items": [
-          {
-            "title": "ARCSEED Engine",
-            "blurb": "UE 5.5 living-world plugin suite."
-          },
-          {
-            "title": "ARCSEED Core",
-            "blurb": "Runtime-agnostic simulation OS."
-          },
-          {
-            "title": "GENUBRA Atlas",
-            "blurb": "8-agent ops network."
-          }
-        ]
-      },
-      {
-        "category": "Creative",
-        "items": [
-          {
-            "title": "GENUBRA / Seedance",
-            "poster": "/assets/paradise.webp",
-            "blurb": "Sheets-first cinematic engine."
-          },
-          {
-            "title": "American Uprisings",
-            "blurb": "Documentary war-film engine."
-          }
-        ]
-      },
-      {
-        "category": "Marketing",
-        "items": [
-          {
-            "title": "Next Realm Marketplace",
-            "blurb": "Cinematic conversion themes."
-          }
-        ]
-      },
-      {
-        "category": "Web & Apps",
-        "items": [
-          {
-            "title": "Next Realm — The Forge",
-            "poster": "/assets/forge-sword.webp",
-            "blurb": "DM-driven scarcity engine."
-          },
-          {
-            "title": "Operator Deck",
-            "blurb": "Every surface on one screen."
-          },
-          {
-            "title": "NXT Realtor LeadGen",
-            "blurb": "Realtor pipeline on Workers."
-          }
-        ]
-      }
-    ]
-  },
-  "results": {
-    "kicker": "Results",
-    "stats": [
-      {
-        "value": 100,
-        "suffix": "+",
-        "label": "Projects"
-      },
-      {
-        "value": 15,
-        "suffix": "+",
-        "label": "Years"
-      },
-      {
-        "value": 0,
-        "suffix": "Thousands",
-        "label": "Hours",
-        "text": "Thousands"
-      },
-      {
-        "value": 0,
-        "suffix": "Millions",
-        "label": "Future Users",
-        "text": "Millions"
-      }
+  "command": {
+    "kicker": "Clearance Level 5 // Mission Control",
+    "subtitle": "The bridge. Real-time state of the facility.",
+    "currentProjects": [
+      "BLACKSITE Ω Command Center",
+      "Prism v1",
+      "ARCSEED core"
+    ],
+    "aiBuilds": [
+      "Operator agents",
+      "Content engine",
+      "VECTOR intelligence"
+    ],
+    "commits": [
+      "boot: cold-start blacksite",
+      "feat: clearance ladder",
+      "feat: VECTOR online"
+    ],
+    "operatorsOnline": [
+      "General Dank",
+      "VECTOR"
+    ],
+    "discord": "",
+    "roadmap": [
+      "Ship command center",
+      "Wire live telemetry",
+      "Open operator network"
+    ],
+    "signals": [
+      "PROJECT AEGIS — build in progress",
+      "Content engine — generating",
+      "Operator network — recruiting",
+      "ARCSEED core — simulating",
+      "Growth engine — live",
+      "BLACKSITE Ω — expanding"
     ]
   },
   "vision": {
-    "kicker": "Vision",
-    "headline": "We're not building *websites.* We're building the operating systems that power the next _generation_ of businesses.",
+    "kicker": "Clearance Level 6 // Omega Directive",
+    "headline": "We are not building *websites.* We are building the operating systems that power the next _generation_ of organizations.",
     "roadmap": [
       {
         "year": "2026",
@@ -965,54 +621,63 @@ window.__NRC__ = {
       }
     ]
   },
-  "command": {
-    "kicker": "Command Center",
-    "subtitle": "The bridge. Real-time state of the ecosystem.",
-    "currentProjects": [
-      "General Dank Command Center",
-      "Prism v1",
-      "ARCSEED core"
-    ],
-    "aiBuilds": [
-      "Operator agents",
-      "Content engine"
-    ],
-    "commits": [
-      "init: command center",
-      "feat: content model",
-      "feat: admin CMS"
-    ],
-    "operatorsOnline": [
-      "General Dank"
-    ],
-    "discord": "",
-    "roadmap": [
-      "Ship command center",
-      "Wire live telemetry",
-      "Open operator network"
-    ],
-    "signals": [
-      "Prism v1 — build in progress",
-      "Content engine — generating",
-      "Operator network — recruiting",
-      "ARCSEED core — simulating",
-      "Growth engine — live",
-      "Next Realm — expanding"
+  "results": {
+    "kicker": "Mission Metrics",
+    "stats": [
+      {
+        "value": 100,
+        "suffix": "+",
+        "label": "Operations"
+      },
+      {
+        "value": 15,
+        "suffix": "+",
+        "label": "Years Active"
+      },
+      {
+        "value": 0,
+        "suffix": "Thousands",
+        "label": "Hours",
+        "text": "Thousands"
+      },
+      {
+        "value": 0,
+        "suffix": "Millions",
+        "label": "Future Users",
+        "text": "Millions"
+      }
     ]
   },
+  "concierge": {
+    "kicker": "Uncleared?",
+    "headline": "Tell VECTOR what you need. It will assign your *operation.*",
+    "sub": "Two minutes, no pressure — you leave with a clear next step: an asset, a plan, or a briefing.",
+    "cta": "Request a briefing",
+    "href": "#contact"
+  },
+  "contact": {
+    "kicker": "Clearance Level 7 // Omega",
+    "headline": "MISSION AUTHORIZATION",
+    "sub": "If your organization requires elite digital architecture, immersive experiences, AI systems, or world-class brand engineering, submit your mission dossier for review.",
+    "note": "Limited operator + build slots each cycle. First transmission answered within one business day.",
+    "bookCall": "",
+    "email": "sndwrldrecords@gmail.com",
+    "discord": "",
+    "linkedin": ""
+  },
   "ctas": {
-    "marketing": "Build My Growth Engine",
-    "software": "Start My Platform",
-    "ai": "Build My AI Workforce",
-    "games": "Let's Build Worlds",
-    "operators": "Join the Operator Network",
-    "vision": "Build the Future With Us",
-    "default": "Start a Build"
+    "marketing": "Deploy Growth Operation",
+    "software": "Requisition Platform",
+    "ai": "Deploy AI Workforce",
+    "games": "Commission a World",
+    "operators": "Request Operator Clearance",
+    "vision": "Join the Directive",
+    "default": "Transmit Mission"
   },
   "marketplace": {
-    "kicker": "The Marketplace",
-    "headline": "Everything is a *product.*",
-    "sub": "Browse. Bundle. Buy. No PDF quotes, no waiting — engagements start instantly.",
+    "kicker": "The Armory",
+    "headline": "Every asset is *deployable.*",
+    "sub": "Requisition. Bundle. Deploy. No PDF quotes, no waiting — operations begin on capture.",
     "currency": "USD",
     "symbol": "$",
     "categories": [
@@ -1029,9 +694,9 @@ window.__NRC__ = {
     "addons": [
       {
         "id": "rush",
-        "name": "Rush delivery",
+        "name": "Priority deployment",
         "price": 500,
-        "note": "Priority queue — ~40% faster"
+        "note": "Front of queue — ~40% faster"
       },
       {
         "id": "extra-rev",
@@ -1050,13 +715,13 @@ window.__NRC__ = {
       {
         "id": "command-site",
         "name": "Command-Center Website",
-        "tagline": "A site that feels five years ahead.",
+        "tagline": "PROJECT AEGIS · a site five years ahead.",
         "category": "Software",
         "price": 4500,
         "unit": "project",
         "status": "POPULAR",
         "poster": "/assets/bg-hall.webp",
-        "overview": "A cinematic, content-driven website on the Cloudflare edge — CMS, admin, media, the works. Exactly the class of build you are looking at right now.",
+        "overview": "A cinematic, content-driven website on the Cloudflare edge — CMS, admin, media, the works. Exactly the class of build you are infiltrating right now.",
         "deliverables": [
           "Cinematic multi-section site",
           "Admin CMS (edit everything)",
@@ -1083,7 +748,7 @@ window.__NRC__ = {
       {
         "id": "brand-system",
         "name": "Cinematic Brand System",
-        "tagline": "A brand that looks inevitable.",
+        "tagline": "PROJECT ASCENSION · a brand that looks inevitable.",
         "category": "Branding",
         "price": 2500,
         "unit": "project",
@@ -1112,7 +777,7 @@ window.__NRC__ = {
       {
         "id": "growth-engine",
         "name": "Growth Engine",
-        "tagline": "Turn attention into pipeline.",
+        "tagline": "PROJECT PHANTOM · turn attention into pipeline.",
         "category": "Marketing",
         "price": 2000,
         "unit": "month",
@@ -1141,7 +806,7 @@ window.__NRC__ = {
       {
         "id": "ai-workforce",
         "name": "AI Workforce",
-        "tagline": "Agents that do the work.",
+        "tagline": "PROJECT ORACLE · agents that do the work.",
         "category": "AI",
         "price": 3500,
         "unit": "project",
@@ -1176,7 +841,7 @@ window.__NRC__ = {
         "unit": "project",
         "status": "LIVE",
         "poster": "/assets/bg-temple.webp",
-        "overview": "Wire your operation together: payment → client → invoice → contract → CRM → notifications, fully automatic. The exact engine powering this site.",
+        "overview": "Wire your operation together: payment → client → invoice → contract → CRM → notifications, fully automatic. The exact engine powering this facility.",
         "deliverables": [
           "Webhook automation pipeline",
           "CRM + record creation",
@@ -1333,24 +998,24 @@ window.__NRC__ = {
       "questions": [
         {
           "id": "brand",
-          "label": "Brand / company name",
+          "label": "Organization / callsign",
           "type": "text",
           "required": true
         },
         {
           "id": "goal",
-          "label": "What outcome are you after?",
+          "label": "Mission objective — what outcome are you after?",
           "type": "textarea",
           "required": true
         },
         {
           "id": "links",
-          "label": "Relevant links (site, socials, references)",
+          "label": "Intel (site, socials, references)",
           "type": "textarea"
         },
         {
           "id": "notes",
-          "label": "Anything else we should know?",
+          "label": "Anything else command should know?",
           "type": "textarea"
         }
       ],
@@ -1359,38 +1024,7 @@ window.__NRC__ = {
         "Priority (add Rush)",
         "Flexible"
       ],
-      "terms": "By placing this order you agree to the Next Realm engagement terms: 50% to start, milestone delivery, revisions per package, and the refund policy in the contract emailed after checkout."
+      "terms": "By authorizing this deployment you agree to the Next Realm engagement terms: 50% to start, milestone delivery, revisions per package, and the refund policy in the contract emailed after capture."
     }
-  },
-  "marquee": {
-    "items": [
-      "NEXT REALM",
-      "ARCSEED",
-      "GENUBRA",
-      "MMLFX",
-      "SEEDANCE",
-      "PRISM",
-      "THE FORGE",
-      "OPERATOR NETWORK",
-      "CINEMATIC BRANDS",
-      "AI WORKFORCE",
-      "LIVING WORLDS"
-    ]
-  },
-  "concierge": {
-    "kicker": "Not sure where to start?",
-    "headline": "Tell me what you need. I’ll find your *build.*",
-    "sub": "Two minutes, no pressure — you leave with a clear next step: a package, a plan, or a call.",
-    "cta": "Find my build",
-    "href": "#contact"
-  },
-  "contact": {
-    "headline": "Got a world worth building?",
-    "sub": "Let's create something worth remembering.",
-    "note": "Limited operator + build slots each quarter. First reply within one business day.",
-    "bookCall": "",
-    "email": "sndwrldrecords@gmail.com",
-    "discord": "",
-    "linkedin": ""
   }
 };

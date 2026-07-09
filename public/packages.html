@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Packages · General Dank</title>
-  <meta name="description" content="The Next Realm marketplace — browse, bundle, and buy premium builds instantly." />
-  <meta name="theme-color" content="#050608" />
-  <meta property="og:title" content="Packages · General Dank" />
-  <meta property="og:description" content="Everything is a product. Browse. Bundle. Buy." />
+  <title>The Armory · BLACKSITE Ω</title>
+  <meta name="description" content="The BLACKSITE Ω Armory — requisition, bundle, and deploy premium assets instantly." />
+  <meta name="theme-color" content="#050506" />
+  <meta property="og:title" content="The Armory · BLACKSITE Ω" />
+  <meta property="og:description" content="Every asset is deployable. Requisition. Bundle. Deploy." />
   <meta property="og:image" content="/og.svg" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Space+Grotesk:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=9" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="/styles.css?v=10" />
 </head>
 <body>
   <canvas id="galaxy" class="galaxy" aria-hidden="true"></canvas>
@@ -21,10 +21,10 @@
   <div class="vignette" aria-hidden="true"></div>
 
   <header class="shop-nav">
-    <a class="brand" href="/">GENERAL <span class="q">DANK</span></a>
+    <a class="brand" href="/">BLACKSITE <span class="q">Ω</span></a>
     <div class="nav-actions">
-      <a class="cart-pill" href="/#contact">Contact</a>
-      <button class="cart-pill" id="cartBtn" aria-label="cart">Cart <span class="count" id="cartCount">0</span></button>
+      <a class="cart-pill" href="/#contact">Authorization</a>
+      <button class="cart-pill" id="cartBtn" aria-label="requisition manifest">Manifest <span class="count" id="cartCount">0</span></button>
     </div>
   </header>
 
@@ -39,8 +39,8 @@
   </main>
 
   <div class="cart-scrim" id="cartScrim" aria-hidden="true"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="cart">
-    <div class="cd-head"><h3>Your Cart</h3><button class="ov-close" id="cartClose" aria-label="close">×</button></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="requisition manifest">
+    <div class="cd-head"><h3>Requisition Manifest</h3><button class="ov-close" id="cartClose" aria-label="close">×</button></div>
     <div class="cd-body" id="cartBody"></div>
     <div class="cd-foot" id="cartFoot"></div>
   </aside>
@@ -50,8 +50,8 @@
   <script type="speculationrules">
 {"prerender":[{"where":{"or":[{"href_matches":"/packages"},{"href_matches":"/checkout"}]},"eagerness":"moderate"}]}
 </script>
-  <script src="/brand.config.js?v=10"></script>
-  <script src="/galaxy.js?v=6"></script>
-  <script src="/marketplace.js?v=4"></script>
+  <script src="/brand.config.js?v=11"></script>
+  <script src="/galaxy.js?v=7"></script>
+  <script src="/marketplace.js?v=5"></script>
 </body>
 </html>
