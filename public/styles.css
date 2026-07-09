@@ -1017,3 +1017,44 @@ body.booted .clearance-rail { opacity: 1; }
 /* rotator designation never clips/wraps */
 .hero .rotator { overflow: visible; }
 .hero .rotator .word { white-space: nowrap; display: inline-block; }
+
+/* ============================================================
+   WEBGL FACILITY LAYER + motion polish
+   ============================================================ */
+.webgl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; opacity: 0; transition: opacity 1.1s var(--ease-cine); }
+body.webgl-on .webgl { opacity: 1; }
+/* when the 3D scene owns the background, fade the 2D field but keep depth glows */
+body.webgl-on .galaxy { opacity: 0; transition: opacity 0.8s ease; }
+body.webgl-on .nebula { opacity: 0.7; }
+@media (prefers-reduced-motion: reduce) { .webgl { display: none; } }
+
+/* ---------- Advanced reveal choreography (scan-line wipe) ---------- */
+.reveal.scan { clip-path: inset(0 0 100% 0); opacity: 1; transform: none; transition: clip-path 0.9s var(--ease-cine); }
+.reveal.scan.in { clip-path: inset(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .reveal.scan { clip-path: none; } }
+
+/* sector slates draw a scanning underline as they enter */
+.sector-slate { position: relative; }
+.sector-slate::after { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: linear-gradient(90deg, var(--cyan), transparent); box-shadow: 0 0 10px var(--cyan); transition: width 1.1s var(--ease-cine) 0.15s; }
+.sector-slate.in::after { width: 100%; }
+
+/* capability cards: staggered entrance + brief "decrypt" shimmer on the code */
+.cap-card { transition: transform var(--med), border-color var(--med), box-shadow var(--med), opacity 0.7s var(--ease-cine); }
+.cap-card.reveal { transform: translateY(30px); }
+.cap-card.reveal.in { transform: none; }
+.cap-card:nth-child(2).reveal { transition-delay: 0.08s; }
+.cap-card:nth-child(3).reveal { transition-delay: 0.16s; }
+.cap-card:nth-child(4).reveal { transition-delay: 0.24s; }
+.cap-card.in .cap-code { animation: decrypt 0.9s steps(8) 1; }
+@keyframes decrypt { 0% { opacity: 0.2; letter-spacing: 0.5em; filter: blur(1px); } 100% { opacity: 1; letter-spacing: 0.2em; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .cap-card.in .cap-code { animation: none; } .cap-card:nth-child(n).reveal { transition-delay: 0s; } }
+
+/* hero name gets a subtle light-sweep on entry */
+.hero .name.kin.in::after { content: ''; }
+.hero .name { position: relative; }
+
+/* poster/op cards lift with an accent edge on hover (depth) */
+.poster:hover, .cap-card:hover { outline: 1px solid rgba(95,208,255,0.15); outline-offset: 3px; }
+
+/* smoother scroll feel */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

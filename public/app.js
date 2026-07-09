@@ -213,7 +213,7 @@
     }).join('');
     set('capabilities', slate('capabilities') + wrap(
       kicker(cap.kicker || 'Clearance Level 1 // Capabilities') +
-      '<h2 class="h-1 reveal">' + esc(cap.intro || 'Four classified technologies.') + '</h2>' +
+      '<h2 class="h-1 reveal scan">' + esc(cap.intro || 'Four classified technologies.') + '</h2>' +
       '<div class="cap-grid">' + cards + '</div>'));
   }
 
@@ -239,7 +239,7 @@
     }).join('');
     set('operations', slate('operations') + wrap(
       kicker(p.kicker || 'Clearance Level 2 // Operations Archive') +
-      '<h2 class="h-1 reveal" style="margin-bottom:2rem">Declassified.</h2>' + blocks +
+      '<h2 class="h-1 reveal scan" style="margin-bottom:2rem">Declassified.</h2>' + blocks +
       ctaBand((C.ctas && C.ctas.default) || 'Transmit Mission', 'default')));
   }
 
@@ -259,7 +259,7 @@
     }).join('');
     set('armory', slate('armory') + wrap(
       kicker(m.kicker || 'The Armory') +
-      '<h2 class="h-1 reveal">' + markAccent(m.headline || 'Every asset is deployable.') + '</h2>' +
+      '<h2 class="h-1 reveal scan">' + markAccent(m.headline || 'Every asset is deployable.') + '</h2>' +
       '<p class="lead reveal">' + esc(m.sub || '') + '</p>' +
       '<div class="shop-grid" style="margin-top:2rem">' + cards + '</div>' +
       '<div class="btns reveal"><a class="btn cta" href="/packages">Enter the full Armory →</a></div>'));
@@ -304,7 +304,7 @@
 
     set('personnel', slate('personnel') + wrap(
       kicker(o.kicker || 'Clearance Level 4 // Personnel') +
-      '<h2 class="h-1 reveal">' + esc(o.intro || 'The operator network.') + '</h2>' +
+      '<h2 class="h-1 reveal scan">' + esc(o.intro || 'The operator network.') + '</h2>' +
       filePanel +
       '<div class="op-grid">' + cards + '</div>' +
       ctaBand((C.ctas && C.ctas.operators) || 'Request Operator Clearance', 'operators')));
@@ -377,7 +377,7 @@
     if (ct.linkedin) links += linkRow('LinkedIn', ct.linkedin);
     set('contact', slate('contact') + '<div class="blastdoor" aria-hidden="true"><span class="bd-l"></span><span class="bd-r"></span></div>' + wrap(
       kicker(ct.kicker || 'Clearance Level 7 // Omega') +
-      '<h2 class="h-mega reveal auth-head">' + esc(ct.headline || 'MISSION AUTHORIZATION') + '</h2>' +
+      '<h2 class="h-mega reveal scan auth-head">' + esc(ct.headline || 'MISSION AUTHORIZATION') + '</h2>' +
       '<p class="lead reveal">' + esc(ct.sub || '') + '</p>' +
       (ct.note ? '<p class="reveal cp-note">' + esc(ct.note) + '</p>' : '') +
       '<div class="contact-grid">' +

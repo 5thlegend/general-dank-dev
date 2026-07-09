@@ -107,6 +107,9 @@
   }
 
   function frame() {
+    // yield the background to the WebGL facility scene when it takes over
+    // (the cursor-glow + magnetic attention layer below keeps running).
+    if (window.__three_ok) { ctx.clearRect(0, 0, w, h); ticking = false; return; }
     tick++;
     ctx.clearRect(0, 0, w, h);
     mx += (tmx - mx) * 0.04; my += (tmy - my) * 0.04;
