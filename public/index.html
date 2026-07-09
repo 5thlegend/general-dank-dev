@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Archivo+Expanded:wght@700;800;900&family=Orbitron:wght@500;600;700;800;900&family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" />
-  <link rel="stylesheet" href="/styles.css?v=11" />
+  <link rel="stylesheet" href="/styles.css?v=12" />
 </head>
 <body>
   <!-- Boot sequence: NO SIGNAL → power surge → BLACKSITE Ω → ACCESSING ARCHIVE -->
@@ -78,6 +78,14 @@
   <!-- Cinematic classified-file overlay -->
   <div id="overlay" class="overlay" aria-hidden="true"><div class="overlay-inner"></div></div>
 
+  <!-- Cart drawer (1-click add-to-cart from anywhere) -->
+  <div class="cart-scrim" id="cartScrim" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="cart manifest">
+    <div class="cd-head"><h3>Requisition Manifest</h3><button class="ov-close" id="cartClose" aria-label="close">×</button></div>
+    <div class="cd-body" id="cartBody"></div>
+    <div class="cd-foot" id="cartFoot"></div>
+  </aside>
+
   <!-- VECTOR — facility AI (holographic sphere) -->
   <div id="vector" class="vector" aria-hidden="true">
     <button class="vector-orb" id="vectorOrb" aria-label="VECTOR facility AI"><span class="vo-core"></span><span class="vo-ring"></span><span class="vo-ring vo-ring2"></span></button>
@@ -107,7 +115,8 @@
 </script>
   <script src="/brand.config.js?v=11"></script>
   <script src="/galaxy.js?v=8"></script>
-  <script src="/app.js?v=12"></script>
+  <script src="/app.js?v=13"></script>
+  <script src="/marketplace.js?v=6"></script>
   <script type="module" src="/scene.js?v=1"></script>
 </body>
 </html>

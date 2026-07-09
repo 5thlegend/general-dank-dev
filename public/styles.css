@@ -1058,3 +1058,82 @@ body.webgl-on .nebula { opacity: 0.7; }
 
 /* smoother scroll feel */
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* ============================================================
+   ▓▓▓ CLARITY PASS — legibility, contrast, clean UX ▓▓▓
+   Keep Orbitron/IBM Plex Mono for LABELS · NUMBERS · HUD only.
+   Prose returns to a clean sans at a readable size + contrast.
+   ============================================================ */
+:root { --muted: #A7B0C0; --sans: 'Inter Tight', 'Inter', system-ui, sans-serif; }
+
+/* softer monitored-facility overlays so text stays crisp */
+.grain { opacity: 0.02; }
+.scanlines-global { opacity: 0.14; }
+
+/* readable prose (was monospace) */
+.lead { font-family: var(--sans); font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.62; letter-spacing: 0; color: #C3CAD6; max-width: 62ch; }
+.hero .tagline { font-family: var(--sans); font-style: normal; color: #E4E9F1; font-size: clamp(1.05rem, 1.8vw, 1.35rem); line-height: 1.5; letter-spacing: 0; max-width: 40ch; text-shadow: 0 2px 18px rgba(5,5,6,0.7); }
+.cap-blurb, .pk-tag, .pblurb, .op-back .op-line, .pf-row b + *, .cd-line .cl-name, .co-field label { font-family: var(--sans); }
+.lead, .ss-log, .rn-label, .tl-label { text-shadow: 0 1px 12px rgba(5,5,6,0.55); }
+
+/* hero readability scrim so the WebGL never fights the copy */
+#hero { position: relative; }
+#hero::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5,5,6,0.82) 0%, rgba(5,5,6,0.5) 42%, rgba(5,5,6,0) 72%); }
+#hero > .wrap { position: relative; z-index: 1; }
+
+/* nav: larger, calmer, legible */
+.nav .links a { font-size: 0.74rem; letter-spacing: 0.1em; color: #B7BFCC; }
+.nav .links a:hover { color: #fff; }
+.nav .links { gap: clamp(0.8rem, 1.8vw, 1.5rem); }
+.nav-cart { font-family: var(--hud); }
+
+/* capability cards: description always visible (no hover-to-read) */
+.cap-blurb { max-height: none !important; opacity: 1 !important; margin-bottom: 0.8rem !important; font-size: 0.86rem; color: #B9C1CE; line-height: 1.5; }
+.cap-card { min-height: 360px; }
+.chip { font-size: 0.64rem; color: #C6CDD9; }
+
+/* ---------- store cards: clean, tappable, 1-click actions ---------- */
+.pkg { display: flex; flex-direction: column; }
+.pk-posterlink { display: block; }
+.pkg .pk-body { padding: 1.05rem 1.15rem 1.2rem; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+.pkg .pk-name { font-size: 1.08rem; }
+.pkg .pk-tag { color: #AEB6C4; font-size: 0.82rem; line-height: 1.45; flex: 1; }
+.pkg .pk-price { font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--cyan); margin-top: 0.15rem; }
+.pkg .pk-price small { font-family: var(--sans); font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+.pk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.7rem; }
+.pk-add, .pk-buy { font-family: var(--hud); text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.7rem; font-weight: 600;
+  padding: 0.72rem 0.6rem; border-radius: 4px; cursor: pointer; transition: all var(--fast); text-align: center; line-height: 1; }
+.pk-add { background: rgba(95,208,255,0.05); border: 1px solid var(--line-2); color: var(--ink); }
+.pk-add:hover { border-color: var(--cyan); color: #fff; box-shadow: 0 0 20px -8px rgba(95,208,255,0.7); }
+.pk-buy { background: linear-gradient(100deg, var(--violet), #6a4bff); border: 1px solid transparent; color: #fff; box-shadow: 0 8px 26px -12px rgba(138,107,255,0.9); }
+.pk-buy:hover { transform: translateY(-1px); box-shadow: 0 12px 34px -10px rgba(138,107,255,1); }
+.pk-add:focus-visible, .pk-buy:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* nav cart pill count legible */
+.cart-pill .count { background: var(--cyan); color: #04121a; }
+
+/* ---------- checkout: fewer steps, clearer ---------- */
+.co-h { font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 1rem; margin-bottom: 0.8rem; color: var(--platinum); }
+.co-details { border: 1px solid var(--line); border-radius: 6px; margin: 0.4rem 0 1rem; background: rgba(95,208,255,0.02); }
+.co-details > summary { cursor: pointer; padding: 0.8rem 1rem; font-family: var(--hud); font-size: 0.78rem; letter-spacing: 0.04em; color: var(--cyan); list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+.co-details > summary::-webkit-details-marker { display: none; }
+.co-details > summary::before { content: '＋'; color: var(--cyan); font-weight: 700; }
+.co-details[open] > summary::before { content: '－'; }
+.co-details > summary span { color: var(--muted); font-size: 0.72rem; text-transform: none; letter-spacing: 0; }
+.co-details > .co-field { margin: 0 1rem 0.9rem; }
+.co-details[open] > .co-field:first-of-type { margin-top: 0.3rem; }
+.co-field label { color: #AEB6C4; }
+.form input::placeholder, .form textarea::placeholder, .co-field input::placeholder, .co-field textarea::placeholder { color: rgba(217,222,230,0.42); }
+
+/* comfortable body rhythm */
+body { line-height: 1.55; }
+.op-back .op-line { color: #C1C9D5; }
+.pf-row b { letter-spacing: 0.01em; }
+
+/* mobile: keep cart reachable, comfortable tap targets */
+@media (max-width: 760px) {
+  .nav .links { gap: 0.9rem; }
+  .pk-actions { grid-template-columns: 1fr 1fr; }
+  .btn { padding: 0.95rem 1.4rem; }
+}

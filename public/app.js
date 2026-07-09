@@ -64,6 +64,9 @@
 
   function kicker(t) { return '<span class="kicker reveal">' + esc(t) + '</span>'; }
 
+  /* cart count from localStorage (kept in sync with marketplace.js 'nr_cart') */
+  function cartCountLS() { try { var c = JSON.parse(localStorage.getItem('nr_cart') || '{}'); return Object.keys(c.items || {}).reduce(function (a, k) { return a + c.items[k]; }, 0); } catch (e) { return 0; } }
+
   /* ---------- theme injection (palette-driven) ---------- */
   function applyTheme(t) {
     if (!t) return;
@@ -105,6 +108,7 @@
   function renderNav() {
     var n = C.nav || {};
     var links = (n.links || []).map(function (l) { return '<a href="' + esc(l.href) + '">' + esc(l.label) + '</a>'; }).join('');
+    links += '<button class="cart-pill nav-cart" id="cartBtn" aria-label="view cart">Cart <span class="count" id="cartCount">' + cartCountLS() + '</span></button>';
     links += '<a class="btn cta" href="#contact" data-cta="default">Request Clearance</a>';
     set('nav',
       '<a class="brand" href="#hero"><span class="brand-dot"></span>' + esc(n.brand || 'BLACKSITE Ω') + '</a>' +
@@ -251,18 +255,23 @@
     function u(x) { return x === 'month' ? '/mo' : x === 'session' ? '/session' : x === 'course' ? 'lifetime' : 'one-time'; }
     var cards = pkgs.map(function (p) {
       var poster = p.poster ? 'style="background-image:url(' + "'" + esc(p.poster) + "'" + ')"' : '';
-      return '<a class="pkg reveal" href="/packages#' + esc(p.id) + '" aria-label="' + esc(p.name) + '">' +
+      return '<article class="pkg reveal">' +
         ribbon(p.status) +
-        '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div>' +
+        '<a class="pk-posterlink" href="/packages#' + esc(p.id) + '" aria-label="' + esc(p.name) + ' — view details">' +
+          '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div></a>' +
         '<div class="pk-body"><div class="pk-name">' + esc(p.name) + '</div><div class="pk-tag">' + esc(p.tagline || '') + '</div>' +
-        '<div class="pk-foot"><div class="pk-price">' + sym + Number(p.price).toLocaleString() + ' <small>' + u(p.unit) + '</small></div><span class="pk-add">Requisition →</span></div></div></a>';
+        '<div class="pk-price">' + sym + Number(p.price).toLocaleString() + ' <small>' + u(p.unit) + '</small></div>' +
+        '<div class="pk-actions">' +
+          '<button class="pk-add" data-add="' + esc(p.id) + '">Add to cart</button>' +
+          '<button class="pk-buy" data-buy="' + esc(p.id) + '">Buy now →</button>' +
+        '</div></div></article>';
     }).join('');
     set('armory', slate('armory') + wrap(
       kicker(m.kicker || 'The Armory') +
       '<h2 class="h-1 reveal scan">' + markAccent(m.headline || 'Every asset is deployable.') + '</h2>' +
-      '<p class="lead reveal">' + esc(m.sub || '') + '</p>' +
+      '<p class="lead reveal">' + esc(m.sub || '') + ' Products &amp; services — add to cart or buy in one click.</p>' +
       '<div class="shop-grid" style="margin-top:2rem">' + cards + '</div>' +
-      '<div class="btns reveal"><a class="btn cta" href="/packages">Enter the full Armory →</a></div>'));
+      '<div class="btns reveal"><a class="btn ghost" href="/packages">Browse the full Armory →</a></div>'));
   }
 
   /* ---------- LEVEL 4 — PERSONNEL ---------- */

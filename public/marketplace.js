@@ -28,6 +28,8 @@
   function cartCount() { var c = getCart(); return Object.keys(c.items || {}).reduce(function (a, k) { return a + c.items[k]; }, 0); }
   function totalCents() { var t = 0; cartItems().forEach(function (x) { t += Math.round(x.pkg.price * 100) * x.qty; }); cartAddons().forEach(function (a) { t += Math.round(a.price * 100); }); return t; }
   function addToCart(id) { var c = getCart(); c.items = c.items || {}; c.items[id] = (c.items[id] || 0) + 1; saveCart(c); toast('▸ Requisitioned to manifest'); }
+  // 1-click buy: ensure the item is in the manifest, then jump straight to checkout
+  function buyNow(id) { var c = getCart(); c.items = c.items || {}; if (!c.items[id]) c.items[id] = 1; saveCart(c); location.href = '/checkout'; }
   function setQty(id, q) { var c = getCart(); c.items = c.items || {}; if (q <= 0) delete c.items[id]; else c.items[id] = q; saveCart(c); }
   function toggleAddon(id, on) { var c = getCart(); c.addons = c.addons || []; var i = c.addons.indexOf(id); if (on && i < 0) c.addons.push(id); if (!on && i >= 0) c.addons.splice(i, 1); saveCart(c); }
   function updateCount() { var n = $('cartCount'); if (n) n.textContent = cartCount(); }
@@ -58,11 +60,14 @@
     var pkgs = (M().packages || []).filter(function (p) { return activeCat === 'All' || p.category === activeCat; });
     el.innerHTML = pkgs.map(function (p) {
       var poster = p.poster ? 'style="background-image:url(\'' + esc(p.poster) + '\')"' : 'style="background:radial-gradient(80% 70% at 30% 15%,rgba(124,92,255,.5),transparent 60%),linear-gradient(160deg,#191426,#0a0b10)"';
-      return '<article class="pkg" role="button" tabindex="0" aria-label="' + esc(p.name) + '" data-detail="' + esc(p.id) + '">' +
+      return '<article class="pkg" data-detail="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.name) + ' — view details">' +
         '<div class="pk-poster" ' + poster + '><span class="pk-cat">' + esc(p.category || '') + '</span></div>' +
         '<div class="pk-body"><div class="pk-name">' + esc(p.name) + '</div><div class="pk-tag">' + esc(p.tagline || '') + '</div>' +
-        '<div class="pk-foot"><div class="pk-price">' + d(p.price) + ' <small>' + unit(p.unit) + '</small></div>' +
-        '<button class="pk-add" data-add="' + esc(p.id) + '">Add +</button></div></div></article>';
+        '<div class="pk-price">' + d(p.price) + ' <small>' + unit(p.unit) + '</small></div>' +
+        '<div class="pk-actions">' +
+          '<button class="pk-add" data-add="' + esc(p.id) + '">Add to cart</button>' +
+          '<button class="pk-buy" data-buy="' + esc(p.id) + '">Buy now →</button>' +
+        '</div></div></article>';
     }).join('') || '<p class="muted">No packages in this category yet.</p>';
   }
   function openDetail(id) {
@@ -80,9 +85,10 @@
       (p.included ? '<div class="ov-section"><h5>Included</h5><ul class="pk-list">' + ul(p.included) + '</ul></div>' : '') +
       (p.timeline ? '<div class="ov-section"><h5>Timeline</h5><p>' + esc(p.timeline) + '</p></div>' : '') +
       (faq ? '<div class="ov-section"><h5>FAQ</h5>' + faq + '</div>' : '') +
-      '<div class="ov-section" style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">' +
+      '<div class="ov-section" style="display:flex;gap:.7rem;align-items:center;flex-wrap:wrap">' +
       '<div class="pk-price" style="font-size:1.6rem">' + d(p.price) + ' <small>' + unit(p.unit) + '</small></div>' +
-      '<button class="btn cta" data-add="' + esc(p.id) + '">Add to cart</button></div>';
+      '<button class="btn ghost" data-add="' + esc(p.id) + '">Add to cart</button>' +
+      '<button class="btn cta" data-buy="' + esc(p.id) + '">Buy now →</button></div>';
   }
   function closeOverlay() { var ov = $('overlay'); if (ov) { ov.classList.remove('open', 'cinema'); ov.setAttribute('aria-hidden', 'true'); } }
 
@@ -119,18 +125,20 @@
     var timelines = (M().checkout && M().checkout.timelines) || ['Standard'];
     var terms = (M().checkout && M().checkout.terms) || '';
     panel.innerHTML =
-      '<h4 style="font-family:var(--serif);font-weight:700;margin-bottom:.8rem">Your details</h4>' +
-      '<div class="co-field"><label>Name</label><input id="fName" autocomplete="name"></div>' +
-      '<div class="co-field"><label>Email *</label><input id="fEmail" type="email" autocomplete="email" required></div>' +
-      '<h4 style="font-family:var(--serif);font-weight:700;margin:1.2rem 0 .8rem">Project</h4>' +
-      q.map(function (f) {
-        var ctrl = f.type === 'textarea' ? '<textarea id="q_' + esc(f.id) + '"></textarea>' : '<input id="q_' + esc(f.id) + '" type="text">';
-        return '<div class="co-field"><label>' + esc(f.label) + (f.required ? ' *' : '') + '</label>' + ctrl + '</div>';
-      }).join('') +
-      '<div class="co-field"><label>Timeline</label><select id="fTimeline">' + timelines.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+      '<h4 class="co-h">Your details</h4>' +
+      '<div class="co-field"><label>Name</label><input id="fName" autocomplete="name" placeholder="Your name"></div>' +
+      '<div class="co-field"><label>Email *</label><input id="fEmail" type="email" autocomplete="email" required placeholder="you@company.com"></div>' +
+      '<details class="co-details">' +
+        '<summary>Add mission details <span>(optional — speeds up kickoff)</span></summary>' +
+        q.map(function (f) {
+          var ctrl = f.type === 'textarea' ? '<textarea id="q_' + esc(f.id) + '"></textarea>' : '<input id="q_' + esc(f.id) + '" type="text">';
+          return '<div class="co-field"><label>' + esc(f.label) + (f.required ? '' : '') + '</label>' + ctrl + '</div>';
+        }).join('') +
+        '<div class="co-field"><label>Timeline</label><select id="fTimeline">' + timelines.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('') + '</select></div>' +
+      '</details>' +
       '<label class="co-terms"><input type="checkbox" id="fTerms"> <span>' + esc(terms) + '</span></label>' +
       '<div id="paypal-buttons"></div>' +
-      '<div class="co-actions"><a class="btn ghost" href="/packages">← Keep browsing</a><button class="btn cta" id="placeBtn">Place Order</button></div>' +
+      '<div class="co-actions"><a class="btn ghost" href="/packages">← Keep browsing</a><button class="btn cta" id="placeBtn">Place order &amp; pay →</button></div>' +
       '<div class="co-msg" id="coMsg"></div>';
     renderSummary();
     $('placeBtn').addEventListener('click', placeOrder);
@@ -205,7 +213,8 @@
   /* ---------- events ---------- */
   function bind() {
     document.addEventListener('click', function (e) {
-      var add = e.target.closest('[data-add]'); if (add) { e.stopPropagation(); addToCart(add.getAttribute('data-add')); return; }
+      var add = e.target.closest('[data-add]'); if (add) { e.preventDefault(); e.stopPropagation(); addToCart(add.getAttribute('data-add')); return; }
+      var buy = e.target.closest('[data-buy]'); if (buy) { e.preventDefault(); e.stopPropagation(); buyNow(buy.getAttribute('data-buy')); return; }
       var det = e.target.closest('[data-detail]'); if (det) { openDetail(det.getAttribute('data-detail')); return; }
       var cat = e.target.closest('[data-cat]'); if (cat) { activeCat = cat.getAttribute('data-cat'); renderCats(); renderGrid(); return; }
       if (e.target.closest('#cartBtn')) { openCart(); return; }
