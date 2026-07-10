@@ -468,3 +468,12 @@ html { scroll-behavior: auto; }
 
 /* subtle GPU hints on the elements that actually animate */
 .os-dock button.active, .btn.primary, .btn.cta, .persona, .artifact { will-change: transform; }
+
+/* ============================================================
+   LEGIBILITY FIX — persona cards must stack name / description
+   (spans were rendering inline and colliding for first-time viewers)
+   ============================================================ */
+.persona { display: flex; flex-direction: column; gap: 0.15rem; }
+.persona .p-ic { margin-bottom: 0.35rem; }
+.persona .p-name { display: block; line-height: 1.15; }
+.persona .p-line { display: block; color: #ADB6C8; }
