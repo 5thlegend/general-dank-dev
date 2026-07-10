@@ -8,13 +8,14 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter+Tight:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" />
   <style>
     :root{
-      --bg:#050506;--panel:#0B0D10;--panel2:#12151b;--line:rgba(95,208,255,.12);--line2:rgba(95,208,255,.22);
-      --ink:#E4E9F1;--muted:#A7B0C0;--violet:#8A6BFF;--cyan:#5FD0FF;--emerald:#37F5A5;--gold:#FFC24B;--red:#FF3B47;
-      --serif:'Inter Tight',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;
-      --display:'Orbitron','Inter Tight',sans-serif;--hud:'IBM Plex Mono',ui-monospace,monospace;
+      --bg:#07080B;--panel:#0E1016;--panel2:#141824;--line:rgba(150,170,220,.12);--line2:rgba(150,170,220,.22);
+      --ink:#EDF0F5;--muted:#98A2B6;--violet:#6E8BFF;--cyan:#22D3EE;--emerald:#34D399;--gold:#FFB56B;--red:#FF6B6B;
+      --serif:'Space Grotesk',system-ui,sans-serif;--sans:'Inter',system-ui,sans-serif;
+      --display:'Space Grotesk','Inter',sans-serif;--hud:'Space Grotesk',ui-monospace,monospace;
+      --acc:linear-gradient(100deg,#6E8BFF,#22D3EE);
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
@@ -141,6 +142,74 @@
     .sf-h{font-family:var(--display);text-transform:uppercase;letter-spacing:.05em;font-size:.95rem;margin:1.4rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
     .sf-h .cyan{color:var(--cyan)}
     .toolbar{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;margin:.2rem 0 .4rem}
+
+    /* ===== Prestige polish ===== */
+    body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+      background:radial-gradient(55% 45% at 85% 0%,rgba(110,139,255,.10),transparent 60%),radial-gradient(45% 40% at 5% 100%,rgba(34,211,238,.06),transparent 60%);}
+    .top .brand,h2.vh,.card .v,.sf-h{font-family:var(--display);letter-spacing:-.01em;text-transform:none}
+    .top .brand{letter-spacing:.14em;font-weight:600}
+    .tab{font-family:var(--sans);text-transform:none;letter-spacing:0;font-weight:500;border-radius:8px}
+    .tab.active{border-color:var(--line2);color:var(--ink);background:var(--panel2)}
+    .btn{font-family:var(--sans);text-transform:none;letter-spacing:0;border-radius:8px;font-weight:600}
+    .btn.gold{background:var(--acc);color:#fff}
+    .btn.primary{background:var(--acc)}
+    .login h1{font-family:var(--display);letter-spacing:.1em}
+    .grp,.item,#raw,.dropzone,.media-tile,.picker-box{border-radius:10px}
+    .sf-tbl input.price{color:var(--cyan)}
+    main{max-width:none}
+
+    /* ===== VISUAL IDE (Content) ===== */
+    .view-ide.active{display:block}
+    main:has(.view-ide.active){max-width:none;padding:0}
+    .ide{display:grid;grid-template-columns:270px 1fr 320px;gap:0;height:calc(100vh - 58px);min-height:520px}
+    .ide-graph,.ide-preview{background:rgba(10,12,18,.6);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+    .ide-preview{border-right:0;border-left:1px solid var(--line)}
+    .ide-inspector{display:flex;flex-direction:column;min-height:0;min-width:0}
+    .ide-ph{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.7rem .9rem;border-bottom:1px solid var(--line);font-family:var(--display);font-size:.78rem;font-weight:600;color:var(--ink);position:sticky;top:0;background:rgba(10,12,18,.9);backdrop-filter:blur(8px);z-index:2}
+    .ide-ph .ide-hint{font-family:var(--sans);font-weight:400;font-size:.66rem;color:var(--muted)}
+    .ide-search{padding:.6rem .7rem;border-bottom:1px solid var(--line)}
+    .ide-search input{width:100%;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:.5rem .7rem;color:var(--ink);font-size:.8rem}
+    .graph-tree{overflow-y:auto;padding:.4rem;flex:1}
+    .gnode{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;border-radius:8px;cursor:pointer;color:var(--muted);font-size:.85rem;user-select:none;position:relative}
+    .gnode:hover{background:rgba(150,170,220,.06);color:var(--ink)}
+    .gnode.sel{background:color-mix(in srgb,var(--violet) 18%,transparent);color:#fff;box-shadow:inset 2px 0 0 var(--violet)}
+    .gnode .gic{width:20px;height:20px;flex:0 0 20px;display:grid;place-items:center;border-radius:6px;background:rgba(150,170,220,.08);font-size:.72rem}
+    .gnode .glabel{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+    .gnode .gcount{font-size:.64rem;color:var(--muted);opacity:.8}
+    .gnode .gdrag{cursor:grab;color:var(--muted);opacity:0;transition:.15s;font-size:.8rem}
+    .gnode:hover .gdrag{opacity:.7}
+    .gnode.child{margin-left:.9rem;font-size:.8rem;padding:.42rem .6rem}
+    .gnode.child::before{content:'';position:absolute;left:-.2rem;top:0;bottom:0;width:1px;background:var(--line)}
+    .gnode.dragging{opacity:.4}
+    .gnode.drop-target{box-shadow:inset 0 2px 0 var(--violet)}
+    .gsection{margin:.2rem 0}
+    .gkids{overflow:hidden}
+    .gkids.collapsed{display:none}
+    .gtoggle{cursor:pointer;color:var(--muted);font-size:.7rem;width:14px;display:inline-grid;place-items:center;transition:transform .15s}
+    .gtoggle.open{transform:rotate(90deg)}
+    .inspector-body{overflow-y:auto;padding:1.1rem 1.3rem 3rem;flex:1}
+    .ide-empty{color:var(--muted);text-align:center;padding:3rem 1rem;font-size:.9rem}
+    .insp-title{font-family:var(--display);font-weight:600;font-size:1.2rem;margin-bottom:.2rem;display:flex;align-items:center;gap:.5rem}
+    .insp-path{font-family:var(--hud);font-size:.68rem;color:var(--muted);margin-bottom:1rem}
+    .insp-acts{display:flex;gap:.4rem;margin-bottom:1rem;flex-wrap:wrap}
+    .preview-body{overflow-y:auto;padding:1rem;flex:1}
+    .pv-card{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel);box-shadow:0 30px 70px -40px rgba(0,0,0,.8)}
+    .pv-poster{aspect-ratio:16/10;background-size:cover;background-position:center;background-color:var(--panel2)}
+    .pv-pad{padding:1rem 1.1rem}
+    .pv-cat{font-family:var(--hud);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+    .pv-name{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:.2rem 0}
+    .pv-line{color:var(--muted);font-size:.82rem}
+    .pv-price{font-family:var(--display);font-weight:700;font-size:1.4rem;margin-top:.5rem}
+    .pv-price small{font-size:.7rem;color:var(--muted);font-weight:400}
+    .pv-persona{display:flex;flex-direction:column;gap:.4rem;padding:1.1rem;border-radius:14px;border:1px solid var(--line2);position:relative;overflow:hidden}
+    .pv-persona .pv-ic{font-size:1.6rem}
+    .pv-swatch{display:flex;gap:.4rem;margin-top:.5rem}
+    .pv-swatch i{width:26px;height:26px;border-radius:7px;border:1px solid rgba(255,255,255,.15)}
+    .pv-quote{font-family:var(--display);font-weight:500;font-size:1rem;line-height:1.4}
+    .pv-hint{color:var(--muted);font-size:.78rem;text-align:center;padding:2rem 1rem}
+    .pv-chip{display:inline-block;font-family:var(--hud);font-size:.66rem;padding:.25rem .5rem;border:1px solid var(--line2);border-radius:999px;margin:.15rem}
+    @media(max-width:1100px){.ide{grid-template-columns:230px 1fr}.ide-preview{display:none}}
+    @media(max-width:720px){.ide{grid-template-columns:1fr;height:auto}.ide-graph{max-height:40vh}}
   </style>
 </head>
 <body>
@@ -199,15 +268,25 @@
         <div class="hint">Tip: for full details (deliverables, FAQ, poster, timeline) open <b>Content → marketplace → packages</b>. This table covers the fields you change most.</div>
       </section>
 
-      <section id="view-content" class="view">
-        <h2 class="vh">Content</h2>
-        <div class="sub">Edit everything. New fields you add to the model appear here automatically. Click <b>Save &amp; Publish</b> to go live instantly — no redeploy.</div>
-        <div style="margin-bottom:.8rem;display:flex;gap:.5rem;flex-wrap:wrap">
-          <button id="expandAll" class="minibtn">Expand all</button>
-          <button id="collapseAll" class="minibtn">Collapse all</button>
-          <button id="resetDefaults" class="btn danger" style="margin-left:auto">Reset to code defaults</button>
+      <section id="view-content" class="view view-ide">
+        <div class="ide">
+          <!-- LEFT: Scene Graph -->
+          <aside class="ide-graph">
+            <div class="ide-ph"><span>◇ Scene Graph</span><button id="resetDefaults" class="minibtn danger" title="Reset all content to code defaults">Reset</button></div>
+            <div class="ide-search"><input id="graphSearch" placeholder="Search nodes…" aria-label="search nodes"></div>
+            <div id="sceneGraph" class="graph-tree"></div>
+          </aside>
+          <!-- CENTER: Property Inspector -->
+          <section class="ide-inspector">
+            <div class="ide-ph"><span id="inspBread">Inspector</span><span class="ide-hint">drag ⠿ to reorder · edits publish on Save</span></div>
+            <div id="inspector" class="inspector-body"><div class="ide-empty">Select a node from the Scene Graph to edit it.</div></div>
+          </section>
+          <!-- RIGHT: Live Preview -->
+          <aside class="ide-preview">
+            <div class="ide-ph"><span>Live Preview</span></div>
+            <div id="nodePreview" class="preview-body"></div>
+          </aside>
         </div>
-        <div id="editor"></div>
       </section>
 
       <section id="view-media" class="view">
@@ -267,6 +346,6 @@
   </div>
 
   <div id="toast" class="toast"></div>
-  <script src="/admin.js?v=8"></script>
+  <script src="/admin.js?v=9"></script>
 </body>
 </html>

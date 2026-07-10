@@ -249,13 +249,147 @@
   /* ---------- recursive editor ---------- */
   var LONG_KEYS = { overview: 1, message: 1, statement: 1, headline: 1, tagline: 1, blurb: 1, mission: 1, power: 1, sub: 1, intro: 1, subtitle: 1, description: 1 };
   function isColor(v) { return typeof v === 'string' && /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v); }
-  function markDirty() { state.dirty = true; $('saveState').textContent = '● unsaved changes'; }
+  function markDirty() { state.dirty = true; var ss = $('saveState'); if (ss) ss.textContent = '● unsaved changes'; try { renderPreview(state.selected); } catch (e) {} }
 
+  /* ============================================================
+     VISUAL IDE — Scene Graph · Inspector · Live Preview
+     ============================================================ */
+  // which top-level nodes expose an array of items as graph children
+  var COLLECTIONS = { identity: 'personas', services: 'modules', portfolio: 'artifacts', packages: 'configs', testimonials: 'items', marketplace: 'packages' };
+  var ICONS = { meta: 'ⓘ', theme: '🎨', brand: '◆', boot: '⚡', os: '▤', foundation: '⌂', identity: '👤', services: '⚙', portfolio: '▣', packages: '◫', testimonials: '“', architect: '✦', launch: '🚀', marketplace: '🛒', ctas: '⇢' };
+  var state_selectedDefault = 'foundation';
+
+  function getRef(path) {
+    if (!path) return { parent: null, key: null, value: state.data };
+    var parts = String(path).split('.'), o = state.data, parent = null, key = null;
+    for (var i = 0; i < parts.length; i++) { key = parts[i]; parent = o; o = o ? o[key] : undefined; }
+    return { parent: parent, key: key, value: o };
+  }
+  function itemLabel(it, i) { return (it && (it.name || it.label || it.title || it.tier || it.id || it.year)) || ('item ' + (i + 1)); }
+  function titleCase(s) { return String(s).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^\w/, function (c) { return c.toUpperCase(); }); }
+
+  // repurposed: any structural change re-renders the whole IDE (graph + inspector + preview)
   function renderEditor() {
-    var root = $('editor'); root.innerHTML = '';
-    Object.keys(state.data).forEach(function (k) {
-      root.appendChild(node(k, state.data, k));
+    if (!$('sceneGraph')) return;
+    if (!state.selected || getRef(state.selected).value === undefined) state.selected = state_selectedDefault;
+    buildGraph(); renderInspector(state.selected); renderPreview(state.selected);
+  }
+
+  function buildGraph() {
+    var g = $('sceneGraph'); if (!g) return;
+    var q = ((state.graphQ || '')).toLowerCase();
+    var html = '';
+    Object.keys(state.data).forEach(function (key) {
+      var val = state.data[key];
+      var coll = COLLECTIONS[key];
+      var items = (coll && val && Array.isArray(val[coll])) ? val[coll] : null;
+      var ic = ICONS[key] || '◻';
+      var matchTop = !q || key.toLowerCase().indexOf(q) >= 0;
+      var kids = '';
+      if (items) {
+        items.forEach(function (it, i) {
+          var lbl = itemLabel(it, i);
+          if (q && lbl.toLowerCase().indexOf(q) < 0 && !matchTop) return;
+          var cpath = key + '.' + coll + '.' + i;
+          kids += '<div class="gnode child' + (state.selected === cpath ? ' sel' : '') + '" data-path="' + esc(cpath) + '" data-arr="' + esc(key + '.' + coll) + '" data-i="' + i + '" draggable="true">' +
+            '<span class="gdrag">⠿</span><span class="glabel">' + esc(lbl) + '</span></div>';
+        });
+      }
+      if (q && !matchTop && !kids) return;
+      var open = state.graphOpen && state.graphOpen[key];
+      html += '<div class="gsection">' +
+        '<div class="gnode' + (state.selected === key ? ' sel' : '') + '" data-path="' + esc(key) + '">' +
+          (items ? '<span class="gtoggle' + (open ? ' open' : '') + '" data-toggle="' + esc(key) + '">▸</span>' : '<span class="gic">' + ic + '</span>') +
+          '<span class="glabel">' + esc(titleCase(key)) + '</span>' +
+          (items ? '<span class="gcount">' + items.length + '</span>' : '') +
+        '</div>' +
+        (items ? '<div class="gkids' + (open ? '' : ' collapsed') + '" data-kids="' + esc(key) + '">' + kids + '</div>' : '') +
+      '</div>';
     });
+    g.innerHTML = html || '<div class="ide-empty">No matches.</div>';
+  }
+
+  function selectNode(path) {
+    state.selected = path;
+    document.querySelectorAll('#sceneGraph .gnode').forEach(function (n) { n.classList.toggle('sel', n.getAttribute('data-path') === path); });
+    renderInspector(path); renderPreview(path);
+  }
+
+  function renderInspector(path) {
+    var box = $('inspector'); if (!box) return;
+    var ref = getRef(path); var val = ref.value;
+    if (val === undefined) { box.innerHTML = '<div class="ide-empty">Node not found.</div>'; return; }
+    var parts = String(path).split('.');
+    $('inspBread').textContent = parts.map(titleCase).join('  ›  ');
+    box.innerHTML = '';
+    var head = document.createElement('div');
+    var isItem = ref.parent && Array.isArray(ref.parent);
+    head.innerHTML = '<div class="insp-title">' + esc(isItem ? itemLabel(val, +ref.key) : titleCase(ref.key || 'Workspace')) + '</div><div class="insp-path">' + esc(path) + '</div>';
+    box.appendChild(head);
+    // item actions: duplicate / delete
+    if (isItem) {
+      var acts = document.createElement('div'); acts.className = 'insp-acts';
+      acts.appendChild(mini('⧉ Duplicate', function () { var arr = ref.parent, i = +ref.key; arr.splice(i + 1, 0, clone(arr[i])); markDirty(); state.selected = parts.slice(0, -1).join('.') + '.' + (i + 1); renderEditor(); }));
+      acts.appendChild(mini('✕ Delete', function () { if (!confirm('Delete this item?')) return; ref.parent.splice(+ref.key, 1); markDirty(); state.selected = parts.slice(0, -2).join('.') || state_selectedDefault; renderEditor(); }, 'rm'));
+      box.appendChild(acts);
+    }
+    // fields: reuse recursive builders. Arrays -> arrayGroup; objects -> each child node
+    if (Array.isArray(val)) {
+      box.appendChild(node(ref.key, ref.parent, path));
+    } else if (val && typeof val === 'object') {
+      Object.keys(val).forEach(function (k) { box.appendChild(node(k, val, path + '.' + k)); });
+      if (!Object.keys(val).length) box.appendChild(document.createTextNode('Empty node.'));
+    } else {
+      box.appendChild(node(ref.key, ref.parent, path));
+    }
+    // auto-open the top group(s) so fields are visible immediately
+    box.querySelectorAll(':scope > .grp').forEach(function (grp) { grp.classList.add('open'); });
+  }
+
+  function renderPreview(path) {
+    var box = $('nodePreview'); if (!box) return;
+    if (!path) { box.innerHTML = '<div class="pv-hint">Select a node to preview.</div>'; return; }
+    var ref = getRef(path), v = ref.value;
+    var parent = ref.parent, parentPath = String(path).split('.').slice(0, -1).join('.');
+    function money(p) { var sym = (state.data.marketplace && state.data.marketplace.symbol) || '$'; return sym + Number(p || 0).toLocaleString(); }
+    function unit(u) { return u === 'month' ? '/mo' : u === 'session' ? '/session' : u === 'course' ? 'lifetime' : 'one-time'; }
+    // persona
+    if (/identity\.personas\.\d+$/.test(path) && v) {
+      box.innerHTML = '<div class="pv-persona" style="border-color:' + esc(v.accent || '#6E8BFF') + '"><span class="pv-ic" style="color:' + esc(v.accent || '#6E8BFF') + '">' + esc(v.icon || '◆') + '</span>' +
+        '<div class="pv-name">' + esc(v.label || '') + '</div><div class="pv-line">' + esc(v.line || '') + '</div>' +
+        '<div class="pv-swatch"><i style="background:' + esc(v.accent || '#000') + '"></i><i style="background:' + esc(v.accent2 || '#000') + '"></i></div>' +
+        '<div class="pv-line" style="margin-top:.4rem">Recommends: <b>' + esc(v.recommend || '') + '</b></div></div>'; return;
+    }
+    // marketplace package OR packages config
+    var pkg = null;
+    if (/marketplace\.packages\.\d+$/.test(path)) pkg = v;
+    else if (/packages\.configs\.\d+$/.test(path) && v) pkg = (state.data.marketplace.packages || []).find(function (p) { return p.id === v.id; });
+    if (pkg) {
+      box.innerHTML = '<div class="pv-card">' + (pkg.poster ? '<div class="pv-poster" style="background-image:url(\'' + esc(pkg.poster) + '\')"></div>' : '') +
+        '<div class="pv-pad"><div class="pv-cat">' + esc(pkg.category || (v && v.tier) || '') + '</div>' +
+        '<div class="pv-name">' + esc(pkg.name || '') + '</div><div class="pv-line">' + esc(pkg.tagline || (v && v.for) || '') + '</div>' +
+        '<div class="pv-price">' + money(pkg.price) + ' <small>' + unit(pkg.unit) + '</small></div></div></div>'; return;
+    }
+    // service module
+    if (/services\.modules\.\d+$/.test(path) && v) {
+      box.innerHTML = '<div class="pv-card"><div class="pv-pad"><div class="pv-name">' + esc(v.name || '') + '</div><div class="pv-line">' + esc(v.blurb || '') + '</div>' +
+        '<div style="margin-top:.5rem">' + (v.tech || []).map(function (t) { return '<span class="pv-chip">' + esc(t) + '</span>'; }).join('') + '</div></div></div>'; return;
+    }
+    // portfolio artifact
+    if (/portfolio\.artifacts\.\d+$/.test(path) && v) {
+      box.innerHTML = '<div class="pv-card">' + (v.poster ? '<div class="pv-poster" style="background-image:url(\'' + esc(v.poster) + '\')"></div>' : '') +
+        '<div class="pv-pad"><div class="pv-cat">' + esc(v.cat || '') + '</div><div class="pv-name">' + esc(v.title || '') + '</div><div class="pv-line">' + esc(v.result || '') + '</div></div></div>'; return;
+    }
+    // testimonial
+    if (/testimonials\.items\.\d+$/.test(path) && v) {
+      box.innerHTML = '<div class="pv-card"><div class="pv-pad"><div class="pv-quote">“' + esc(v.quote || '') + '”</div><div class="pv-line" style="margin-top:.6rem"><b>' + esc(v.name || '') + '</b> · ' + esc(v.role || '') + '</div></div></div>'; return;
+    }
+    // theme swatches
+    if (path === 'theme' && v) {
+      box.innerHTML = '<div class="pv-card"><div class="pv-pad"><div class="pv-name">Palette</div><div class="pv-swatch" style="flex-wrap:wrap">' +
+        Object.keys(v).filter(function (k) { return /^#/.test(String(v[k])); }).map(function (k) { return '<i title="' + esc(k) + '" style="background:' + esc(v[k]) + '"></i>'; }).join('') + '</div></div></div>'; return;
+    }
+    box.innerHTML = '<div class="pv-hint">No visual preview for this node — edit its fields in the Inspector. Changes publish on <b>Save</b>.</div>';
   }
 
   // build a control for parent[key]; path = stable string id
@@ -462,6 +596,7 @@
     if (v === 'media') loadMedia();
     if (v === 'orders') loadOrders();
     if (v === 'storefront') renderStorefront();
+    if (v === 'content') renderEditor();
   }
 
   /* ---------- wire ---------- */
@@ -471,9 +606,30 @@
     $('logoutBtn').addEventListener('click', logout);
     $('saveBtn').addEventListener('click', save);
     document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { switchView(t.getAttribute('data-view')); }); });
-    $('expandAll').addEventListener('click', function () { document.querySelectorAll('#editor .grp').forEach(function (g) { g.classList.add('open'); }); });
-    $('collapseAll').addEventListener('click', function () { document.querySelectorAll('#editor .grp').forEach(function (g) { g.classList.remove('open'); }); openPaths.clear(); });
     $('resetDefaults').addEventListener('click', resetDefaults);
+    // ---- Scene Graph interactions ----
+    state.graphOpen = state.graphOpen || {};
+    var sg = $('sceneGraph'), gdrag = null;
+    if (sg) {
+      sg.addEventListener('click', function (e) {
+        var tog = e.target.closest('[data-toggle]');
+        if (tog) { var k = tog.getAttribute('data-toggle'); state.graphOpen[k] = !state.graphOpen[k]; buildGraph(); return; }
+        var n = e.target.closest('[data-path]'); if (n) selectNode(n.getAttribute('data-path'));
+      });
+      sg.addEventListener('dragstart', function (e) { var n = e.target.closest('.gnode.child'); if (!n) return; gdrag = { arr: n.getAttribute('data-arr'), i: +n.getAttribute('data-i') }; n.classList.add('dragging'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); } catch (x) {} });
+      sg.addEventListener('dragend', function () { document.querySelectorAll('#sceneGraph .dragging,#sceneGraph .drop-target').forEach(function (x) { x.classList.remove('dragging', 'drop-target'); }); });
+      sg.addEventListener('dragover', function (e) { var n = e.target.closest('.gnode.child'); if (n && gdrag && n.getAttribute('data-arr') === gdrag.arr) { e.preventDefault(); n.classList.add('drop-target'); } });
+      sg.addEventListener('dragleave', function (e) { var n = e.target.closest('.gnode.child'); if (n) n.classList.remove('drop-target'); });
+      sg.addEventListener('drop', function (e) {
+        var n = e.target.closest('.gnode.child'); if (!n || !gdrag || n.getAttribute('data-arr') !== gdrag.arr) { gdrag = null; return; }
+        e.preventDefault(); var to = +n.getAttribute('data-i'), from = gdrag.i; var apath = gdrag.arr; gdrag = null;
+        if (to === from) return;
+        var arr = getRef(apath).value; if (!Array.isArray(arr)) return;
+        var moved = arr.splice(from, 1)[0]; arr.splice(to, 0, moved);
+        markDirty(); state.selected = apath + '.' + to; renderEditor();
+      });
+    }
+    var gs = $('graphSearch'); if (gs) gs.addEventListener('input', function (e) { state.graphQ = e.target.value; buildGraph(); });
     $('rawFromEditor').addEventListener('click', syncRaw);
     $('rawToEditor').addEventListener('click', rawToEditor);
     $('exportBtn').addEventListener('click', exportJson);
