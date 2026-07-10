@@ -63,18 +63,55 @@
     set('osdock', mods.map(function (m) { return '<button data-goto="' + esc(m.id) + '">' + esc(m.label) + '</button>'; }).join(''));
   }
 
-  /* ---------- FOUNDATION (hero) ---------- */
+  /* ---------- FOUNDATION (command-center hero + GENUBRA Core) ---------- */
   function renderFoundation() {
     var f = C.foundation || {};
+    var core = f.core || {};
     var ctas = (f.ctas || []).map(function (c) { return '<button class="btn ' + (c.kind === 'primary' ? 'primary' : 'ghost') + '" data-goto="' + esc(c.to) + '">' + esc(c.label) + '</button>'; }).join('');
     var stats = (f.stats || []).map(function (s) { return '<div class="f-stat"><div class="v">' + esc(s.v) + '</div><div class="l">' + esc(s.l) + '</div></div>'; }).join('');
+    var systems = ['Brand', 'Website', 'AI Employees', 'CRM', 'Automation', 'Growth'].map(function (s) { return '<span class="core-chip">' + esc(s) + '</span>'; }).join('');
     set('foundation', wrap(
-      '<span class="kicker reveal">' + esc(f.kicker || 'Foundry OS') + '</span>' +
-      '<h1 class="hero-head reveal">' + markAccent(f.headline || 'Watch your business get built.') + '</h1>' +
-      '<p class="hero-sub reveal">' + esc(f.sub || '') + '</p>' +
-      '<div class="btns reveal">' + ctas + '</div>' +
-      '<div class="f-stats reveal">' + stats + '</div>') +
+      '<div class="hq-grid">' +
+        '<div class="hq-copy">' +
+          '<span class="kicker reveal">' + esc(f.kicker || 'Next Realm Interactive') + '</span>' +
+          '<h1 class="hero-head reveal">' + markAccent(f.headline || 'Build the Future.') + '</h1>' +
+          '<p class="hero-sub reveal">' + esc(f.sub || '') + '</p>' +
+          '<div class="btns reveal">' + ctas + '</div>' +
+          '<div class="f-stats reveal">' + stats + '</div>' +
+        '</div>' +
+        '<div class="hq-core reveal">' +
+          '<div class="core-hud glass">' +
+            '<div class="core-top"><span class="core-live"></span>' + esc(core.label || 'GENUBRA CORE') + ' · <b>' + esc(core.status || 'ONLINE') + '</b></div>' +
+            '<div class="core-sub">' + esc(core.sub || 'Sovereign intelligence, orchestrating your ecosystem.') + '</div>' +
+            '<div class="core-ring">' + systems + '</div>' +
+          '</div>' +
+        '</div>' +
+      '</div>') +
       '<div class="scroll-cue">Scroll to assemble</div>');
+  }
+
+  /* ---------- REALMS ---------- */
+  function renderRealms() {
+    var r = C.realms || {};
+    var cards = (r.items || []).map(function (x) {
+      return '<button class="realm reveal" data-realm="' + esc(x.id) + '" data-accent="' + esc(x.accent) + '" style="--p:' + esc(x.accent) + '">' +
+        '<span class="realm-ic">' + esc(x.icon || '◆') + '</span>' +
+        '<span class="realm-name">' + esc(x.name) + '</span>' +
+        '<span class="realm-line">' + esc(x.line || '') + '</span>' +
+        '<span class="realm-go">Engineer this →</span></button>';
+    }).join('');
+    set('realms', wrap(
+      '<span class="kicker reveal">' + esc(r.kicker || 'Realms') + '</span>' +
+      '<h2 class="h-1 reveal">Six realms. Engineered end to end.</h2>' +
+      '<p class="lead reveal">' + esc(r.intro || '') + '</p>' +
+      '<div class="realm-grid">' + cards + '</div>'));
+  }
+  function selectRealm(id, accent) {
+    if (accent) setFoundry(accent, window.__foundry.accent2);
+    document.querySelectorAll('.realm').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-realm') === id); });
+    var r = ((C.realms && C.realms.items) || []).find(function (x) { return x.id === id; });
+    toast((r ? r.name : 'Realm') + ' selected');
+    archSay('The ' + (r ? r.name : '') + ' — ' + (r ? r.line : '') + ' Want the config that unlocks it? Open Tiers, or tell me your business.');
   }
 
   /* ---------- IDENTITY (persona morph) ---------- */
@@ -113,10 +150,14 @@
         '<div class="m-blurb">' + esc(m.blurb || '') + '</div></button>';
     }).join('');
     var eng = s.engine || {};
+    var pipe = '<div class="pipe reveal"><div class="pipe-track"><span class="pipe-fill" id="pipeFill"></span></div><div class="pipe-nodes">' +
+      (s.modules || []).map(function (m) { return '<div class="pipe-node" data-stage="' + esc(m.id) + '"><span class="pn-dot"></span><span class="pn-l">' + esc(m.name) + '</span></div>'; }).join('') +
+      '</div></div>';
     set('services', wrap(
-      '<span class="kicker reveal">' + esc(s.kicker || 'Services') + '</span>' +
+      '<span class="kicker reveal">' + esc(s.kicker || 'The Build Engine') + '</span>' +
       '<h2 class="h-1 reveal">' + esc(eng.title || 'The Build Engine') + '</h2>' +
       '<p class="lead reveal">' + esc(s.intro || '') + '</p>' +
+      pipe +
       '<div class="svc-layout">' +
         '<div class="mod-grid reveal">' + mods + '</div>' +
         '<div class="engine glass reveal" id="engine"></div>' +
@@ -140,6 +181,9 @@
       '<div class="e-caps">' + (caps || '<span class="e-cap" style="opacity:.5">Toggle modules to build →</span>') + '</div>' +
       (reco ? '<div class="e-reco">Recommended config: <b>' + esc(reco.name) + '</b> · ' + money(recoId) + ' <small>' + unitLabel(reco.unit) + '</small></div>' +
         '<div class="e-cta"><button class="btn cta" data-buy="' + esc(recoId) + '">Configure &amp; Buy</button></div>' : '');
+    // light the assembly pipeline
+    var pf = $('pipeFill'); if (pf) pf.style.width = (n / 8 * 100) + '%';
+    document.querySelectorAll('.pipe-node').forEach(function (nd) { nd.classList.toggle('lit', !!services[nd.getAttribute('data-stage')]); });
   }
   function toggleService(id) { services[id] = !services[id]; var b = document.querySelector('.mod[data-svc="' + id + '"]'); if (b) b.classList.toggle('on', services[id]); recomputeEngine(); }
 
@@ -177,12 +221,13 @@
   var TIER_SVCS = { 'foundation-os': ['website', 'brand', 'seo'], 'growth-os': ['website', 'brand', 'automation', 'crm', 'seo', 'content'], 'enterprise-os': ['website', 'brand', 'automation', 'crm', 'seo', 'ai', 'content', 'commerce'] };
   function renderPackages() {
     var pk = C.packages || {};
-    var cards = (pk.configs || []).map(function (c) {
-      var p = pkgById(c.id) || {}; var featured = c.tier === 'Growth';
+    var cards = (pk.configs || []).map(function (c, i) {
+      var p = pkgById(c.id) || {}; var featured = !!c.featured;
       var unlocks = (c.unlocks || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('');
       return '<div class="cfg reveal' + (featured ? ' featured' : '') + '">' +
-        '<div class="c-tier">' + esc(c.tier) + '</div>' +
-        '<div class="c-name">' + esc(p.name || c.tier) + '</div>' +
+        (featured ? '<span class="c-badge">Most chosen</span>' : '') +
+        '<div class="c-tier">TIER ' + ('0' + (i + 1)).slice(-2) + '</div>' +
+        '<div class="c-name">' + esc(c.tier || p.name) + '</div>' +
         '<div class="c-for">' + esc(c.for || '') + '</div>' +
         '<div class="c-price">' + money(c.id) + ' <small>' + unitLabel(p.unit) + '</small></div>' +
         '<ul class="c-unlocks">' + unlocks + '</ul>' +
@@ -209,13 +254,16 @@
 
   /* ---------- TESTIMONIALS ---------- */
   function renderTestimonials() {
-    var s = C.testimonials || {};
+    var s = C.testimonials || {}, im = C.impact || {};
+    var metrics = (im.metrics || []).map(function (m) { return '<div class="impact-m reveal"><div class="im-v">' + esc(m.v) + '</div><div class="im-l">' + esc(m.l) + '</div></div>'; }).join('');
     var cards = (s.items || []).map(function (t) {
       return '<div class="sig reveal"><div class="q">“' + esc(t.quote) + '”</div><div class="who"><b>' + esc(t.name) + '</b> · ' + esc(t.role) + '</div></div>';
     }).join('');
     set('testimonials', wrap(
-      '<span class="kicker reveal">' + esc(s.kicker || 'Signals') + '</span>' +
-      '<h2 class="h-1 reveal">What founders say.</h2>' +
+      '<span class="kicker reveal">' + esc(im.kicker || 'Impact') + '</span>' +
+      '<h2 class="h-1 reveal">' + esc(im.headline || 'Engineered outcomes.') + '</h2>' +
+      (metrics ? '<div class="impact-grid">' + metrics + '</div>' : '') +
+      '<h3 class="h-2 reveal" style="margin:3rem 0 0.4rem">What founders say.</h3>' +
       '<div class="sig-grid">' + cards + '</div>'));
   }
 
@@ -327,6 +375,7 @@
     document.addEventListener('click', function (e) {
       var g = e.target.closest('[data-goto]'); if (g) { if (g.getAttribute('data-close-first')) closeOverlay(); gotoSection(g.getAttribute('data-goto')); return; }
       var per = e.target.closest('[data-persona]'); if (per) { setPersona(per.getAttribute('data-persona')); return; }
+      var rlm = e.target.closest('[data-realm]'); if (rlm) { selectRealm(rlm.getAttribute('data-realm'), rlm.getAttribute('data-accent')); return; }
       var svc = e.target.closest('[data-svc]'); if (svc) { toggleService(svc.getAttribute('data-svc')); return; }
       var cfg = e.target.closest('[data-config]'); if (cfg) { selectConfig(cfg.getAttribute('data-config')); return; }
       var art = e.target.closest('[data-art]'); if (art) { openArtifact(+art.getAttribute('data-art')); return; }
@@ -338,7 +387,7 @@
       var ov = $('overlay');
       if (e.key === 'Escape') { closeOverlay(); return; }
       if (e.key === 'Tab' && ov && ov.classList.contains('open')) { trapTab(e, ov.querySelector('.overlay-inner')); return; }
-      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.artifact,.persona,.mod')) { e.preventDefault(); e.target.click(); }
+      if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.artifact,.persona,.mod,.realm')) { e.preventDefault(); e.target.click(); }
     });
   }
 
@@ -400,7 +449,7 @@
     document.documentElement.style.setProperty('--accent', (C.theme && C.theme.accent) || '#6E8BFF');
     document.documentElement.style.setProperty('--accent2', (C.theme && C.theme.accent2) || '#22D3EE');
     tryRender(renderOsbar); tryRender(renderDock); tryRender(renderFoundation); tryRender(renderIdentity);
-    tryRender(renderServices); tryRender(renderPortfolio); tryRender(renderPackages); tryRender(renderTestimonials);
+    tryRender(renderServices); tryRender(renderRealms); tryRender(renderPortfolio); tryRender(renderPackages); tryRender(renderTestimonials);
     tryRender(renderArchitect); tryRender(renderLaunch); tryRender(renderFooter);
     initReveals();
   }

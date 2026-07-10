@@ -18,7 +18,7 @@ window.__NRC__ = {
     "line": "rgba(150,170,220,0.12)"
   },
   "brand": {
-    "name": "FOUNDRY OS",
+    "name": "NEXT REALM",
     "by": "Next Realm Interactive",
     "architect": "General Dank"
   },
@@ -33,11 +33,11 @@ window.__NRC__ = {
     "sub": "Let’s build your digital business."
   },
   "os": {
-    "status": "FOUNDRY OS · GENESIS v1.0",
+    "status": "NEXT REALM · FOUNDRY OS · GENESIS",
     "modules": [
       {
         "id": "foundation",
-        "label": "Foundation"
+        "label": "HQ"
       },
       {
         "id": "identity",
@@ -45,23 +45,23 @@ window.__NRC__ = {
       },
       {
         "id": "services",
-        "label": "Services"
+        "label": "Build Engine"
+      },
+      {
+        "id": "realms",
+        "label": "Realms"
       },
       {
         "id": "portfolio",
-        "label": "Portfolio"
+        "label": "Operations"
       },
       {
         "id": "packages",
-        "label": "Packages"
-      },
-      {
-        "id": "testimonials",
-        "label": "Signals"
+        "label": "Tiers"
       },
       {
         "id": "architect",
-        "label": "AI Architect"
+        "label": "GENUBRA"
       },
       {
         "id": "launch",
@@ -70,37 +70,42 @@ window.__NRC__ = {
     ]
   },
   "foundation": {
-    "kicker": "Foundry OS · Genesis",
-    "headline": "Watch your business *get built.*",
-    "sub": "Foundry is a digital business operating system. Scroll and it assembles itself — the same engine we use to design, engineer, launch, and scale real companies.",
+    "kicker": "Next Realm Interactive",
+    "headline": "Build the *Future.*",
+    "sub": "We don’t build websites. We engineer complete digital operating systems — businesses, AI employees, automation, apps, brands, content & marketing engines — powered by GENUBRA. Deploy an entire ecosystem.",
     "ctas": [
       {
-        "label": "Start building",
-        "to": "identity",
+        "label": "Forge My System",
+        "to": "services",
         "kind": "primary"
       },
       {
-        "label": "Ask the Architect",
+        "label": "Explore GENUBRA",
         "to": "architect",
         "kind": "ghost"
       }
     ],
+    "core": {
+      "label": "GENUBRA CORE",
+      "status": "ONLINE",
+      "sub": "Sovereign intelligence · orchestrating your ecosystem"
+    },
     "stats": [
       {
         "v": "100+",
-        "l": "Businesses engineered"
+        "l": "Businesses transformed"
       },
       {
-        "v": "15yr",
-        "l": "Operating"
+        "v": "300+",
+        "l": "Systems forged"
       },
       {
-        "v": "≤2.5s",
-        "l": "To interactive"
+        "v": "50k+",
+        "l": "Hours automated"
       },
       {
-        "v": "60–120",
-        "l": "FPS target"
+        "v": "40+",
+        "l": "AI workers deployed"
       }
     ]
   },
@@ -212,8 +217,8 @@ window.__NRC__ = {
     ]
   },
   "services": {
-    "kicker": "Services",
-    "intro": "Every capability is a module. Toggle them — the model of your business upgrades in real time.",
+    "kicker": "The Build Engine",
+    "intro": "Your business enters the forge. Every capability you add is engineered and wired into the whole — brand, site, AI employees, automation, growth. Toggle a module and watch the system assemble.",
     "modules": [
       {
         "id": "website",
@@ -345,6 +350,84 @@ window.__NRC__ = {
       ]
     }
   },
+  "realms": {
+    "kicker": "Realms",
+    "intro": "Six domains. Each a world we architect end to end — its own systems, palette, and playbook.",
+    "items": [
+      {
+        "id": "marketing",
+        "name": "Marketing Realm",
+        "accent": "#FF7A45",
+        "icon": "◭",
+        "line": "Funnels, ads, SEO & content that compound into pipeline."
+      },
+      {
+        "id": "commerce",
+        "name": "Commerce Realm",
+        "accent": "#34D399",
+        "icon": "◎",
+        "line": "Storefronts & checkout engineered to move product."
+      },
+      {
+        "id": "automation",
+        "name": "Automation Realm",
+        "accent": "#22D3EE",
+        "icon": "⚙",
+        "line": "Payment → onboarding → CRM → notify, fully automatic."
+      },
+      {
+        "id": "creator",
+        "name": "Creator Realm",
+        "accent": "#C86BFF",
+        "icon": "✦",
+        "line": "Brand, content & audience systems that scale you."
+      },
+      {
+        "id": "gaming",
+        "name": "Gaming Realm",
+        "accent": "#A855F7",
+        "icon": "◇",
+        "line": "Worlds, communities & live-ops for interactive IP."
+      },
+      {
+        "id": "ai",
+        "name": "AI Realm",
+        "accent": "#6E8BFF",
+        "icon": "❖",
+        "line": "Agents & AI employees wired into your operation."
+      }
+    ]
+  },
+  "impact": {
+    "kicker": "Impact",
+    "headline": "Engineered outcomes.",
+    "metrics": [
+      {
+        "v": "100+",
+        "l": "Businesses Transformed"
+      },
+      {
+        "v": "300+",
+        "l": "Systems Forged"
+      },
+      {
+        "v": "50k+",
+        "l": "Hours Automated"
+      },
+      {
+        "v": "40+",
+        "l": "AI Workers Deployed"
+      },
+      {
+        "v": "$25M+",
+        "l": "Revenue Influenced"
+      },
+      {
+        "v": "1M+",
+        "l": "Assets Generated"
+      }
+    ]
+  },
   "portfolio": {
     "kicker": "Portfolio",
     "intro": "Real systems we’ve shipped. Each is an artifact — hover to inspect.",
@@ -426,13 +509,13 @@ window.__NRC__ = {
     ]
   },
   "packages": {
-    "kicker": "Packages",
-    "intro": "Packages aren’t pricing tables — they’re OS configurations. Selecting one upgrades your business model and shows exactly what’s unlocked.",
+    "kicker": "Operating Tiers",
+    "intro": "Not pricing tables — operating systems. Each tier is a capability upgrade. Select one to upgrade your model; configure & buy to deploy.",
     "configs": [
       {
         "id": "foundation-os",
-        "tier": "Foundation",
-        "for": "Establishing a premium digital presence.",
+        "tier": "Foundation OS",
+        "for": "Establish a premium digital presence.",
         "unlocks": [
           "Website",
           "Brand",
@@ -442,8 +525,9 @@ window.__NRC__ = {
       },
       {
         "id": "growth-os",
-        "tier": "Growth",
-        "for": "Optimizing lead-gen, automation & customer experience.",
+        "tier": "Forge OS",
+        "featured": true,
+        "for": "Optimize lead-gen, automation & customer experience.",
         "unlocks": [
           "Everything in Foundation",
           "Automation",
@@ -454,14 +538,26 @@ window.__NRC__ = {
       },
       {
         "id": "enterprise-os",
-        "tier": "Enterprise",
+        "tier": "Ascension OS",
         "for": "A fully integrated digital ecosystem.",
         "unlocks": [
-          "Everything in Growth",
+          "Everything in Forge",
           "AI systems",
           "Commerce",
           "Custom platform",
           "Priority ops"
+        ]
+      },
+      {
+        "id": "sovereign-os",
+        "tier": "Sovereign OS",
+        "for": "Your sovereign operating brain — bespoke, engineered and operated for you.",
+        "unlocks": [
+          "Everything in Ascension",
+          "Dedicated AI workforce",
+          "Custom infrastructure",
+          "Embedded operators",
+          "Priority SLA"
         ]
       }
     ]
@@ -514,7 +610,7 @@ window.__NRC__ = {
           "how much",
           "budget"
         ],
-        "say": "Foundation from $4,500, Growth $2,500/mo, Enterprise from $12,000. Everything is a real, configurable purchase — checkout is one click.",
+        "say": "Foundation OS from $4,500, Forge OS $2,500/mo, Ascension OS from $12,000, Sovereign OS bespoke from $25,000. Everything is a real, configurable purchase — checkout is one click.",
         "act": "packages"
       },
       {
@@ -646,14 +742,14 @@ window.__NRC__ = {
       },
       {
         "id": "growth-os",
-        "name": "Growth OS",
-        "tagline": "Lead-gen, automation & CX, optimized monthly.",
+        "name": "Forge OS",
+        "tagline": "Lead-gen, automation & CX, forged monthly.",
         "category": "OS Config",
         "price": 2500,
         "unit": "month",
-        "status": "LIVE",
+        "status": "POPULAR",
         "poster": "/art/fnd-2.svg",
-        "overview": "The Growth configuration: everything in Foundation plus automation, CRM, a monthly content engine, and analytics — run as one operating system.",
+        "overview": "The Forge configuration: everything in Foundation plus automation, CRM, a monthly content engine, and analytics — run as one operating system.",
         "deliverables": [
           "Automation pipeline",
           "CRM + dashboards",
@@ -675,14 +771,14 @@ window.__NRC__ = {
       },
       {
         "id": "enterprise-os",
-        "name": "Enterprise OS",
+        "name": "Ascension OS",
         "tagline": "A fully integrated digital ecosystem.",
         "category": "OS Config",
         "price": 12000,
         "unit": "project",
-        "status": "OMEGA",
+        "status": "ELITE",
         "poster": "/art/fnd-5.svg",
-        "overview": "The Enterprise configuration: a bespoke, fully integrated ecosystem — platform, AI systems, commerce and custom infrastructure — engineered and operated end to end.",
+        "overview": "The Ascension configuration: a bespoke, fully integrated ecosystem — platform, AI systems, commerce and custom infrastructure — engineered and operated end to end.",
         "deliverables": [
           "Custom platform",
           "AI systems + agents",
@@ -699,6 +795,35 @@ window.__NRC__ = {
           {
             "q": "Is it bespoke?",
             "a": "Yes — architected to your operation, owned by you."
+          }
+        ]
+      },
+      {
+        "id": "sovereign-os",
+        "name": "Sovereign OS",
+        "tagline": "Your sovereign operating brain — engineered & operated.",
+        "category": "OS Config",
+        "price": 25000,
+        "unit": "project",
+        "status": "SOVEREIGN",
+        "poster": "/art/fnd-5.svg",
+        "overview": "The Sovereign configuration: a dedicated digital civilization — a bespoke ecosystem with an AI workforce, custom infrastructure and embedded operators, architected and run for you under SLA.",
+        "deliverables": [
+          "Bespoke platform + infra",
+          "Dedicated AI workforce",
+          "Embedded operator team",
+          "Priority SLA + ops"
+        ],
+        "timeline": "Engagement-based",
+        "included": [
+          "Discovery + architecture",
+          "Dedicated build + ops",
+          "Ongoing optimization"
+        ],
+        "faq": [
+          {
+            "q": "Who is this for?",
+            "a": "Organizations that want their entire digital operation owned, engineered and operated end to end."
           }
         ]
       },

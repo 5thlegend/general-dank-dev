@@ -33,7 +33,7 @@ export const DEFAULTS = {
     line: 'rgba(150,170,220,0.12)',
   },
 
-  brand: { name: 'FOUNDRY OS', by: 'Next Realm Interactive', architect: 'General Dank' },
+  brand: { name: 'NEXT REALM', by: 'Next Realm Interactive', architect: 'General Dank' },
 
   /* Materialization boot — the experience IS the intro */
   boot: {
@@ -44,33 +44,34 @@ export const DEFAULTS = {
 
   /* Persistent OS bar + module dock (no nav bar — modules in one world) */
   os: {
-    status: 'FOUNDRY OS · GENESIS v1.0',
+    status: 'NEXT REALM · FOUNDRY OS · GENESIS',
     modules: [
-      { id: 'foundation', label: 'Foundation' },
+      { id: 'foundation', label: 'HQ' },
       { id: 'identity', label: 'Identity' },
-      { id: 'services', label: 'Services' },
-      { id: 'portfolio', label: 'Portfolio' },
-      { id: 'packages', label: 'Packages' },
-      { id: 'testimonials', label: 'Signals' },
-      { id: 'architect', label: 'AI Architect' },
+      { id: 'services', label: 'Build Engine' },
+      { id: 'realms', label: 'Realms' },
+      { id: 'portfolio', label: 'Operations' },
+      { id: 'packages', label: 'Tiers' },
+      { id: 'architect', label: 'GENUBRA' },
       { id: 'launch', label: 'Launch' },
     ],
   },
 
-  /* FOUNDATION — the hero workspace (post-materialization) */
+  /* FOUNDATION — the command-center hero (post-materialization) */
   foundation: {
-    kicker: 'Foundry OS · Genesis',
-    headline: 'Watch your business *get built.*',
-    sub: 'Foundry is a digital business operating system. Scroll and it assembles itself — the same engine we use to design, engineer, launch, and scale real companies.',
+    kicker: 'Next Realm Interactive',
+    headline: 'Build the *Future.*',
+    sub: 'We don’t build websites. We engineer complete digital operating systems — businesses, AI employees, automation, apps, brands, content & marketing engines — powered by GENUBRA. Deploy an entire ecosystem.',
     ctas: [
-      { label: 'Start building', to: 'identity', kind: 'primary' },
-      { label: 'Ask the Architect', to: 'architect', kind: 'ghost' },
+      { label: 'Forge My System', to: 'services', kind: 'primary' },
+      { label: 'Explore GENUBRA', to: 'architect', kind: 'ghost' },
     ],
+    core: { label: 'GENUBRA CORE', status: 'ONLINE', sub: 'Sovereign intelligence · orchestrating your ecosystem' },
     stats: [
-      { v: '100+', l: 'Businesses engineered' },
-      { v: '15yr', l: 'Operating' },
-      { v: '≤2.5s', l: 'To interactive' },
-      { v: '60–120', l: 'FPS target' },
+      { v: '100+', l: 'Businesses transformed' },
+      { v: '300+', l: 'Systems forged' },
+      { v: '50k+', l: 'Hours automated' },
+      { v: '40+', l: 'AI workers deployed' },
     ],
   },
 
@@ -93,10 +94,10 @@ export const DEFAULTS = {
     ],
   },
 
-  /* SERVICES — physical modules; each selection upgrades the build engine */
+  /* SERVICES — the Build Engine (assembly pipeline) */
   services: {
-    kicker: 'Services',
-    intro: 'Every capability is a module. Toggle them — the model of your business upgrades in real time.',
+    kicker: 'The Build Engine',
+    intro: 'Your business enters the forge. Every capability you add is engineered and wired into the whole — brand, site, AI employees, automation, growth. Toggle a module and watch the system assemble.',
     modules: [
       { id: 'website', name: 'Website', blurb: 'A cinematic, content-driven site on the edge.', deliverables: ['Multi-section site', 'CMS + admin', 'SEO + perf pass'], tech: ['Cloudflare', 'Edge SSR', 'R2'] },
       { id: 'brand', name: 'Brand Identity', blurb: 'A mark and system that looks inevitable.', deliverables: ['Logo kit', 'Type + color system', 'Brand guide'], tech: ['Vector', 'Design system'] },
@@ -112,6 +113,34 @@ export const DEFAULTS = {
       note: 'This is your business, assembling. Each module adds capability, energy, and reach.',
       levels: ['Idea', 'Presence', 'Identity', 'Automated', 'Connected', 'Discoverable', 'Intelligent', 'Selling', 'Scaling'],
     },
+  },
+
+  /* REALMS — six domains we engineer end to end (unique palettes) */
+  realms: {
+    kicker: 'Realms',
+    intro: 'Six domains. Each a world we architect end to end — its own systems, palette, and playbook.',
+    items: [
+      { id: 'marketing', name: 'Marketing Realm', accent: '#FF7A45', icon: '◭', line: 'Funnels, ads, SEO & content that compound into pipeline.' },
+      { id: 'commerce', name: 'Commerce Realm', accent: '#34D399', icon: '◎', line: 'Storefronts & checkout engineered to move product.' },
+      { id: 'automation', name: 'Automation Realm', accent: '#22D3EE', icon: '⚙', line: 'Payment → onboarding → CRM → notify, fully automatic.' },
+      { id: 'creator', name: 'Creator Realm', accent: '#C86BFF', icon: '✦', line: 'Brand, content & audience systems that scale you.' },
+      { id: 'gaming', name: 'Gaming Realm', accent: '#A855F7', icon: '◇', line: 'Worlds, communities & live-ops for interactive IP.' },
+      { id: 'ai', name: 'AI Realm', accent: '#6E8BFF', icon: '❖', line: 'Agents & AI employees wired into your operation.' },
+    ],
+  },
+
+  /* IMPACT — engineered outcomes (rendered in the Signals section) */
+  impact: {
+    kicker: 'Impact',
+    headline: 'Engineered outcomes.',
+    metrics: [
+      { v: '100+', l: 'Businesses Transformed' },
+      { v: '300+', l: 'Systems Forged' },
+      { v: '50k+', l: 'Hours Automated' },
+      { v: '40+', l: 'AI Workers Deployed' },
+      { v: '$25M+', l: 'Revenue Influenced' },
+      { v: '1M+', l: 'Assets Generated' },
+    ],
   },
 
   /* PORTFOLIO — interactive artifacts (clean OS-aesthetic art) */
@@ -130,12 +159,13 @@ export const DEFAULTS = {
 
   /* PACKAGES — operating-system configurations (purchasable) */
   packages: {
-    kicker: 'Packages',
-    intro: 'Packages aren’t pricing tables — they’re OS configurations. Selecting one upgrades your business model and shows exactly what’s unlocked.',
+    kicker: 'Operating Tiers',
+    intro: 'Not pricing tables — operating systems. Each tier is a capability upgrade. Select one to upgrade your model; configure & buy to deploy.',
     configs: [
-      { id: 'foundation-os', tier: 'Foundation', for: 'Establishing a premium digital presence.', unlocks: ['Website', 'Brand', 'SEO', 'CMS + admin'] },
-      { id: 'growth-os', tier: 'Growth', for: 'Optimizing lead-gen, automation & customer experience.', unlocks: ['Everything in Foundation', 'Automation', 'CRM', 'Content engine', 'Analytics'] },
-      { id: 'enterprise-os', tier: 'Enterprise', for: 'A fully integrated digital ecosystem.', unlocks: ['Everything in Growth', 'AI systems', 'Commerce', 'Custom platform', 'Priority ops'] },
+      { id: 'foundation-os', tier: 'Foundation OS', for: 'Establish a premium digital presence.', unlocks: ['Website', 'Brand', 'SEO', 'CMS + admin'] },
+      { id: 'growth-os', tier: 'Forge OS', featured: true, for: 'Optimize lead-gen, automation & customer experience.', unlocks: ['Everything in Foundation', 'Automation', 'CRM', 'Content engine', 'Analytics'] },
+      { id: 'enterprise-os', tier: 'Ascension OS', for: 'A fully integrated digital ecosystem.', unlocks: ['Everything in Forge', 'AI systems', 'Commerce', 'Custom platform', 'Priority ops'] },
+      { id: 'sovereign-os', tier: 'Sovereign OS', for: 'Your sovereign operating brain — bespoke, engineered and operated for you.', unlocks: ['Everything in Ascension', 'Dedicated AI workforce', 'Custom infrastructure', 'Embedded operators', 'Priority SLA'] },
     ],
   },
 
@@ -157,7 +187,7 @@ export const DEFAULTS = {
     prompts: ['What package fits me?', 'How much would this cost?', 'Show me examples', 'What tech do you use?'],
     kb: [
       { on: ['package', 'fit', 'recommend', 'which'], say: 'Foundation for presence, Growth for lead-gen + automation, Enterprise for a full ecosystem. Pick a business above and I’ll highlight the right config.', act: 'packages' },
-      { on: ['cost', 'price', 'how much', 'budget'], say: 'Foundation from $4,500, Growth $2,500/mo, Enterprise from $12,000. Everything is a real, configurable purchase — checkout is one click.', act: 'packages' },
+      { on: ['cost', 'price', 'how much', 'budget'], say: 'Foundation OS from $4,500, Forge OS $2,500/mo, Ascension OS from $12,000, Sovereign OS bespoke from $25,000. Everything is a real, configurable purchase — checkout is one click.', act: 'packages' },
       { on: ['example', 'portfolio', 'work', 'case'], say: 'Opening the Portfolio — real systems we’ve shipped, from command-center sites to autonomous AI.', act: 'portfolio' },
       { on: ['tech', 'stack', 'build', 'technology'], say: 'Edge-native: Cloudflare Workers, D1, R2, vendored Three.js/WebGL, and live payments. Fast, owned by you, no lock-in.', act: 'services' },
       { on: ['contact', 'talk', 'call', 'hire', 'start'], say: 'Let’s launch. Opening the Launch module — send your brief and General Dank replies within one business day.', act: 'launch' },
@@ -208,16 +238,21 @@ export const DEFAULTS = {
         deliverables: ['Cinematic multi-section site', 'Brand + type system', 'Admin CMS + media manager', 'SEO + performance pass'],
         timeline: '~2–3 weeks', included: ['2 directions', '2 revision rounds', 'Full handoff'],
         faq: [{ q: 'Do I own it?', a: 'Yes — full source, your Cloudflare account, no lock-in.' }] },
-      { id: 'growth-os', name: 'Growth OS', tagline: 'Lead-gen, automation & CX, optimized monthly.', category: 'OS Config', price: 2500, unit: 'month', status: 'LIVE', poster: '/art/fnd-2.svg',
-        overview: 'The Growth configuration: everything in Foundation plus automation, CRM, a monthly content engine, and analytics — run as one operating system.',
+      { id: 'growth-os', name: 'Forge OS', tagline: 'Lead-gen, automation & CX, forged monthly.', category: 'OS Config', price: 2500, unit: 'month', status: 'POPULAR', poster: '/art/fnd-2.svg',
+        overview: 'The Forge configuration: everything in Foundation plus automation, CRM, a monthly content engine, and analytics — run as one operating system.',
         deliverables: ['Automation pipeline', 'CRM + dashboards', 'Monthly content engine', 'Analytics + reporting'],
         timeline: 'Monthly', included: ['Strategy call', 'Weekly iteration', 'Async support'],
         faq: [{ q: 'Minimum term?', a: '3-month runway recommended — growth compounds.' }] },
-      { id: 'enterprise-os', name: 'Enterprise OS', tagline: 'A fully integrated digital ecosystem.', category: 'OS Config', price: 12000, unit: 'project', status: 'OMEGA', poster: '/art/fnd-5.svg',
-        overview: 'The Enterprise configuration: a bespoke, fully integrated ecosystem — platform, AI systems, commerce and custom infrastructure — engineered and operated end to end.',
+      { id: 'enterprise-os', name: 'Ascension OS', tagline: 'A fully integrated digital ecosystem.', category: 'OS Config', price: 12000, unit: 'project', status: 'ELITE', poster: '/art/fnd-5.svg',
+        overview: 'The Ascension configuration: a bespoke, fully integrated ecosystem — platform, AI systems, commerce and custom infrastructure — engineered and operated end to end.',
         deliverables: ['Custom platform', 'AI systems + agents', 'Commerce + payments', 'Priority ops + SLA'],
         timeline: '~6–10 weeks', included: ['Discovery', 'Dedicated build', 'Runbook + handoff'],
         faq: [{ q: 'Is it bespoke?', a: 'Yes — architected to your operation, owned by you.' }] },
+      { id: 'sovereign-os', name: 'Sovereign OS', tagline: 'Your sovereign operating brain — engineered & operated.', category: 'OS Config', price: 25000, unit: 'project', status: 'SOVEREIGN', poster: '/art/fnd-5.svg',
+        overview: 'The Sovereign configuration: a dedicated digital civilization — a bespoke ecosystem with an AI workforce, custom infrastructure and embedded operators, architected and run for you under SLA.',
+        deliverables: ['Bespoke platform + infra', 'Dedicated AI workforce', 'Embedded operator team', 'Priority SLA + ops'],
+        timeline: 'Engagement-based', included: ['Discovery + architecture', 'Dedicated build + ops', 'Ongoing optimization'],
+        faq: [{ q: 'Who is this for?', a: 'Organizations that want their entire digital operation owned, engineered and operated end to end.' }] },
       { id: 'brand-system', name: 'Brand Identity', tagline: 'A brand that looks inevitable.', category: 'Branding', price: 2500, unit: 'project', status: 'LIVE', poster: '/art/fnd-3.svg',
         overview: 'A complete identity: vector logo kit, color + type system, brand guide, and a full social/app-icon/OG asset pack.',
         deliverables: ['Vector logo kit', 'Color + typography', 'Brand guide', 'Social + OG kit'],

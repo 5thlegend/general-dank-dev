@@ -107,6 +107,22 @@
       ENGINE.add(tower); towers.push(tower);
     }
 
+    /* ---------- GENUBRA CORE — glow + neural constellation ---------- */
+    var coreGlow = new THREE.Sprite(new THREE.SpriteMaterial({ color: accent2.clone(), transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }));
+    coreGlow.scale.set(4, 4, 1); ENGINE.add(coreGlow);
+    var coreDot = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 24), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 }));
+    ENGINE.add(coreDot);
+    var NEURAL = new THREE.Group(); ENGINE.add(NEURAL);
+    var npts = [];
+    for (var k = 0; k < 22; k++) { var ph = Math.acos(1 - 2 * (k + 0.5) / 22), th = Math.PI * (1 + Math.sqrt(5)) * k; npts.push(new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th)).multiplyScalar(1.7)); }
+    var nlPos = [];
+    for (var a2 = 0; a2 < npts.length; a2++) for (var b2 = a2 + 1; b2 < npts.length; b2++) { if (npts[a2].distanceTo(npts[b2]) < 1.65) nlPos.push(npts[a2].x, npts[a2].y, npts[a2].z, npts[b2].x, npts[b2].y, npts[b2].z); }
+    var nGeo = new THREE.BufferGeometry(); nGeo.setAttribute('position', new THREE.Float32BufferAttribute(nlPos, 3));
+    var neuralLines = new THREE.LineSegments(nGeo, new THREE.LineBasicMaterial({ color: accent2.clone(), transparent: true, opacity: 0.26 })); NEURAL.add(neuralLines);
+    var npf = new Float32Array(npts.length * 3); npts.forEach(function (p, i) { npf[i * 3] = p.x; npf[i * 3 + 1] = p.y; npf[i * 3 + 2] = p.z; });
+    var npGeo = new THREE.BufferGeometry(); npGeo.setAttribute('position', new THREE.BufferAttribute(npf, 3));
+    var neuralPts = new THREE.Points(npGeo, new THREE.PointsMaterial({ color: accent.clone(), size: 0.085, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false })); NEURAL.add(neuralPts);
+
     /* ---------- interaction + intro state ---------- */
     var tmx = 0, tmy = 0, mx = 0, my = 0, scrollN = 0, tScrollN = 0, intro = 0, t0 = performance.now();
     addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
@@ -123,6 +139,7 @@
       accent.setRGB(a[0], a[1], a[2]); accent2.setRGB(b[0], b[1], b[2]);
       core.material.color.copy(accent); ringB.material.color.copy(accent); cube.material.color.copy(accent);
       ringA.material.color.copy(accent2);
+      coreGlow.material.color.copy(accent2); neuralLines.material.color.copy(accent2); neuralPts.material.color.copy(accent);
       towers.forEach(function (tw) { tw.material.color.copy(accent2); });
       PANELS.children.forEach(function (p) { p.userData.edge.material.color.copy(accent2); });
       // recolor half the particles toward the new accents
@@ -175,9 +192,16 @@
         p.rotation.z = Math.sin(el * 0.3 + idx) * 0.02;
       });
 
-      // build engine
+      // build engine · GENUBRA core (right + prominent during hero, centers on scroll)
       var engIn = Math.max(0, Math.min(1, (raw - 0.5) / 0.5));
-      ENGINE.scale.setScalar(0.4 + engIn * 0.6 + Math.sin(el * 0.6) * 0.01);
+      var heroT = Math.max(0, 1 - scrollN / 0.14);
+      ENGINE.position.x += ((heroT * 3.0) - ENGINE.position.x) * 0.06;
+      ENGINE.position.y += ((-0.2 + heroT * 0.5) - ENGINE.position.y) * 0.06;
+      ENGINE.scale.setScalar((0.4 + engIn * 0.6) * (1 + heroT * 0.35) + Math.sin(el * 0.6) * 0.01);
+      NEURAL.rotation.y = el * 0.15; NEURAL.rotation.x = el * 0.08;
+      coreGlow.material.opacity = (0.4 + Math.sin(el * 1.5) * 0.14) * engIn;
+      coreGlow.scale.setScalar(3.6 + Math.sin(el * 1.2) * 0.4);
+      coreDot.material.opacity = 0.8 * engIn;
       var build = Math.max(0, Math.min(8, window.__foundry.build | 0));
       var energy = 0.4 + build / 8 * 0.9;
       core.rotation.y = el * (0.2 + build * 0.05); core.rotation.x = el * 0.14;
