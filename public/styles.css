@@ -528,3 +528,46 @@ html { scroll-behavior: auto; }
 .cfg { padding-top: 1.7rem; }
 .c-badge { position: absolute; top: 0; right: 1.2rem; transform: translateY(-50%); font-family: var(--hud); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.7rem; border-radius: 999px; background: linear-gradient(100deg, var(--accent), var(--accent2)); color: #fff; }
 .cfg .c-tier { color: var(--muted); }
+
+/* ============================================================
+   vNEXT batch 2 — architecture · before/after · console
+   ============================================================ */
+/* SYSTEM ARCHITECTURE — exploded vertical stack */
+.arch-stack { position: relative; margin: 2.4rem auto 0; max-width: 720px; display: flex; flex-direction: column; gap: 0.7rem; }
+.arch-stack::before { content: ''; position: absolute; left: 27px; top: 12px; bottom: 12px; width: 2px; background: linear-gradient(var(--accent), var(--accent2), transparent); opacity: 0.5; }
+.arch-layer { position: relative; display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem 1rem 1rem; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--glass); backdrop-filter: blur(10px); transition: transform var(--fast), border-color var(--fast), box-shadow var(--fast); }
+.arch-layer:hover { transform: translateX(6px); border-color: var(--line-2); box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--accent) 60%, transparent); }
+.arch-layer .al-idx { flex: 0 0 34px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; font-family: var(--hud); font-size: 0.72rem; color: #fff; background: linear-gradient(120deg, var(--accent), var(--accent2)); box-shadow: 0 0 16px -2px var(--accent); z-index: 1; }
+.arch-layer .al-name { font-family: var(--display); font-weight: 600; font-size: 1.02rem; }
+.arch-layer .al-desc { color: var(--muted); font-size: 0.82rem; margin-top: 0.15rem; }
+
+/* BEFORE / AFTER */
+.tf-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1.2rem; align-items: stretch; margin-top: 2.2rem; }
+@media (max-width: 780px) { .tf-grid { grid-template-columns: 1fr; } .tf-arrow { transform: rotate(90deg); justify-self: center; } }
+.tf-col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.4rem; background: var(--glass); }
+.tf-col .tf-label { font-family: var(--hud); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1rem; }
+.tf-col.before { opacity: 0.86; }
+.tf-col.before .tf-label { color: var(--danger); }
+.tf-col.after { border-color: color-mix(in srgb, var(--accent) 45%, var(--line-2)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent), 0 40px 90px -50px color-mix(in srgb, var(--accent) 60%, transparent); }
+.tf-col.after .tf-label { color: var(--accent2); }
+.tf-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+.tf-col li { font-size: 0.9rem; padding-left: 1.5rem; position: relative; color: var(--ink); }
+.tf-col.before li { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(255,107,107,0.4); }
+.tf-col.before li::before { content: '×'; position: absolute; left: 0; color: var(--danger); }
+.tf-col.after li::before { content: '✓'; position: absolute; left: 0; color: var(--accent2); }
+.tf-arrow { display: grid; place-items: center; font-size: 1.6rem; color: var(--accent); }
+
+/* GENUBRA CONSOLE (2-col) */
+.arch-grid { display: grid; grid-template-columns: 1.6fr 0.9fr; gap: 1.2rem; align-items: start; }
+@media (max-width: 860px) { .arch-grid { grid-template-columns: 1fr; } }
+.arch-head { position: relative; }
+.arch-status { position: absolute; top: 0; right: 0; font-family: var(--hud); font-size: 0.64rem; letter-spacing: 0.1em; color: var(--emerald); }
+.arch-side { padding: 1.2rem; }
+.side-h { font-family: var(--hud); font-size: 0.64rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.7rem; }
+.diag { display: flex; flex-direction: column; gap: 0.4rem; }
+.diag-row { display: flex; align-items: center; justify-content: space-between; font-family: var(--hud); font-size: 0.76rem; padding: 0.5rem 0.7rem; border: 1px solid var(--line); border-radius: 8px; background: rgba(150,170,220,0.03); }
+.diag-row span { color: var(--muted); }
+.diag-row b { color: var(--accent2); font-weight: 600; }
+.missions { display: flex; flex-direction: column; gap: 0.45rem; }
+.mission { text-align: left; font-family: var(--sans); font-size: 0.82rem; color: var(--ink); background: color-mix(in srgb, var(--accent) 8%, var(--glass)); border: 1px solid var(--line-2); border-radius: 10px; padding: 0.7rem 0.85rem; cursor: pointer; transition: all var(--fast); }
+.mission:hover { border-color: var(--accent); transform: translateX(3px); }

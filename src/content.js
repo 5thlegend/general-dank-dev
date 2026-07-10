@@ -51,6 +51,8 @@ export const DEFAULTS = {
       { id: 'services', label: 'Build Engine' },
       { id: 'realms', label: 'Realms' },
       { id: 'portfolio', label: 'Operations' },
+      { id: 'architecture', label: 'System' },
+      { id: 'transform', label: 'Transform' },
       { id: 'packages', label: 'Tiers' },
       { id: 'architect', label: 'GENUBRA' },
       { id: 'launch', label: 'Launch' },
@@ -157,6 +159,31 @@ export const DEFAULTS = {
     ],
   },
 
+  /* SYSTEM ARCHITECTURE — the exploded diagram (Show the System) */
+  architecture: {
+    kicker: 'The System',
+    headline: 'One connected operating system.',
+    intro: 'Every layer wired to the next — no duct tape, no silos. This is the architecture we deploy.',
+    layers: [
+      { name: 'GENUBRA Core', desc: 'Sovereign intelligence orchestrating the whole system.' },
+      { name: 'Memory Layer', desc: 'Context, history & knowledge every system shares.' },
+      { name: 'Automation Engine', desc: 'Events → workflows → actions, always on.' },
+      { name: 'Business Logic', desc: 'Your rules, pricing & operations, encoded.' },
+      { name: 'Website Layer', desc: 'The cinematic, edge-native front door.' },
+      { name: 'Marketing Layer', desc: 'Funnels, content & campaigns that compound.' },
+      { name: 'Analytics', desc: 'Live signal across every layer.' },
+      { name: 'Growth Engine', desc: 'Compounding acquisition & retention.' },
+    ],
+  },
+
+  /* BEFORE / AFTER — the transformation */
+  transform: {
+    kicker: 'Before / After',
+    headline: 'From scattered tools to one system.',
+    before: { label: 'Before', items: ['WordPress patchwork', 'Spreadsheets & sticky notes', 'Endless email threads', 'Ten disconnected SaaS tools', 'Manual everything', 'No single source of truth'] },
+    after: { label: 'After · Next Realm OS', items: ['One unified operating system', 'Beautiful live dashboards', 'Automation across the stack', 'AI employees on shift', 'A connected ecosystem', 'Compounding growth'] },
+  },
+
   /* PACKAGES — operating-system configurations (purchasable) */
   packages: {
     kicker: 'Operating Tiers',
@@ -183,8 +210,13 @@ export const DEFAULTS = {
   architect: {
     name: 'GENUBRA',
     role: 'AI Architect',
-    greeting: 'I’m GENUBRA, the Foundry architect. Tell me what you’re building and I’ll configure it. Try: “what package fits me?”, “how much?”, or pick a business above.',
+    greeting: 'I’m GENUBRA, the Next Realm architect. Tell me what you’re building and I’ll configure it. Try: “what package fits me?”, “how much?”, or pick a business above.',
     prompts: ['What package fits me?', 'How much would this cost?', 'Show me examples', 'What tech do you use?'],
+    diagnostics: [
+      { k: 'Core', v: 'ONLINE' }, { k: 'Memory', v: 'SYNCED' }, { k: 'Automation', v: 'ACTIVE' },
+      { k: 'Agents', v: '40 READY' }, { k: 'Uptime', v: '99.98%' }, { k: 'Latency', v: '18ms' },
+    ],
+    missions: ['Configure a Foundation build', 'Estimate my project cost', 'Deploy an AI employee', 'Automate my onboarding'],
     kb: [
       { on: ['package', 'fit', 'recommend', 'which'], say: 'Foundation for presence, Growth for lead-gen + automation, Enterprise for a full ecosystem. Pick a business above and I’ll highlight the right config.', act: 'packages' },
       { on: ['cost', 'price', 'how much', 'budget'], say: 'Foundation OS from $4,500, Forge OS $2,500/mo, Ascension OS from $12,000, Sovereign OS bespoke from $25,000. Everything is a real, configurable purchase — checkout is one click.', act: 'packages' },

@@ -56,6 +56,14 @@ window.__NRC__ = {
         "label": "Operations"
       },
       {
+        "id": "architecture",
+        "label": "System"
+      },
+      {
+        "id": "transform",
+        "label": "Transform"
+      },
+      {
         "id": "packages",
         "label": "Tiers"
       },
@@ -508,6 +516,71 @@ window.__NRC__ = {
       }
     ]
   },
+  "architecture": {
+    "kicker": "The System",
+    "headline": "One connected operating system.",
+    "intro": "Every layer wired to the next — no duct tape, no silos. This is the architecture we deploy.",
+    "layers": [
+      {
+        "name": "GENUBRA Core",
+        "desc": "Sovereign intelligence orchestrating the whole system."
+      },
+      {
+        "name": "Memory Layer",
+        "desc": "Context, history & knowledge every system shares."
+      },
+      {
+        "name": "Automation Engine",
+        "desc": "Events → workflows → actions, always on."
+      },
+      {
+        "name": "Business Logic",
+        "desc": "Your rules, pricing & operations, encoded."
+      },
+      {
+        "name": "Website Layer",
+        "desc": "The cinematic, edge-native front door."
+      },
+      {
+        "name": "Marketing Layer",
+        "desc": "Funnels, content & campaigns that compound."
+      },
+      {
+        "name": "Analytics",
+        "desc": "Live signal across every layer."
+      },
+      {
+        "name": "Growth Engine",
+        "desc": "Compounding acquisition & retention."
+      }
+    ]
+  },
+  "transform": {
+    "kicker": "Before / After",
+    "headline": "From scattered tools to one system.",
+    "before": {
+      "label": "Before",
+      "items": [
+        "WordPress patchwork",
+        "Spreadsheets & sticky notes",
+        "Endless email threads",
+        "Ten disconnected SaaS tools",
+        "Manual everything",
+        "No single source of truth"
+      ]
+    },
+    "after": {
+      "label": "After · Next Realm OS",
+      "items": [
+        "One unified operating system",
+        "Beautiful live dashboards",
+        "Automation across the stack",
+        "AI employees on shift",
+        "A connected ecosystem",
+        "Compounding growth"
+      ]
+    }
+  },
   "packages": {
     "kicker": "Operating Tiers",
     "intro": "Not pricing tables — operating systems. Each tier is a capability upgrade. Select one to upgrade your model; configure & buy to deploy.",
@@ -585,12 +658,44 @@ window.__NRC__ = {
   "architect": {
     "name": "GENUBRA",
     "role": "AI Architect",
-    "greeting": "I’m GENUBRA, the Foundry architect. Tell me what you’re building and I’ll configure it. Try: “what package fits me?”, “how much?”, or pick a business above.",
+    "greeting": "I’m GENUBRA, the Next Realm architect. Tell me what you’re building and I’ll configure it. Try: “what package fits me?”, “how much?”, or pick a business above.",
     "prompts": [
       "What package fits me?",
       "How much would this cost?",
       "Show me examples",
       "What tech do you use?"
+    ],
+    "diagnostics": [
+      {
+        "k": "Core",
+        "v": "ONLINE"
+      },
+      {
+        "k": "Memory",
+        "v": "SYNCED"
+      },
+      {
+        "k": "Automation",
+        "v": "ACTIVE"
+      },
+      {
+        "k": "Agents",
+        "v": "40 READY"
+      },
+      {
+        "k": "Uptime",
+        "v": "99.98%"
+      },
+      {
+        "k": "Latency",
+        "v": "18ms"
+      }
+    ],
+    "missions": [
+      "Configure a Foundation build",
+      "Estimate my project cost",
+      "Deploy an AI employee",
+      "Automate my onboarding"
     ],
     "kb": [
       {

@@ -267,18 +267,50 @@
       '<div class="sig-grid">' + cards + '</div>'));
   }
 
-  /* ---------- AI ARCHITECT (GENUBRA) ---------- */
+  /* ---------- SYSTEM ARCHITECTURE (exploded diagram) ---------- */
+  function renderArchitecture() {
+    var a = C.architecture || {};
+    var layers = (a.layers || []).map(function (l, i) {
+      return '<div class="arch-layer reveal" style="transition-delay:' + (i * 70) + 'ms"><span class="al-idx">' + ('0' + (i + 1)).slice(-2) + '</span>' +
+        '<div class="al-body"><div class="al-name">' + esc(l.name) + '</div><div class="al-desc">' + esc(l.desc || '') + '</div></div></div>';
+    }).join('');
+    set('architecture', wrap(
+      '<span class="kicker reveal">' + esc(a.kicker || 'The System') + '</span>' +
+      '<h2 class="h-1 reveal">' + esc(a.headline || 'One connected operating system.') + '</h2>' +
+      '<p class="lead reveal">' + esc(a.intro || '') + '</p>' +
+      '<div class="arch-stack">' + layers + '</div>'));
+  }
+
+  /* ---------- BEFORE / AFTER (transformation) ---------- */
+  function renderTransform() {
+    var t = C.transform || {};
+    function col(side, cls) { return '<div class="tf-col ' + cls + ' reveal"><div class="tf-label">' + esc((side || {}).label || '') + '</div><ul>' + (((side || {}).items) || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>'; }
+    set('transform', wrap(
+      '<span class="kicker reveal">' + esc(t.kicker || 'Before / After') + '</span>' +
+      '<h2 class="h-1 reveal">' + esc(t.headline || 'From scattered tools to one system.') + '</h2>' +
+      '<div class="tf-grid">' + col(t.before, 'before') + '<div class="tf-arrow reveal">→</div>' + col(t.after, 'after') + '</div>'));
+  }
+
+  /* ---------- GENUBRA CONSOLE ---------- */
   function renderArchitect() {
     var a = C.architect || {};
     var chips = (a.prompts || []).map(function (p) { return '<button class="arch-chip" data-ask="' + esc(p) + '">' + esc(p) + '</button>'; }).join('');
+    var diag = (a.diagnostics || []).map(function (d) { return '<div class="diag-row"><span>' + esc(d.k) + '</span><b>' + esc(d.v) + '</b></div>'; }).join('');
+    var missions = (a.missions || []).map(function (m) { return '<button class="mission" data-ask="' + esc(m) + '">' + esc(m) + ' →</button>'; }).join('');
     set('architect', wrap(
-      '<span class="kicker reveal">AI Architect</span>' +
-      '<h2 class="h-1 reveal">Ask ' + esc(a.name || 'GENUBRA') + '.</h2>' +
-      '<div class="arch reveal"><div class="arch-panel glass">' +
-        '<div class="arch-head"><span class="arch-orb"></span><div><div class="arch-name">' + esc(a.name || 'GENUBRA') + '</div><div class="arch-role">' + esc(a.role || 'AI Architect') + '</div></div></div>' +
-        '<div class="arch-log" id="archLog"></div>' +
-        '<div class="arch-prompts">' + chips + '</div>' +
-        '<form class="arch-form" id="archForm"><input id="archInput" placeholder="Tell me what you’re building…" aria-label="Ask the architect" autocomplete="off" /><button class="btn primary" type="submit">Ask</button></form>' +
+      '<span class="kicker reveal">GENUBRA Console</span>' +
+      '<h2 class="h-1 reveal">Command ' + esc(a.name || 'GENUBRA') + '.</h2>' +
+      '<div class="arch reveal"><div class="arch-grid">' +
+        '<div class="arch-panel glass">' +
+          '<div class="arch-head"><span class="arch-orb"></span><div><div class="arch-name">' + esc(a.name || 'GENUBRA') + '</div><div class="arch-role">' + esc(a.role || 'AI Architect') + '</div></div><span class="arch-status">● ONLINE</span></div>' +
+          '<div class="arch-log" id="archLog"></div>' +
+          '<div class="arch-prompts">' + chips + '</div>' +
+          '<form class="arch-form" id="archForm"><input id="archInput" placeholder="Tell me what you’re building…" aria-label="Command GENUBRA" autocomplete="off" /><button class="btn primary" type="submit">Send</button></form>' +
+        '</div>' +
+        '<aside class="arch-side glass">' +
+          '<div class="side-h">System Diagnostics</div><div class="diag">' + diag + '</div>' +
+          '<div class="side-h" style="margin-top:1.2rem">Suggested Missions</div><div class="missions">' + missions + '</div>' +
+        '</aside>' +
       '</div></div>'));
     var log = $('archLog'); if (log && !log.childElementCount) archSay(a.greeting || 'How can I help you build?');
     var f = $('archForm'); if (f) f.addEventListener('submit', function (e) { e.preventDefault(); var v = $('archInput').value.trim(); if (v) { archYou(v); askArchitect(v); $('archInput').value = ''; } });
@@ -449,7 +481,9 @@
     document.documentElement.style.setProperty('--accent', (C.theme && C.theme.accent) || '#6E8BFF');
     document.documentElement.style.setProperty('--accent2', (C.theme && C.theme.accent2) || '#22D3EE');
     tryRender(renderOsbar); tryRender(renderDock); tryRender(renderFoundation); tryRender(renderIdentity);
-    tryRender(renderServices); tryRender(renderRealms); tryRender(renderPortfolio); tryRender(renderPackages); tryRender(renderTestimonials);
+    tryRender(renderServices); tryRender(renderRealms); tryRender(renderPortfolio);
+    tryRender(renderArchitecture); tryRender(renderTransform);
+    tryRender(renderPackages); tryRender(renderTestimonials);
     tryRender(renderArchitect); tryRender(renderLaunch); tryRender(renderFooter);
     initReveals();
   }
