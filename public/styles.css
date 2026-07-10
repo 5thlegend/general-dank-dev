@@ -439,3 +439,32 @@ body::-webkit-scrollbar-thumb { background: linear-gradient(var(--accent), var(-
 .h-mega, .h-1, .h-2, .hero-head, .pk-name, .cfg .c-name, .artifact .a-title { text-wrap: balance; }
 .lead, .pk-tag, .hero-sub, .cfg .c-for { text-wrap: pretty; }
 @view-transition { navigation: auto; }
+
+/* ============================================================
+   TECHNICAL POLISH — performance · accessibility · motion
+   ============================================================ */
+/* Off-screen workspaces skip render/layout/paint work until near the
+   viewport (kept sized so the scrollbar never jumps). Big TTI win on a
+   long single-page environment. #foundation stays always-rendered. */
+.ws:not(#foundation) { content-visibility: auto; contain-intrinsic-size: 1px 100vh; }
+
+/* Hero copy stays legible over the moving 3D scene */
+.hero-head { text-shadow: 0 2px 34px rgba(7,8,11,0.55); }
+.hero-sub { text-shadow: 0 1px 18px rgba(7,8,11,0.6); }
+
+/* Skip link (keyboard / screen-reader) */
+.skip { position: fixed; top: -60px; left: 12px; z-index: 200; background: var(--accent); color: #fff;
+  padding: 0.6rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; transition: top 0.2s var(--spring); }
+.skip:focus { top: 12px; }
+
+/* Smooth scroll only when motion is welcome */
+html { scroll-behavior: auto; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+@media (prefers-reduced-motion: reduce) {
+  .boot-core, .arch-orb { animation: none !important; }
+  .os-dock, .env { transition: none; }
+  .scroll-cue::after { animation: none; }
+}
+
+/* subtle GPU hints on the elements that actually animate */
+.os-dock button.active, .btn.primary, .btn.cta, .persona, .artifact { will-change: transform; }

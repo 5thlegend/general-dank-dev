@@ -33,6 +33,7 @@
   function hexRgb(hex) { var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || ''); return m ? [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255] : [0.43, 0.55, 1]; }
 
   function init(THREE) {
+    function col(hex) { var r = hexRgb(hex); return new THREE.Color(r[0], r[1], r[2]); }
     var canvas = document.getElementById('webgl');
     if (!canvas) { canvas = document.createElement('canvas'); canvas.id = 'webgl'; canvas.className = 'webgl'; canvas.setAttribute('aria-hidden', 'true'); document.body.insertBefore(canvas, document.body.firstChild); }
 
@@ -45,8 +46,8 @@
     var camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 120);
     camera.position.set(0, 0.6, 12);
 
-    var accent = new THREE.Color().setRGB.apply(new THREE.Color(), hexRgb(window.__foundry.accent));
-    var accent2 = new THREE.Color().setRGB.apply(new THREE.Color(), hexRgb(window.__foundry.accent2));
+    var accent = col(window.__foundry.accent);
+    var accent2 = col(window.__foundry.accent2);
 
     var WORLD = new THREE.Group(); scene.add(WORLD);
 

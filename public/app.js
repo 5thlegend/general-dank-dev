@@ -311,7 +311,18 @@
   function closeOverlay() { var ov = $('overlay'); if (ov) { ov.classList.remove('open', 'cinema'); ov.setAttribute('aria-hidden', 'true'); } if (window.__ovReturn && window.__ovReturn.focus) try { window.__ovReturn.focus(); } catch (e) {} }
 
   /* ---------- interactions ---------- */
-  function gotoSection(id) { var t = $(id); if (t) t.scrollIntoView({ behavior: 'smooth' }); }
+  function scrollToEl(el) { if (el) el.scrollIntoView({ behavior: prefersReduced() ? 'auto' : 'smooth', block: 'start' }); }
+  function gotoSection(id) { scrollToEl($(id)); }
+  // keep keyboard focus inside the modal while it's open
+  function trapTab(e, root) {
+    if (!root) return;
+    var f = root.querySelectorAll('a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])');
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (!root.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
   function bindInteractions() {
     document.addEventListener('click', function (e) {
       var g = e.target.closest('[data-goto]'); if (g) { if (g.getAttribute('data-close-first')) closeOverlay(); gotoSection(g.getAttribute('data-goto')); return; }
@@ -324,7 +335,9 @@
       // data-buy is handled by marketplace.js (cart + 1-click checkout)
     });
     document.addEventListener('keydown', function (e) {
+      var ov = $('overlay');
       if (e.key === 'Escape') { closeOverlay(); return; }
+      if (e.key === 'Tab' && ov && ov.classList.contains('open')) { trapTab(e, ov.querySelector('.overlay-inner')); return; }
       if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.matches && e.target.matches('.artifact,.persona,.mod')) { e.preventDefault(); e.target.click(); }
     });
   }
@@ -349,7 +362,7 @@
       var mid = innerHeight * 0.4, best = 0;
       sections.forEach(function (s, i) { if (s.getBoundingClientRect().top <= mid) best = i; });
       var id = sections[best] && sections[best].id;
-      btns().forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-goto') === id); });
+      btns().forEach(function (b) { var on = b.getAttribute('data-goto') === id; b.classList.toggle('active', on); if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
     }
     addEventListener('scroll', onScroll, { passive: true }); setTimeout(onScroll, 80);
   }
