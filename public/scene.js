@@ -1,49 +1,36 @@
 /* ============================================================
-   BLACKSITE Ω — WEBGL FACILITY SCENE (progressive enhancement)
+   FOUNDRY OS™ — WebGL environment (progressive enhancement)
    ------------------------------------------------------------
-   A cinematic 3D layer: an infinite tactical corridor you
-   descend through as you scroll, a volumetric intel-particle
-   field, drifting fog depth, and slow orbital wireframe rings.
-   Camera drifts with the cursor and pushes deeper on scroll —
-   "descending through a classified facility."
+   One persistent workspace that materializes on load and reacts
+   to the visitor: a point of light → drifting particles → a
+   wireframe cube that unfolds into a glass workspace, plus a
+   central "build engine" hologram whose towers rise as services
+   are toggled. Persona choice re-tints the whole environment.
 
-   Constraints honored:
-   • CSP script-src 'self' — Three.js is vendored + imported
-     same-origin (CDN is blocked). Dynamic import so only
-     capable desktops ever download it.
-   • Guards: WebGL, fine pointer, wide viewport, motion allowed.
-   • On any failure or unsupported device it does nothing and the
-     2D canvas background (galaxy.js) stays in charge.
+   Reads a shared state set by app.js:
+     window.__foundry = { build: 0..8, accent:'#hex', accent2:'#hex' }
+
+   Constraints: Three.js is vendored + imported same-origin (CSP
+   blocks CDNs) and dynamically imported so only capable desktops
+   download it. Guards on WebGL / pointer / width / motion; on
+   anything unsupported it no-ops and the CSS environment carries.
    ============================================================ */
 (function () {
   'use strict';
-
   function reduced() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
-  function webglOK() {
-    try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }
-    catch (e) { return false; }
-  }
-  function shouldRun() {
-    return webglOK() && !reduced() &&
-      window.matchMedia && matchMedia('(pointer:fine)').matches &&
-      innerWidth >= 900 && !('ontouchstart' in window);
-  }
+  function webglOK() { try { var c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } }
+  function shouldRun() { return webglOK() && !reduced() && window.matchMedia && matchMedia('(pointer:fine)').matches && innerWidth >= 900 && !('ontouchstart' in window); }
 
-  if (!shouldRun()) return; // 2D fallback owns the background
+  window.__foundry = window.__foundry || { build: 0, accent: '#6E8BFF', accent2: '#22D3EE' };
+  window.__foundryReady = false;
 
-  // theme colors from CSS custom properties (kept in sync with the palette)
-  function cssHex(name, fb) { try { var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim(); return v || fb; } catch (e) { return fb; } }
-  var PAL = {
-    black: cssHex('--space-black', '#050506'),
-    violet: cssHex('--violet', '#8A6BFF'),
-    cyan: cssHex('--cyan', '#5FD0FF'),
-    emerald: cssHex('--emerald', '#37F5A5'),
-    gold: cssHex('--gold', '#FFC24B'),
-  };
+  if (!shouldRun()) { document.body.classList.add('env-on'); return; } // CSS env carries it
 
   import('/vendor/three.module.min.js')
-    .then(function (THREE) { try { init(THREE); } catch (e) { console.log('scene_init_error', e && e.message); } })
-    .catch(function (e) { console.log('three_load_failed', e && e.message); });
+    .then(function (THREE) { try { init(THREE); } catch (e) { console.log('foundry_scene_error', e && e.message); document.body.classList.add('env-on'); } })
+    .catch(function (e) { console.log('three_load_failed', e && e.message); document.body.classList.add('env-on'); });
+
+  function hexRgb(hex) { var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex || ''); return m ? [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255] : [0.43, 0.55, 1]; }
 
   function init(THREE) {
     var canvas = document.getElementById('webgl');
@@ -51,145 +38,173 @@
 
     var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.setClearColor(0x000000, 0);
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    renderer.setPixelRatio(dpr);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
 
     var scene = new THREE.Scene();
-    var bg = new THREE.Color(PAL.black);
-    scene.fog = new THREE.FogExp2(bg.getHex(), 0.028);
+    scene.fog = new THREE.FogExp2(0x07080b, 0.05);
+    var camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 120);
+    camera.position.set(0, 0.6, 12);
 
-    var camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 260);
-    camera.position.set(0, 0.4, 14);
+    var accent = new THREE.Color().setRGB.apply(new THREE.Color(), hexRgb(window.__foundry.accent));
+    var accent2 = new THREE.Color().setRGB.apply(new THREE.Color(), hexRgb(window.__foundry.accent2));
 
-    var cV = new THREE.Color(PAL.cyan), cViolet = new THREE.Color(PAL.violet), cEm = new THREE.Color(PAL.emerald), cGold = new THREE.Color(PAL.gold);
+    var WORLD = new THREE.Group(); scene.add(WORLD);
 
-    /* ---------- infinite tactical corridor (line grid) ---------- */
-    var CORRIDOR = new THREE.Group();
-    scene.add(CORRIDOR);
-    var W = 9, H = 6;                 // corridor half-extents (x, y)
-    var RINGS = 46, SPACING = 4;      // depth rings
-    var DEPTH = RINGS * SPACING;
-    (function buildCorridor() {
-      var pos = [];
-      function seg(x1, y1, z1, x2, y2, z2) { pos.push(x1, y1, z1, x2, y2, z2); }
-      // cross-section rectangles at each depth
-      for (var r = 0; r < RINGS; r++) {
-        var z = -r * SPACING;
-        seg(-W, -H, z, W, -H, z); // floor
-        seg(-W, H, z, W, H, z);   // ceiling
-        seg(-W, -H, z, -W, H, z); // left wall
-        seg(W, -H, z, W, H, z);   // right wall
-      }
-      // longitudinal rails (corners + mid edges) across the whole depth
-      var xs = [-W, -W / 2, 0, W / 2, W], ys = [-H, H];
-      for (var i = 0; i < xs.length; i++) { seg(xs[i], -H, 0, xs[i], -H, -DEPTH); seg(xs[i], H, 0, xs[i], H, -DEPTH); }
-      for (var j = 0; j < ys.length; j++) { seg(-W, ys[j], 0, -W, ys[j], -DEPTH); seg(W, ys[j], 0, W, ys[j], -DEPTH); }
-      var g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-      var m = new THREE.LineBasicMaterial({ color: cV, transparent: true, opacity: 0.34, fog: true });
-      CORRIDOR.add(new THREE.LineSegments(g, m));
-      // violet accent rail set, slightly inset, for depth richness
-      var pos2 = [];
-      for (var r2 = 0; r2 < RINGS; r2++) { var z2 = -r2 * SPACING; pos2.push(0, -H, z2, 0, H, z2); }
-      var g2 = new THREE.BufferGeometry();
-      g2.setAttribute('position', new THREE.Float32BufferAttribute(pos2, 3));
-      CORRIDOR.add(new THREE.LineSegments(g2, new THREE.LineBasicMaterial({ color: cViolet, transparent: true, opacity: 0.18, fog: true })));
-    })();
+    /* ---------- point of light (materialization seed) ---------- */
+    var seedMat = new THREE.SpriteMaterial({ color: 0xffffff, transparent: true, opacity: 1, blending: THREE.AdditiveBlending, depthWrite: false });
+    var seed = new THREE.Sprite(seedMat); seed.scale.set(2.4, 2.4, 1); scene.add(seed);
 
-    /* ---------- volumetric intel particles ---------- */
-    var PART;
-    (function buildParticles() {
-      var N = innerWidth > 1500 ? 1600 : 1100;
-      var pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
-      var swatch = [cV, cViolet, cEm, cGold];
-      for (var i = 0; i < N; i++) {
-        pos[i * 3] = (Math.random() - 0.5) * (W * 2.2);
-        pos[i * 3 + 1] = (Math.random() - 0.5) * (H * 2.2);
-        pos[i * 3 + 2] = -Math.random() * DEPTH;
-        var c = swatch[Math.random() < 0.12 ? 3 : (Math.random() < 0.3 ? 1 : (Math.random() < 0.42 ? 2 : 0))];
-        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
-      }
-      var g = new THREE.BufferGeometry();
-      g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-      var m = new THREE.PointsMaterial({ size: 0.09, vertexColors: true, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false, fog: true, sizeAttenuation: true });
-      PART = new THREE.Points(g, m);
-      scene.add(PART);
-    })();
-
-    /* ---------- orbital wireframe rings (uplink) ---------- */
-    var RINGA = new THREE.Mesh(new THREE.TorusGeometry(2.4, 0.02, 8, 80), new THREE.MeshBasicMaterial({ color: cEm, transparent: true, opacity: 0.5, wireframe: true, fog: true }));
-    var RINGB = new THREE.Mesh(new THREE.TorusGeometry(1.7, 0.02, 8, 64), new THREE.MeshBasicMaterial({ color: cGold, transparent: true, opacity: 0.4, wireframe: true, fog: true }));
-    var ICO = new THREE.Mesh(new THREE.IcosahedronGeometry(1.05, 0), new THREE.MeshBasicMaterial({ color: cViolet, transparent: true, opacity: 0.35, wireframe: true, fog: true }));
-    var UPLINK = new THREE.Group();
-    UPLINK.add(RINGA); UPLINK.add(RINGB); UPLINK.add(ICO);
-    UPLINK.position.set(W * 0.55, H * 0.5, -20);
-    scene.add(UPLINK);
-
-    /* ---------- interaction state ---------- */
-    var tmx = 0, tmy = 0, mx = 0, my = 0, scrollN = 0, tScrollN = 0;
-    addEventListener('pointermove', function (e) { tmx = (e.clientX / innerWidth - 0.5); tmy = (e.clientY / innerHeight - 0.5); }, { passive: true });
-    function onScroll() { var h = document.documentElement, max = h.scrollHeight - h.clientHeight; tScrollN = max > 0 ? (h.scrollTop / max) : 0; }
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-    function resize() {
-      var w = innerWidth, h = innerHeight;
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h; camera.updateProjectionMatrix();
+    /* ---------- drifting particle field ---------- */
+    var PN = innerWidth > 1500 ? 1400 : 1000;
+    var pPos = new Float32Array(PN * 3), pCol = new Float32Array(PN * 3), pHome = new Float32Array(PN * 3);
+    for (var i = 0; i < PN; i++) {
+      var r = 6 + Math.random() * 22, a = Math.random() * Math.PI * 2, y = (Math.random() - 0.5) * 16;
+      pHome[i * 3] = Math.cos(a) * r; pHome[i * 3 + 1] = y; pHome[i * 3 + 2] = Math.sin(a) * r - 6;
+      // start scattered far; converge during intro
+      pPos[i * 3] = pHome[i * 3] * 2.4; pPos[i * 3 + 1] = pHome[i * 3 + 1] * 2.4; pPos[i * 3 + 2] = pHome[i * 3 + 2] * 2.4;
+      var c = Math.random() < 0.5 ? accent : accent2; pCol[i * 3] = c.r; pCol[i * 3 + 1] = c.g; pCol[i * 3 + 2] = c.b;
     }
+    var pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(pCol, 3));
+    var particles = new THREE.Points(pGeo, new THREE.PointsMaterial({ size: 0.06, vertexColors: true, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, fog: true }));
+    WORLD.add(particles);
+
+    /* ---------- wireframe cube that unfolds ---------- */
+    var cube = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3, 3, 3)), new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0 }));
+    WORLD.add(cube);
+
+    /* ---------- floating glass panels (the workspace) ---------- */
+    var PANELS = new THREE.Group(); WORLD.add(PANELS);
+    var panelDefs = [[-6, 1.6, -3, 3.2, 2, -0.3], [5.4, 2, -4, 2.6, 1.7, 0.4], [-5, -2.2, -2, 2.8, 1.6, 0.2], [6, -1.6, -3, 2.4, 1.5, -0.35], [0, 3.2, -6, 3.6, 1.2, 0]];
+    panelDefs.forEach(function (d) {
+      var g = new THREE.PlaneGeometry(d[3], d[4]);
+      var m = new THREE.MeshBasicMaterial({ color: 0x121620, transparent: true, opacity: 0, side: THREE.DoubleSide });
+      var panel = new THREE.Mesh(g, m);
+      panel.position.set(d[0], d[1], d[2]); panel.rotation.y = d[5];
+      var edge = new THREE.LineSegments(new THREE.EdgesGeometry(g), new THREE.LineBasicMaterial({ color: accent2, transparent: true, opacity: 0 }));
+      panel.add(edge); panel.userData.edge = edge; panel.userData.home = new THREE.Vector3(d[0], d[1], d[2]);
+      PANELS.add(panel);
+    });
+
+    /* ---------- BUILD ENGINE hologram (rises with services) ---------- */
+    var ENGINE = new THREE.Group(); ENGINE.position.set(0, -0.2, -1); WORLD.add(ENGINE);
+    var core = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(1.15, 0)), new THREE.LineBasicMaterial({ color: accent, transparent: true, opacity: 0.85 }));
+    ENGINE.add(core);
+    var ringA = new THREE.Mesh(new THREE.TorusGeometry(2, 0.015, 8, 90), new THREE.MeshBasicMaterial({ color: accent2, transparent: true, opacity: 0.5, wireframe: true }));
+    var ringB = new THREE.Mesh(new THREE.TorusGeometry(2.7, 0.012, 8, 90), new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.3, wireframe: true }));
+    ringA.rotation.x = 1.1; ringB.rotation.x = 0.5; ENGINE.add(ringA); ENGINE.add(ringB);
+    // 8 towers in a ring — one rises per active service
+    var towers = [];
+    for (var t = 0; t < 8; t++) {
+      var an = t / 8 * Math.PI * 2, rad = 1.5;
+      var geo = new THREE.BoxGeometry(0.22, 1, 0.22);
+      var mat = new THREE.MeshBasicMaterial({ color: accent2, transparent: true, opacity: 0.55 });
+      var tower = new THREE.Mesh(geo, mat);
+      tower.position.set(Math.cos(an) * rad, 0, Math.sin(an) * rad);
+      tower.scale.y = 0.06; tower.userData.on = false;
+      ENGINE.add(tower); towers.push(tower);
+    }
+
+    /* ---------- interaction + intro state ---------- */
+    var tmx = 0, tmy = 0, mx = 0, my = 0, scrollN = 0, tScrollN = 0, intro = 0, t0 = performance.now();
+    addEventListener('pointermove', function (e) { tmx = e.clientX / innerWidth - 0.5; tmy = e.clientY / innerHeight - 0.5; }, { passive: true });
+    function onScroll() { var h = document.documentElement, max = h.scrollHeight - h.clientHeight; tScrollN = max > 0 ? h.scrollTop / max : 0; }
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
     addEventListener('resize', resize, { passive: true }); resize();
 
-    // take over the background: dim the 2D canvas + let galaxy.js yield its loop
-    window.__three_ok = true;
-    document.body.classList.add('webgl-on');
+    document.body.classList.add('env-on');
+    window.__foundryReady = true;
+
+    function retint() {
+      var a = hexRgb(window.__foundry.accent), b = hexRgb(window.__foundry.accent2);
+      accent.setRGB(a[0], a[1], a[2]); accent2.setRGB(b[0], b[1], b[2]);
+      core.material.color.copy(accent); ringB.material.color.copy(accent); cube.material.color.copy(accent);
+      ringA.material.color.copy(accent2);
+      towers.forEach(function (tw) { tw.material.color.copy(accent2); });
+      PANELS.children.forEach(function (p) { p.userData.edge.material.color.copy(accent2); });
+      // recolor half the particles toward the new accents
+      var col = pGeo.getAttribute('color');
+      for (var k = 0; k < col.count; k += 2) { col.setXYZ(k, accent.r, accent.g, accent.b); col.setXYZ(k + 1, accent2.r, accent2.g, accent2.b); }
+      col.needsUpdate = true;
+    }
+    var lastAccent = window.__foundry.accent + window.__foundry.accent2;
 
     var clock = new THREE.Clock();
-    var running = true;
     function tick() {
-      if (!running) return;
       if (document.hidden) { requestAnimationFrame(tick); return; }
-      var t = clock.getElapsedTime();
-      var dt = Math.min(clock.getDelta(), 0.05);
+      var el = clock.getElapsedTime(), dt = Math.min(clock.getDelta(), 0.05);
+      // intro progress 0->1 over ~3.4s (easeOut)
+      var raw = Math.min(1, (performance.now() - t0) / 3400);
+      intro = 1 - Math.pow(1 - raw, 3);
 
-      // smooth the inputs
-      mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05;
-      scrollN += (tScrollN - scrollN) * 0.06;
+      // persona re-tint on change
+      var key = window.__foundry.accent + window.__foundry.accent2;
+      if (key !== lastAccent) { lastAccent = key; retint(); }
 
-      // descend the corridor (constant flow + scroll depth)
-      CORRIDOR.position.z += dt * 6;
-      if (CORRIDOR.position.z >= SPACING) CORRIDOR.position.z -= SPACING; // seamless wrap
-      // particles flow toward camera + recycle
-      var p = PART.geometry.getAttribute('position');
-      var flow = dt * 5.5;
-      for (var i = 0; i < p.count; i++) {
-        var z = p.getZ(i) + flow;
-        if (z > 6) { z = -DEPTH; p.setX(i, (Math.random() - 0.5) * (W * 2.2)); p.setY(i, (Math.random() - 0.5) * (H * 2.2)); }
-        p.setZ(i, z);
+      // seed light fades as workspace appears
+      seedMat.opacity = Math.max(0, 1 - intro * 1.6);
+      seed.scale.setScalar(2.4 + Math.sin(el * 3) * 0.3 * (1 - intro));
+
+      // particles converge to home
+      var pp = pGeo.getAttribute('position');
+      for (var i = 0; i < PN; i++) {
+        var hx = pHome[i * 3], hy = pHome[i * 3 + 1], hz = pHome[i * 3 + 2];
+        var sx = hx * (2.4 - 1.4 * intro), sy = hy * (2.4 - 1.4 * intro), sz = hz * (2.4 - 1.4 * intro);
+        pp.setXYZ(i, sx + Math.sin(el * 0.3 + i) * 0.05, sy + Math.cos(el * 0.2 + i) * 0.05, sz);
       }
-      p.needsUpdate = true;
+      pp.needsUpdate = true;
+      particles.material.opacity = 0.3 + 0.55 * intro;
 
-      // orbital uplink slow rotation
-      RINGA.rotation.x = t * 0.3; RINGA.rotation.y = t * 0.18;
-      RINGB.rotation.y = -t * 0.34; RINGB.rotation.z = t * 0.2;
-      ICO.rotation.x = t * 0.4; ICO.rotation.y = t * 0.5;
+      // cube: appears then unfolds/dissolves as panels arrive
+      var cubeLife = Math.min(1, raw * 2) * Math.max(0, 1 - Math.max(0, raw - 0.55) * 2.2);
+      cube.material.opacity = cubeLife * 0.9;
+      cube.rotation.y = el * 0.3; cube.rotation.x = el * 0.16;
+      cube.scale.setScalar(0.6 + intro * 1.1);
 
-      // cinematic camera: cursor parallax + idle bob + scroll pitch/descent
-      camera.position.x += ((mx * 3.2) - camera.position.x) * 0.06;
-      camera.position.y += ((0.4 - my * 2.2 - scrollN * 1.4) - camera.position.y) * 0.06;
-      camera.position.z = 14 - scrollN * 6 + Math.sin(t * 0.4) * 0.3;
-      camera.lookAt(mx * 1.5, 0.2 - scrollN * 0.6, -18);
+      // panels slide/fade into position (staggered)
+      PANELS.children.forEach(function (p, idx) {
+        var pr = Math.max(0, Math.min(1, (raw - 0.35 - idx * 0.07) / 0.4));
+        pr = 1 - Math.pow(1 - pr, 3);
+        p.material.opacity = pr * 0.5;
+        p.userData.edge.material.opacity = pr * 0.7;
+        var h = p.userData.home;
+        p.position.set(h.x, h.y + (1 - pr) * 3 * (idx % 2 ? 1 : -1), h.z);
+        p.rotation.z = Math.sin(el * 0.3 + idx) * 0.02;
+      });
+
+      // build engine
+      var engIn = Math.max(0, Math.min(1, (raw - 0.5) / 0.5));
+      ENGINE.scale.setScalar(0.4 + engIn * 0.6 + Math.sin(el * 0.6) * 0.01);
+      var build = Math.max(0, Math.min(8, window.__foundry.build | 0));
+      var energy = 0.4 + build / 8 * 0.9;
+      core.rotation.y = el * (0.2 + build * 0.05); core.rotation.x = el * 0.14;
+      core.material.opacity = (0.5 + build / 8 * 0.5) * engIn;
+      ringA.rotation.z = el * (0.3 + build * 0.04); ringB.rotation.z = -el * 0.25;
+      ringA.material.opacity = 0.5 * engIn; ringB.material.opacity = 0.3 * engIn;
+      for (var tw = 0; tw < towers.length; tw++) {
+        var on = tw < build;
+        var target = on ? (0.9 + Math.sin(el * 2 + tw) * 0.12) : 0.06;
+        var s = towers[tw].scale.y; towers[tw].scale.y += (target - s) * 0.12;
+        towers[tw].position.y = (towers[tw].scale.y * 1) / 2 - 0.5;
+        var to = on ? 0.85 : 0.35; var mo = towers[tw].material.opacity; towers[tw].material.opacity = mo + (to * engIn - mo) * 0.1;
+      }
+
+      // cinematic camera: parallax + gentle dolly on scroll + intro pull-in
+      mx += (tmx - mx) * 0.05; my += (tmy - my) * 0.05; scrollN += (tScrollN - scrollN) * 0.06;
+      var camZ = (16 - intro * 4) - scrollN * 3.5;
+      camera.position.x += ((mx * 2.4) - camera.position.x) * 0.05;
+      camera.position.y += ((0.6 - my * 1.6 - scrollN * 0.8) - camera.position.y) * 0.05;
+      camera.position.z += (camZ - camera.position.z) * 0.06;
+      WORLD.rotation.y = mx * 0.12;
+      camera.lookAt(0, 0.1 - scrollN * 0.5, -2);
 
       renderer.render(scene, camera);
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);
 
-    // recover gracefully from a lost GL context → hand back to 2D
-    canvas.addEventListener('webglcontextlost', function (e) {
-      e.preventDefault(); running = false; window.__three_ok = false;
-      document.body.classList.remove('webgl-on');
-    }, false);
-
-    document.addEventListener('visibilitychange', function () { if (!document.hidden && running) { clock.getDelta(); } });
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }, false);
   }
 })();

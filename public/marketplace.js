@@ -27,7 +27,7 @@
   function cartAddons(c) { c = c || getCart(); return (c.addons || []).map(addonById).filter(Boolean); }
   function cartCount() { var c = getCart(); return Object.keys(c.items || {}).reduce(function (a, k) { return a + c.items[k]; }, 0); }
   function totalCents() { var t = 0; cartItems().forEach(function (x) { t += Math.round(x.pkg.price * 100) * x.qty; }); cartAddons().forEach(function (a) { t += Math.round(a.price * 100); }); return t; }
-  function addToCart(id) { var c = getCart(); c.items = c.items || {}; c.items[id] = (c.items[id] || 0) + 1; saveCart(c); toast('▸ Requisitioned to manifest'); }
+  function addToCart(id) { var c = getCart(); c.items = c.items || {}; c.items[id] = (c.items[id] || 0) + 1; saveCart(c); toast('Added to your build'); }
   // 1-click buy: ensure the item is in the manifest, then jump straight to checkout
   function buyNow(id) { var c = getCart(); c.items = c.items || {}; if (!c.items[id]) c.items[id] = 1; saveCart(c); location.href = '/checkout'; }
   function setQty(id, q) { var c = getCart(); c.items = c.items || {}; if (q <= 0) delete c.items[id]; else c.items[id] = q; saveCart(c); }
@@ -201,11 +201,11 @@
   }
   function confirmation(order) {
     localStorage.removeItem('nr_cart'); updateCount();
-    $('coPanel').innerHTML = '<div class="co-done"><div class="ov-sub" style="color:var(--emerald)">✓ Deployment authorized</div>' +
+    $('coPanel').innerHTML = '<div class="co-done"><div class="ov-sub" style="color:var(--emerald)">✓ Build confirmed</div>' +
       '<div class="big">' + fmt(order.total) + '</div>' +
-      '<h3 style="font-family:var(--display);text-transform:uppercase;margin:.6rem 0">Operation ' + esc(order.order_no) + ' — active</h3>' +
-      '<p class="muted" style="max-width:44ch;margin:0 auto 1.2rem">Deployment logged. Command will make contact within one business day with your contract and kickoff. Check your secure channel.</p>' +
-      '<a class="btn cta" href="/">Return to BLACKSITE Ω</a></div>';
+      '<h3 style="font-family:var(--display);margin:.6rem 0">Order ' + esc(order.order_no) + '</h3>' +
+      '<p class="muted" style="max-width:44ch;margin:0 auto 1.2rem">Your build is logged. General Dank will reach out within one business day with your contract and kickoff. Check your email.</p>' +
+      '<a class="btn cta" href="/">Return to Foundry OS</a></div>';
     $('coSummary').innerHTML = '';
     set('coSteps', ['Details', 'Project', 'Pay'].map(function (s) { return '<span class="co-step done">✓ ' + s + '</span>'; }).join(''));
   }
